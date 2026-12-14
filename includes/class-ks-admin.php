@@ -451,7 +451,7 @@ final class KS_Admin {
 	}
 
 	public static function handle_duplicate() {
-		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is required to construct the action-specific nonce verified immediately below.
 		if ( ! current_user_can( ks_capability() ) ) {
 			self::back( 'denied' );
 		}
@@ -464,7 +464,7 @@ final class KS_Admin {
 	}
 
 	public static function handle_delete() {
-		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0;
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is required to construct the action-specific nonce verified immediately below.
 		if ( ! current_user_can( ks_capability() ) ) {
 			self::back( 'denied' );
 		}
