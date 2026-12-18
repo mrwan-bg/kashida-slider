@@ -27,7 +27,7 @@
 			var ok = false;
 			try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
 			document.body.removeChild(ta);
-			if (ok) { resolve(); } else { reject(); }
+			if (ok) { resolve(); } else { reject(new Error('Copy failed')); }
 		});
 	}
 

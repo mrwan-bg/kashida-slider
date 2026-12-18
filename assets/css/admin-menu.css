@@ -38,6 +38,6 @@ body.rtl #adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image
 	height: 18px !important;
 	margin: 0 8px 0 0 !important;
 	vertical-align: -4px !important;
-	font: normal 18px/18px dashicons !important;
+	font: normal 18px/18px dashicons, sans-serif !important;
 	color: #c3c4c7 !important;
 }

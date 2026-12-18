@@ -145,7 +145,7 @@ final class KASHSL_Source {
 			return array();
 		}
 		$ttl = (int) $source['cache_min'] * MINUTE_IN_SECONDS;
-		$key = 'kashsl_' . md5( wp_json_encode( array( $slider_id, $source, get_option( 'kashsl_content_ver', '0' ), get_locale() ) ) );
+		$key = 'kashsl_' . hash( 'sha256', wp_json_encode( array( $slider_id, $source, get_option( 'kashsl_content_ver', '0' ), get_locale() ) ) );
 		if ( $use_cache && $ttl > 0 ) {
 			$hit = get_transient( $key );
 			if ( is_array( $hit ) ) {
