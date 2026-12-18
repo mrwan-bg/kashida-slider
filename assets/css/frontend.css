@@ -1,13 +1,16 @@
+/* Kashida unified design tokens (shared by all Kashida plugins). */
+:root{--kashida-primary:#C43D22;--kashida-primary-hover:#A8331C;--kashida-primary-soft:#FFF1EE;--kashida-primary-border:#F4B9AC;--kashida-accent:#F05C41;--kashida-text:#1D2327;--kashida-text-2:#50575E;--kashida-muted:#646970;--kashida-subtle:#8C8F94;--kashida-border-strong:#C3C4C7;--kashida-border:#DCDCDE;--kashida-surface-3:#F0F0F1;--kashida-surface-2:#F6F7F7;--kashida-success:#007017;--kashida-success-soft:#EDFAEF;--kashida-danger:#B32D2E;--kashida-danger-soft:#FCF0F1;--kashida-warning:#DBA617;--kashida-warning-text:#7A4B00;--kashida-warning-soft:#FCF9E8;--kashida-focus:#C43D22;--kashida-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Kufi Arabic",Roboto,"Helvetica Neue",Arial,sans-serif;--kashida-radius-sm:6px;--kashida-radius:10px;--kashida-radius-lg:14px}
 /* Kashida Slider – frontend. Logical properties keep RTL working. */
 .ks-slider,.ks-slider *{box-sizing:border-box}
-.ks-slider{position:relative;width:100%;max-width:100%;height:var(--ks-h,560px);overflow:hidden;direction:ltr;touch-action:pan-y;background:#1d2327;isolation:isolate;margin:0;padding:0}
-.ks-track{position:absolute;inset:0}
-.ks-slide{position:absolute;inset:0;display:flex;background:var(--ks-sbg,#1d2327);visibility:hidden;opacity:0;overflow:hidden}
+/* The configured height is a minimum: slides are stacked in one grid cell, so longer text grows the slider instead of being cut off. */
+.ks-slider{--ks-cur-h:var(--ks-h,560px);position:relative;display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;min-height:var(--ks-cur-h);overflow:hidden;direction:ltr;touch-action:pan-y;isolation:isolate;margin:0;padding:var(--ks-slider-padding,0);border:var(--ks-slider-border-width,0) solid var(--ks-slider-border-color,var(--kashida-border,#DCDCDE))}
+.ks-track{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;overflow:hidden;background:var(--kashida-text,#1D2327)}
+.ks-slide{position:relative;grid-area:1/1;min-width:0;display:flex;background:var(--ks-sbg,var(--kashida-text,#1D2327));visibility:hidden;opacity:0;overflow:hidden}
 .ks-slide[dir=rtl]{direction:rtl}
 .ks-slide[dir=ltr]{direction:ltr}
 .ks-slide.is-active,.ks-slide.is-leaving{visibility:visible}
 .ks-slide.is-active{opacity:1;z-index:2}
-.ks-slide.is-leaving{z-index:1}
+.ks-slide.is-leaving{opacity:1;z-index:1}
 /* Fade (class-driven) */
 .ks-t-fade .ks-slide{transition:opacity var(--ks-dur,600ms) ease,visibility 0s linear var(--ks-dur,600ms)}
 .ks-t-fade .ks-slide.is-active{transition-delay:0s}
@@ -34,7 +37,6 @@
 .ks-slider .ks-slide .ks-btn1{background:var(--ks-b1bg);color:var(--ks-b1c);border-color:var(--ks-b1bg)}
 .ks-slider .ks-slide .ks-btn2{background:var(--ks-b2bg);color:var(--ks-b2c);border-color:var(--ks-b2bd)}
 .ks-slider .ks-slide .ks-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.ks-slider a:focus-visible,.ks-slider button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #F05C41}
 
 /* Split */
 .ks-layout-split{display:grid;grid-template-columns:1fr 1fr}
@@ -48,27 +50,11 @@
 .ks-layout-minimal .ks-inner{justify-content:var(--ks-j,center)}
 .ks-layout-minimal.ks-ov-content .ks-content{background:none;padding:0}
 
-/* Navigation (the slider mechanics are always LTR; RTL sites get mirrored arrow positions) */
-.ks-arrow{position:absolute;top:50%;z-index:5;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:-18px 0 0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;cursor:pointer;opacity:.75;transition:opacity .2s,background .2s}
-.ks-prev{left:10px}.ks-next{right:10px}
-.ks-rtl .ks-prev{left:auto;right:10px}.ks-rtl .ks-next{right:auto;left:10px}
-.ks-rtl .ks-arrow svg{transform:scaleX(-1)}
-.ks-arrow:hover,.ks-arrow:focus-visible{opacity:1;background:#F05C41}
-.ks-arrow[disabled]{opacity:.25;cursor:default}
-.ks-controls{position:absolute;left:0;right:0;bottom:10px;z-index:5;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
-.ks-controls>*{pointer-events:auto}
-.ks-dots{display:flex;gap:2px}
-.ks-dot{position:relative;width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer}
-.ks-dot:before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(255,255,255,.55);transition:background .2s,transform .2s}
-.ks-dot[aria-current=true]:before{background:#F05C41;transform:scale(1.25)}
-.ks-pause{display:flex;align-items:center;justify-content:center;width:22px;height:22px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.35);cursor:pointer}
-.ks-pause .ks-ico{display:block;width:8px;height:8px;border-inline:2px solid #fff}
-.ks-pause.is-paused .ks-ico{width:0;height:0;border:4px solid transparent;border-inline-start:7px solid #fff;border-inline-end:0}
 .ks-single .ks-arrow,.ks-single .ks-controls{display:none}
-.ks-notice{padding:1em;text-align:center;border:1px dashed #c3c4c7}
+.ks-notice{padding:1em;text-align:center;border:1px dashed var(--kashida-border-strong,#C3C4C7)}
 
 @media (max-width:900px){
-	.ks-slider{height:var(--ks-h-t,var(--ks-h,480px))}
+	.ks-slider{--ks-cur-h:var(--ks-h-t,var(--ks-h,480px))}
 	.ks-slider .ks-slide .ks-h{font-size:var(--ks-hs-t,36px)}
 	.ks-slider .ks-slide .ks-d{font-size:var(--ks-ds-t,16px)}
 	.ks-slider .ks-slide .ks-btn{font-size:var(--ks-bs-t,15px)}
@@ -78,7 +64,7 @@
 	.ks-ov-content .ks-content{padding:16px}
 }
 @media (max-width:600px){
-	.ks-slider{height:var(--ks-h-m,var(--ks-h-t,var(--ks-h,440px)))}
+	.ks-slider{--ks-cur-h:var(--ks-h-m,var(--ks-h-t,var(--ks-h,440px)))}
 	.ks-slider .ks-slide .ks-h{font-size:var(--ks-hs-m,26px)}
 	.ks-slider .ks-slide .ks-d{font-size:var(--ks-ds-m,14px)}
 	.ks-slider .ks-slide .ks-btn{font-size:var(--ks-bs-m,14px)}
@@ -86,12 +72,11 @@
 	.ks-content{text-align:var(--ks-ta-m,var(--ks-ta-t,var(--ks-ta,start)))}
 	.ks-btns{justify-content:var(--ks-j-m,var(--ks-j-t,var(--ks-j,flex-start)))}
 	.ks-media{background-image:var(--ks-bg-m,var(--ks-bg,none))}
-	.ks-arrow{width:30px;height:30px;margin-top:-15px}
 }
 @media (max-width:900px){
 	.ks-layout-split{grid-template-columns:1fr}
-	.ks-layout-split.ks-stack-top{grid-template-rows:minmax(0,38%) minmax(0,1fr)}
-	.ks-layout-split.ks-stack-bottom{grid-template-rows:minmax(0,1fr) minmax(0,38%)}
+	.ks-layout-split.ks-stack-top{grid-template-rows:calc(var(--ks-cur-h) * .38) minmax(min-content,1fr)}
+	.ks-layout-split.ks-stack-bottom{grid-template-rows:minmax(min-content,1fr) calc(var(--ks-cur-h) * .38)}
 	.ks-layout-split.ks-stack-top .ks-media{order:0}
 	.ks-layout-split.ks-stack-top .ks-inner{order:1}
 	.ks-layout-split.ks-stack-bottom .ks-media{order:2}
@@ -100,65 +85,61 @@
 }
 @media (prefers-reduced-motion:reduce){
 	/* JS limits slide transitions to a short duration; do not override them with !important. */
-	.ks-btn,.ks-dot:before,.ks-arrow{transition:none!important}
+	.ks-btn,.ks-slider button,.ks-slider button:before,.ks-carousel button,.ks-carousel button:before{transition:none!important}
 }
 
 
 /* Responsive carousel layouts */
 .ks-carousel,.ks-carousel *{box-sizing:border-box}
 .ks-carousel{position:relative;width:100%;max-width:100%;direction:ltr;margin:0;padding:0}
-.ks-carousel{padding:var(--ks-slider-padding,0)!important;border:var(--ks-slider-border-width,0) solid var(--ks-slider-border-color,#ddd);border-radius:var(--ks-slider-radius,0);}
-.ks-carousel-toolbar{display:flex;justify-content:flex-end;gap:8px;margin-block-end:10px}
-.ks-carousel-toolbar button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid #dcdcde;border-radius:50%;background:#fff;color:#1d2327;font-size:20px;line-height:1;cursor:pointer}
-.ks-carousel-toolbar button:hover{background:#F05C41;border-color:#F05C41;color:#fff}
+.ks-carousel{padding:var(--ks-slider-padding,0)!important;border:var(--ks-slider-border-width,0) solid var(--ks-slider-border-color,var(--kashida-border,#DCDCDE));border-radius:var(--ks-slider-radius,0);}
 .ks-carousel-track{display:flex;align-items:stretch;gap:var(--ks-cgap,18px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;scroll-behavior:smooth;padding:2px 1px 2px;overscroll-behavior-inline:contain;touch-action:pan-x pan-y; -webkit-overflow-scrolling:touch}
-.ks-carousel-track:focus-visible{outline:2px solid #F05C41;outline-offset:2px}
+.ks-carousel-track:focus-visible{outline:2px solid var(--kashida-primary,#C43D22);outline-offset:2px}
 .ks-carousel-track::-webkit-scrollbar{display:none;width:0;height:0}
-.ks-carousel-item{flex:0 0 calc((100% - (var(--ks-cv-d,4) - 1)*var(--ks-cgap,18px))/var(--ks-cv-d,4));min-width:0;overflow:hidden;border:var(--ks-card-border-width,1px) solid var(--ks-card-border-color,#e2e4e7);border-radius:var(--ks-carousel-radius,10px);background:#fff;color:#1d2327;scroll-snap-align:start;display:flex;flex-direction:column;text-align:start}
+.ks-carousel-item{flex:0 0 calc((100% - (var(--ks-cv-d,4) - 1)*var(--ks-cgap,18px))/var(--ks-cv-d,4));min-width:0;overflow:hidden;border:var(--ks-card-border-width,1px) solid var(--ks-card-border-color,var(--kashida-border,#DCDCDE));border-radius:var(--ks-carousel-radius,10px);background:#fff;color:var(--kashida-text,#1D2327);scroll-snap-align:start;display:flex;flex-direction:column;text-align:start}
 .ks-carousel-image-link{display:block;line-height:0}
-.ks-carousel-card-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f0f0f1}
-.ks-carousel-no-image{background:linear-gradient(135deg,#f0f0f1,#dcdcde)}
+.ks-carousel-card-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--kashida-surface-3,#F0F0F1)}
+.ks-carousel-no-image{background:linear-gradient(135deg,var(--kashida-surface-3,#F0F0F1),var(--kashida-border,#DCDCDE))}
 .ks-carousel-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px;padding:14px}
 .ks-carousel-title{margin:0;color:inherit;font-size:17px;line-height:1.35;font-weight:600}
-.ks-carousel-desc{margin:0;color:#646970;font-size:14px;line-height:1.55}
+.ks-carousel-desc{margin:0;color:var(--kashida-muted,#646970);font-size:14px;line-height:1.55}
 .ks-carousel-price{font-weight:700;font-size:16px}
-.ks-carousel-link{display:inline-block;margin-block-start:auto;padding:8px 12px;border-radius:5px;background:#F05C41;color:#fff!important;text-decoration:none;font-size:13px;font-weight:600}
-.ks-carousel-centered .ks-carousel-item{scroll-snap-align:center}
-.ks-carousel-centered .ks-carousel-item:first-child{margin-inline-start:calc((100% - (100% - (var(--ks-cv-d,3) - 1)*var(--ks-cgap,18px))/var(--ks-cv-d,3))/2)}
+.ks-carousel-link{display:inline-block;margin-block-start:auto;padding:8px 12px;border-radius:5px;background:var(--kashida-primary,#C43D22);color:#fff!important;text-decoration:none;font-size:13px;font-weight:600}
+.ks-carousel-centered{--ks-cv:var(--ks-cv-d,3)}
+/* Side padding of half the free space lets every card, including the first and last, reach the centre. */
+.ks-carousel-centered .ks-carousel-track{padding-inline:calc((100% - (100% - (var(--ks-cv) - 1)*var(--ks-cgap,18px))/var(--ks-cv))/2)}
+.ks-carousel-centered .ks-carousel-item{flex-basis:100%;scroll-snap-align:center}
+@media(max-width:900px){.ks-carousel-centered{--ks-cv:var(--ks-cv-t,2)}}
+@media(max-width:600px){.ks-carousel-centered{--ks-cv:var(--ks-cv-m,1)}}
 .ks-carousel-image{display:block}
-.ks-carousel-compact .ks-carousel-card-image{aspect-ratio:16/10}
-.ks-carousel-compact .ks-carousel-body{padding:10px;gap:5px}
-.ks-carousel-compact .ks-carousel-title{font-size:15px}
-.ks-carousel-product .ks-carousel-item{box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .ks-carousel[dir=rtl]{direction:rtl}
 @media(max-width:900px){.ks-carousel-item{flex-basis:calc((100% - (var(--ks-cv-t,2) - 1)*var(--ks-cgap,18px))/var(--ks-cv-t,2))}}
-@media(max-width:600px){.ks-carousel-item{flex-basis:calc((100% - (var(--ks-cv-m,1) - 1)*var(--ks-cgap,18px))/var(--ks-cv-m,1))}.ks-carousel-toolbar button{width:32px;height:32px}}
+@media(max-width:600px){.ks-carousel-item{flex-basis:calc((100% - (var(--ks-cv-m,1) - 1)*var(--ks-cgap,18px))/var(--ks-cv-m,1))}}
 @media(prefers-reduced-motion:reduce){.ks-carousel-track{scroll-behavior:auto}}
 
-.ks-carousel-dots{display:flex;justify-content:center;gap:5px;margin-block-start:8px}.ks-carousel-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#c3c4c7;cursor:pointer}.ks-carousel-dot[aria-current=true]{background:#F05C41;transform:scale(1.15)}
 
 /* v1.3.1: consistent animation and carousel metadata styling */
 .ks-slider .ks-slide{backface-visibility:hidden}
-.ks-carousel-date{display:block;color:#646970;font-size:12px;line-height:1.4}
+.ks-carousel-date{display:block;color:var(--kashida-muted,#646970);font-size:12px;line-height:1.4}
 .ks-carousel-image .ks-carousel-body{padding:10px 12px}
 .ks-carousel-image .ks-carousel-desc,.ks-carousel-image .ks-carousel-price,.ks-carousel-image .ks-carousel-link{display:none}
 
 
 /* v1.3.6: apply the editor's design settings to carousel cards. */
-.ks-carousel-item{background:var(--ks-card-bg,#fff);color:var(--ks-card-hc,#1d2327);border-radius:var(--ks-card-btn-radius,10px);text-align:var(--ks-card-align,start)}
-.ks-carousel-media{position:relative;display:block;overflow:hidden;width:100%;background:var(--ks-card-bg,#f0f0f1);line-height:0}
+.ks-carousel-item{background:var(--ks-card-bg,#fff);color:var(--ks-card-hc,var(--kashida-text,#1D2327));border-radius:var(--ks-card-btn-radius,10px);text-align:var(--ks-card-align,start)}
+.ks-carousel-media{position:relative;display:block;overflow:hidden;width:100%;background:var(--ks-card-bg,var(--kashida-surface-3,#F0F0F1));line-height:0}
 .ks-carousel-media picture{display:block;width:100%}
 .ks-carousel-card-image{width:100%;height:auto;aspect-ratio:4/3;object-fit:var(--ks-card-size,cover);object-position:var(--ks-card-px,50%) var(--ks-card-py,50%);background:transparent}
-.ks-carousel-no-image{min-height:120px;background:var(--ks-card-bg,linear-gradient(135deg,#f0f0f1,#dcdcde))}
+.ks-carousel-no-image{min-height:120px;background:var(--ks-card-bg,linear-gradient(135deg,var(--kashida-surface-3,#F0F0F1),var(--kashida-border,#DCDCDE)))}
 .ks-carousel-image-overlay{position:absolute;inset:0;pointer-events:none;background:var(--ks-card-overlay,transparent)}
-.ks-carousel-body{padding:var(--ks-card-pad,14px);gap:8px;align-items:var(--ks-card-align,start);justify-content:var(--ks-card-valign,flex-start);background:var(--ks-card-bg,#fff);color:var(--ks-card-hc,#1d2327);text-align:var(--ks-card-align,start)}
+.ks-carousel-body{padding:var(--ks-card-pad,14px);gap:8px;align-items:var(--ks-card-align,start);justify-content:var(--ks-card-valign,flex-start);background:var(--ks-card-bg,#fff);color:var(--ks-card-hc,var(--kashida-text,#1D2327));text-align:var(--ks-card-align,start)}
 .ks-carousel-body.ks-ov-content{background:var(--ks-card-overlay,transparent)}
 .ks-carousel-body.ks-ov-none{background:transparent}
-.ks-carousel-title{width:100%;max-width:var(--ks-card-max,100%);color:var(--ks-card-hc,#1d2327);font-size:var(--ks-card-hs,17px);font-weight:var(--ks-card-hw,600);line-height:1.35}
-.ks-carousel-desc{width:100%;max-width:var(--ks-card-max,100%);color:var(--ks-card-dc,#646970);font-size:var(--ks-card-ds,14px);font-weight:var(--ks-card-dw,400);line-height:1.55}
-.ks-carousel-date{color:var(--ks-card-dc,#646970)}
-.ks-carousel-price{color:var(--ks-card-hc,#1d2327);font-size:var(--ks-card-ds,16px);font-weight:700}
-.ks-carousel-link{padding:.65em 1.1em;border-radius:var(--ks-card-btn-radius,5px);background:var(--ks-card-btn-bg,#F05C41);color:var(--ks-card-btn-color,#fff)!important;font-size:var(--ks-card-btn-size,13px);align-self:var(--ks-card-align,start);text-align:center}
+.ks-carousel-title{width:100%;max-width:var(--ks-card-max,100%);color:var(--ks-card-hc,var(--kashida-text,#1D2327));font-size:var(--ks-card-hs,17px);font-weight:var(--ks-card-hw,600);line-height:1.35}
+.ks-carousel-desc{width:100%;max-width:var(--ks-card-max,100%);color:var(--ks-card-dc,var(--kashida-muted,#646970));font-size:var(--ks-card-ds,14px);font-weight:var(--ks-card-dw,400);line-height:1.55}
+.ks-carousel-date{color:var(--ks-card-dc,var(--kashida-muted,#646970))}
+.ks-carousel-price{color:var(--ks-card-hc,var(--kashida-text,#1D2327));font-size:var(--ks-card-ds,16px);font-weight:700}
+.ks-carousel-link{padding:.65em 1.1em;border-radius:var(--ks-card-btn-radius,5px);background:var(--ks-card-btn-bg,var(--kashida-primary,#C43D22));color:var(--ks-card-btn-color,#fff)!important;font-size:var(--ks-card-btn-size,13px);align-self:var(--ks-card-align,start);text-align:center}
 .ks-carousel-item .ks-carousel-body.ks-ov-content{background:var(--ks-card-overlay,transparent)}
 @media(max-width:900px){.ks-carousel-body{padding:var(--ks-card-pad-t,12px)}.ks-carousel-title{font-size:var(--ks-card-hs-t,var(--ks-card-hs,17px))}.ks-carousel-desc{font-size:var(--ks-card-ds-t,var(--ks-card-ds,14px))}.ks-carousel-link{font-size:var(--ks-card-btn-size-t,var(--ks-card-btn-size,13px))}}
 @media(max-width:600px){.ks-carousel-body{padding:var(--ks-card-pad-m,10px)}.ks-carousel-title{font-size:var(--ks-card-hs-m,var(--ks-card-hs-t,var(--ks-card-hs,17px)))}.ks-carousel-desc{font-size:var(--ks-card-ds-m,var(--ks-card-ds-t,var(--ks-card-ds,14px)))}.ks-carousel-link{font-size:var(--ks-card-btn-size-m,var(--ks-card-btn-size-t,var(--ks-card-btn-size,13px)))}}
@@ -167,11 +148,6 @@
 /* v1.3.7: carousel card radius, circular image mode and side navigation. */
 .ks-carousel{--ks-carousel-radius:10px}
 .ks-carousel-item{border-radius:var(--ks-carousel-radius,10px)!important}
-.ks-carousel .ks-carousel-toolbar{position:static;display:block;margin:0}
-.ks-carousel .ks-carousel-toolbar button{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.14);background:#fff;color:#1d2327;border:1px solid #dcdcde}
-.ks-carousel .ks-carousel-prev{inset-inline-start:8px}
-.ks-carousel .ks-carousel-next{inset-inline-end:8px}
-.ks-carousel .ks-carousel-dots{position:relative;z-index:2}
 .ks-carousel-shape-square .ks-carousel-media{width:min(100%,260px);aspect-ratio:1/1;border-radius:0;margin-inline:auto}
 .ks-carousel-shape-square .ks-carousel-card-image{width:100%;height:100%;aspect-ratio:1/1;border-radius:0;object-fit:cover}
 .ks-carousel-shape-square .ks-carousel-no-image{width:100%;height:100%;min-height:0;border-radius:0;aspect-ratio:1/1}
@@ -185,11 +161,162 @@
 .ks-carousel-shape-circle .ks-carousel-media picture{width:100%;height:100%}
 .ks-carousel-shape-circle .ks-carousel-image-link{width:100%;height:100%}
 .ks-carousel-shape-circle .ks-carousel-image-link img{height:100%}
-@media(max-width:600px){.ks-carousel .ks-carousel-toolbar button{width:32px;height:32px}.ks-carousel .ks-carousel-prev{inset-inline-start:4px}.ks-carousel .ks-carousel-next{inset-inline-end:4px}.ks-carousel-shape-circle .ks-carousel-media{width:min(100%,220px)}}
+@media(max-width:600px){.ks-carousel-shape-circle .ks-carousel-media{width:min(100%,220px)}}
 
 /* v1.3.8: configurable radius for all slider containers */
 .ks-slider,.ks-carousel{border-radius:var(--ks-slider-radius,0px)}
 .ks-slider{clip-path:inset(0 round var(--ks-slider-radius,0px))}
 
 /* Configurable spacing between carousel image and text */
-.ks-carousel{--ks-image-text-gap:8px}.ks-carousel-media{margin-bottom:var(--ks-image-text-gap)}.ks-carousel-body{padding-top:0}
+.ks-carousel{--ks-image-text-gap:8px}
+.ks-carousel-media + .ks-carousel-body{padding-top:var(--ks-image-text-gap)}
+.ks-carousel-shape-circle .ks-carousel-media{margin-top:16px}
+/* Tablet and mobile alignment of card text */
+@media(max-width:900px){.ks-carousel-body{--ks-card-align:var(--ks-card-align-t)}}
+@media(max-width:600px){.ks-carousel-body{--ks-card-align:var(--ks-card-align-m)}}
+
+/*
+ * Navigation. One design for sliders and carousels.
+ * Themes often style every button on the page, so all properties are reset first with a selector stronger than a plain button rule.
+ * Override the accent with: .ks-slider,.ks-carousel{--ks-nav-accent:var(--kashida-text,#1D2327)}
+ */
+.ks-slider,.ks-carousel{--ks-nav-accent:var(--kashida-primary,#C43D22);--ks-nav-size:44px}
+.ks-slider button[type=button],.ks-carousel button[type=button]{-webkit-appearance:none;appearance:none;float:none;min-width:0;min-height:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font-size:0;line-height:1;letter-spacing:0;text-indent:0;text-decoration:none;cursor:pointer}
+.ks-slider button[type=button]:after,.ks-carousel button[type=button]:after{content:none}
+.ks-slider button.ks-arrow[type=button],.ks-carousel button.ks-carousel-nav[type=button]{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;width:var(--ks-nav-size);height:var(--ks-nav-size);border-radius:50%;background:rgba(255,255,255,.94);color:var(--kashida-text,#1D2327);box-shadow:0 2px 10px rgba(0,0,0,.2);transition:background .2s,color .2s,box-shadow .2s,opacity .2s}
+.ks-slider .ks-arrow svg,.ks-carousel .ks-carousel-nav svg{display:block;flex:none;width:20px;height:20px;max-width:none}
+.ks-rtl .ks-arrow svg,.ks-carousel[dir=rtl] .ks-carousel-nav svg{transform:scaleX(-1)}
+.ks-slider button.ks-arrow[type=button]:hover,.ks-carousel button.ks-carousel-nav[type=button]:hover{background:var(--ks-nav-accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.ks-slider button.ks-arrow[type=button]:disabled,.ks-carousel button.ks-carousel-nav[type=button]:disabled{background:rgba(255,255,255,.94);color:var(--kashida-text,#1D2327);box-shadow:none;opacity:.4;cursor:default}
+.ks-slider a:focus-visible,.ks-slider button[type=button]:focus-visible,.ks-carousel a:focus-visible,.ks-carousel button[type=button]:focus-visible{outline:3px solid #fff;outline-offset:1px;box-shadow:0 0 0 6px var(--kashida-text,#1D2327)}
+/* Slider arrows (mechanics are always LTR; RTL sites get mirrored positions) */
+.ks-slider button.ks-arrow[type=button]{top:50%;margin-top:calc(var(--ks-nav-size) / -2)}
+.ks-slider .ks-prev{left:calc(var(--ks-slider-padding,0px) + 14px)}.ks-slider .ks-next{right:calc(var(--ks-slider-padding,0px) + 14px)}
+.ks-rtl .ks-prev{left:auto;right:calc(var(--ks-slider-padding,0px) + 14px)}.ks-rtl .ks-next{right:auto;left:calc(var(--ks-slider-padding,0px) + 14px)}
+/* Carousel arrows: centred on the images (--ks-nav-y is measured by frontend.js) */
+.ks-carousel button.ks-carousel-nav[type=button]{top:var(--ks-nav-y,50%);margin-top:calc(var(--ks-nav-size) / -2)}
+.ks-carousel .ks-carousel-prev{inset-inline-start:calc(var(--ks-slider-padding,0px) + 10px)}
+.ks-carousel .ks-carousel-next{inset-inline-end:calc(var(--ks-slider-padding,0px) + 10px)}
+/* Slider dots and pause: a dark capsule keeps them readable on any image */
+.ks-controls{position:absolute;left:50%;bottom:calc(var(--ks-slider-padding,0px) + 14px);z-index:5;display:flex;align-items:center;max-width:calc(100% - 28px);padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.55);transform:translateX(-50%)}
+.ks-dots{display:flex;min-width:0}
+.ks-slider button.ks-dot[type=button],.ks-carousel button.ks-carousel-dot[type=button]{position:relative;display:block;flex:0 1 24px;width:24px;min-width:10px;height:24px}
+.ks-slider button.ks-dot:before,.ks-carousel button.ks-carousel-dot:before{content:"";position:absolute;top:8px;left:50%;width:8px;height:8px;margin:0;border-radius:4px;background:rgba(255,255,255,.6);transform:translateX(-50%);transition:width .2s,background .2s}
+.ks-slider button.ks-dot[type=button]:hover:before{background:#fff}
+.ks-slider button.ks-dot[aria-current=true],.ks-carousel button.ks-carousel-dot[aria-current=true]{flex-basis:34px;width:34px;min-width:26px}
+.ks-slider button.ks-dot[aria-current=true]:before,.ks-carousel button.ks-carousel-dot[aria-current=true]:before{width:24px;background:#fff}
+.ks-slider button.ks-pause[type=button],.ks-carousel button.ks-pause[type=button]{display:flex;flex:none;align-items:center;justify-content:center;width:24px;height:24px;color:#fff}
+.ks-pause .ks-ico{display:block;flex:none;width:9px;height:11px;border-inline:3px solid currentColor}
+.ks-pause.is-paused .ks-ico{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+/* Carousel dots sit on the page background */
+.ks-carousel .ks-carousel-dots{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;margin-block-start:14px}
+.ks-carousel button.ks-carousel-dot[hidden]{display:none}
+.ks-carousel button.ks-carousel-dot:before{background:var(--kashida-subtle,#8C8F94)}
+.ks-carousel button.ks-carousel-dot[type=button]:hover:before{background:var(--kashida-text-2,#50575E)}
+.ks-carousel button.ks-carousel-dot[aria-current=true]:before{background:var(--ks-nav-accent)}
+.ks-carousel button.ks-pause[type=button]{color:var(--kashida-text-2,#50575E)}
+/* Keep text and buttons clear of the navigation */
+.ks-has-arrows .ks-inner{padding-inline:max(var(--ks-sp,48px),72px)}
+@media (max-width:900px){
+	.ks-has-arrows .ks-inner{padding-inline:max(var(--ks-sp-t,32px),72px)}
+	.ks-has-controls .ks-inner{padding-bottom:max(var(--ks-sp-t,32px),60px)}
+}
+@media (max-width:600px){
+	/* On phones the arrows sit in the bottom corners, beside the dots, instead of over the text. */
+	.ks-slider,.ks-carousel{--ks-nav-size:40px}
+	.ks-has-arrows .ks-inner{padding-inline:var(--ks-sp-m,20px)}
+	.ks-has-controls .ks-inner,.ks-has-arrows .ks-inner{padding-bottom:max(var(--ks-sp-m,20px),60px)}
+	.ks-slider button.ks-arrow[type=button]{top:auto;bottom:calc(var(--ks-slider-padding,0px) + 10px);margin:0}
+	.ks-slider .ks-controls{max-width:calc(100% - 124px)}
+}
+
+
+/* Every card already fits: centre the cards and hide controls that have nothing to move. */
+.ks-static .ks-carousel-track{justify-content:center}
+.ks-carousel.ks-static button.ks-carousel-nav[type=button],.ks-carousel.ks-static .ks-carousel-dots,.ks-static .ks-copy{display:none}
+
+/* Text entrance: each text element follows the previous one. */
+.ks-text .ks-content>*{--ks-n:0}
+.ks-text .ks-content>:nth-child(2){--ks-n:1}
+.ks-text .ks-content>:nth-child(3){--ks-n:2}
+.ks-text .ks-content>:nth-child(4){--ks-n:3}
+.ks-text .ks-content>:nth-child(n+5){--ks-n:4}
+.ks-text .ks-slide{--ks-side:36px}
+.ks-text .ks-slide[dir=rtl]{--ks-side:-36px}
+.ks-text .ks-slide.is-active .ks-content>*{animation:ks-text-fade .7s var(--ks-text-ease,ease) both;animation-delay:calc(var(--ks-n)*var(--ks-stagger,120ms) + .1s)}
+.ks-text-up .ks-slide.is-active .ks-content>*{animation-name:ks-text-up}
+.ks-text-side .ks-slide.is-active .ks-content>*{animation-name:ks-text-side}
+.ks-text .ks-slide.is-dragged-in .ks-content>*{opacity:0}
+@keyframes ks-text-fade{from{opacity:0}}
+@keyframes ks-text-up{from{opacity:0;transform:translateY(28px)}}
+@keyframes ks-text-side{from{opacity:0;transform:translateX(var(--ks-side))}}
+
+/* Slow image movement. The image moves inside its own area, so it never covers the text of a split slide. */
+.ks-motion .ks-slide .ks-media{overflow:hidden;background-image:none}
+.ks-motion .ks-media:before{content:"";position:absolute;inset:0;background-image:var(--ks-bg,none);background-repeat:no-repeat;background-size:var(--ks-size,cover);background-position:var(--ks-px,50%) var(--ks-py,50%)}
+.ks-motion .ks-slide.is-active .ks-media:before,.ks-motion .ks-slide.is-leaving .ks-media:before{animation:ks-motion-in var(--ks-motion-dur,8s) linear both}
+.ks-motion-out .ks-slide.is-active .ks-media:before,.ks-motion-out .ks-slide.is-leaving .ks-media:before{animation-name:ks-motion-out}
+.ks-motion-pan .ks-slide.is-active .ks-media:before,.ks-motion-pan .ks-slide.is-leaving .ks-media:before{animation-name:ks-motion-pan}
+.ks-motion.is-paused .ks-slide .ks-media:before{animation-play-state:paused}
+@media (max-width:600px){.ks-motion .ks-media:before{background-image:var(--ks-bg-m,var(--ks-bg,none))}}
+@keyframes ks-motion-in{from{transform:scale(1)}to{transform:scale(calc(1 + var(--ks-motion,.1)))}}
+@keyframes ks-motion-out{from{transform:scale(calc(1 + var(--ks-motion,.1)))}to{transform:scale(1)}}
+@keyframes ks-motion-pan{from{transform:translateX(calc(var(--ks-motion,.1)*-48%)) scale(calc(1 + var(--ks-motion,.1)))}to{transform:translateX(calc(var(--ks-motion,.1)*48%)) scale(calc(1 + var(--ks-motion,.1)))}}
+
+/* Dragging */
+.ks-drag .ks-track,.ks-drag .ks-carousel-track{cursor:grab}
+.ks-static.ks-drag .ks-carousel-track{cursor:auto}
+.ks-drag.is-dragging .ks-track,.ks-drag.is-dragging .ks-carousel-track,.ks-drag.is-dragging a{cursor:grabbing}
+.is-dragging .ks-track,.is-dragging .ks-carousel-track{-webkit-user-select:none;user-select:none}
+
+/* Time left before autoplay moves on (is-playing restarts with every wait) */
+.ks-progress{display:block;height:3px;overflow:hidden;background:rgba(127,127,127,.3)}
+.ks-slider .ks-progress{position:absolute;z-index:5;bottom:var(--ks-slider-padding,0px);left:var(--ks-slider-padding,0px);right:var(--ks-slider-padding,0px)}
+.ks-carousel .ks-progress{margin-block-start:12px;border-radius:2px}
+.ks-static .ks-progress{display:none}
+.ks-progress:before{content:"";display:block;height:100%;background:var(--ks-nav-accent);transform:scaleX(0);transform-origin:left}
+.ks-progress-dot button.ks-dot[type=button][aria-current=true]:after,.ks-progress-dot button.ks-carousel-dot[type=button][aria-current=true]:after{content:"";position:absolute;top:8px;left:calc(50% - 12px);width:24px;height:8px;border-radius:4px;background:var(--ks-nav-accent);transform:scaleX(0);transform-origin:left}
+.ks-carousel.ks-progress-dot button.ks-carousel-dot[aria-current=true]:before{background:var(--kashida-border-strong,#C3C4C7)}
+.ks-rtl .ks-progress:before,.ks-carousel[dir=rtl] .ks-progress:before,.ks-rtl.ks-progress-dot button.ks-dot[type=button]:after,.ks-carousel[dir=rtl].ks-progress-dot button.ks-carousel-dot[type=button]:after{transform-origin:right}
+.is-playing .ks-progress:before,.ks-progress-dot.is-playing button.ks-dot[type=button][aria-current=true]:after,.ks-progress-dot.is-playing button.ks-carousel-dot[type=button][aria-current=true]:after{animation:ks-progress var(--ks-interval,5s) linear both}
+@keyframes ks-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+	.ks-text .ks-slide .ks-content>*,.ks-motion .ks-slide .ks-media:before{animation:none!important}
+	.ks-progress{display:none}
+	.ks-progress-dot button[type=button]:after{display:none!important}
+	.ks-carousel.ks-progress-dot button.ks-carousel-dot[aria-current=true]:before{background:var(--ks-nav-accent)}
+}
+
+/*
+ * Logo gallery: images only, never cropped. Shares the container, arrows and dots with carousels.
+ */
+.ks-logos{--ks-logo-cv:var(--ks-cv-d,5);--ks-logo-mh:var(--ks-logo-h,64px)}
+.ks-logos .ks-logos-list{display:flex;flex-wrap:wrap;gap:var(--ks-cgap,24px);justify-content:var(--ks-logo-align,center);margin:0;padding:0}
+.ks-logos .ks-logo{display:flex;min-width:0;border:var(--ks-card-border-width,0) solid var(--ks-card-border-color,transparent);border-radius:var(--ks-carousel-radius,8px);background:var(--ks-logo-bg,transparent);overflow:hidden}
+.ks-logos-grid .ks-logo{flex:0 0 calc((100% - (var(--ks-logo-cv) - 1)*var(--ks-cgap,24px))/var(--ks-logo-cv) - .01px)}
+.ks-logos .ks-logo-box{display:flex;flex:1;align-items:center;justify-content:center;min-width:0;min-height:calc(var(--ks-logo-mh) + 2*var(--ks-logo-pad,16px));padding:var(--ks-logo-pad,16px);text-decoration:none;box-shadow:none}
+.ks-logos .ks-logo-box .ks-logo-img{display:block;width:auto;height:auto;max-width:100%;max-height:var(--ks-logo-mh);margin:0;padding:0;border:0;border-radius:0;box-shadow:none;object-fit:contain;opacity:var(--ks-logo-opacity,1);transition:filter .25s,opacity .25s}
+.ks-logo-fx-gray .ks-logo-box .ks-logo-img,.ks-logo-fx-gray_hover .ks-logo-box .ks-logo-img{filter:grayscale(1)}
+.ks-logos .ks-logo-box:hover .ks-logo-img,.ks-logos .ks-logo-box:focus-visible .ks-logo-img{opacity:1}
+.ks-logo-fx-gray_hover .ks-logo-box:hover .ks-logo-img,.ks-logo-fx-gray_hover .ks-logo-box:focus-visible .ks-logo-img{filter:none}
+.ks-logos .ks-logo-box:focus-visible{outline-offset:-3px!important}
+/* Arrows stand beside the logos, not on top of them */
+.ks-logos-nav:not(.ks-static) .ks-carousel-track{margin-inline:calc(var(--ks-nav-size) + 14px)}
+.ks-logos .ks-carousel-prev{inset-inline-start:var(--ks-slider-padding,0px)}
+.ks-logos .ks-carousel-next{inset-inline-end:var(--ks-slider-padding,0px)}
+/* Continuous strip */
+.ks-logos-view{overflow:hidden}
+.ks-logos-marquee .ks-carousel-dots{display:none}
+.ks-logos-marquee.is-running .ks-carousel-dots{display:flex}
+.ks-logos-mover{display:flex;width:max-content;will-change:transform}
+.ks-logos-marquee.is-running .ks-logos-list{flex:none;flex-wrap:nowrap;width:max-content;padding-inline-end:var(--ks-cgap,24px)}
+.ks-logos-marquee .ks-logo{flex:none}
+.ks-logos-marquee .ks-logo-box .ks-logo-img{max-width:calc(var(--ks-logo-mh)*5)}
+@media(max-width:900px){.ks-logos{--ks-logo-cv:var(--ks-cv-t,4)}}
+@media(max-width:600px){.ks-logos{--ks-logo-cv:var(--ks-cv-m,2);--ks-logo-mh:var(--ks-logo-h-m,48px)}}
+
+
+/* Kashida unified accessibility layer. */
+:is([class^="ks-"],[class*=" ks-"]){accent-color:var(--kashida-primary,#C43D22)}
+:is([class^="ks-"],[class*=" ks-"]):focus-visible{outline:2px solid var(--kashida-focus,#C43D22)!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){:is([class^="ks-"],[class*=" ks-"]),:is([class^="ks-"],[class*=" ks-"])::before,:is([class^="ks-"],[class*=" ks-"])::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

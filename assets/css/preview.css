@@ -1,0 +1,8 @@
+/* Kashida Slider - editor preview frame and full-page preview. */
+html{margin:0;padding:0;scrollbar-width:none}
+html::-webkit-scrollbar,.ks-preview::-webkit-scrollbar{display:none}
+.ks-preview{margin:0;padding:0;background:#f0f0f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,sans-serif}
+.ks-preview-editor{overflow:hidden}
+.ks-preview .ks-notice{padding:2rem;text-align:center;color:#50575e}
+.ks-preview-editor [data-ks-el]{cursor:pointer}
+.ks-preview-editor [data-ks-el]:hover{outline:2px dashed #F05C41;outline-offset:3px}

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class KS_Source {
+final class KASHSL_Source {
 
 	public static function hooks() {
 		add_action( 'save_post', array( __CLASS__, 'on_post' ), 10, 2 );
@@ -19,20 +19,20 @@ final class KS_Source {
 	}
 
 	public static function on_post( $post_id, $post ) {
-		if ( ! wp_is_post_revision( $post_id ) && ! wp_is_post_autosave( $post_id ) && KS_Storage::CPT !== $post->post_type ) {
+		if ( ! wp_is_post_revision( $post_id ) && ! wp_is_post_autosave( $post_id ) && KASHSL_Storage::CPT !== $post->post_type ) {
 			self::bump();
 		}
 	}
 
 	public static function on_transition( $new, $old, $post ) {
-		if ( $new !== $old && ( 'publish' === $new || 'publish' === $old ) && KS_Storage::CPT !== $post->post_type ) {
+		if ( $new !== $old && ( 'publish' === $new || 'publish' === $old ) && KASHSL_Storage::CPT !== $post->post_type ) {
 			self::bump();
 		}
 	}
 
 	/** Invalidate every cached dynamic query by changing the version token. */
 	public static function bump() {
-		update_option( 'ks_content_ver', (string) microtime( true ), false );
+		update_option( 'kashsl_content_ver', (string) microtime( true ), false );
 	}
 
 	public static function woo_active() {
@@ -40,7 +40,7 @@ final class KS_Source {
 	}
 
 	public static function excluded_types() {
-		return apply_filters( 'ks_excluded_post_types', array( 'post', 'page', 'attachment', 'product', KS_Storage::CPT, 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation' ) );
+		return apply_filters( 'kashsl_excluded_post_types', array( 'post', 'page', 'attachment', 'product', KASHSL_Storage::CPT, 'wp_block', 'wp_template', 'wp_template_part', 'wp_navigation' ) );
 	}
 
 	/** Public custom post types that could act as a portfolio. */
@@ -56,40 +56,31 @@ final class KS_Source {
 
 	/** Published pages in WordPress menu order, including their hierarchy for the editor tree. */
 	private static function published_pages() {
-		$pages = get_pages( array(
-			'post_status' => 'publish',
-			'sort_column' => 'menu_order,post_title',
-			'sort_order'  => 'ASC',
-			'hierarchical' => true,
-			'parent' => 0,
-		) );
-		$out = array();
-		$append_tree = static function ( $items, $parent_id, $depth ) use ( &$append_tree, &$out ) {
-			foreach ( $items as $page ) {
-				if ( (int) $page->post_parent !== (int) $parent_id ) {
-					continue;
+		$children = array();
+		foreach ( get_pages( array( 'post_status' => 'publish', 'sort_column' => 'menu_order,post_title', 'sort_order' => 'ASC', 'hierarchical' => false ) ) as $page ) {
+			$children[ (int) $page->post_parent ][] = $page;
+		}
+		$out   = array();
+		$stack = array();
+		$push  = static function ( $parent, $depth ) use ( &$stack, &$children ) {
+			if ( isset( $children[ $parent ] ) ) {
+				foreach ( array_reverse( $children[ $parent ] ) as $page ) {
+					$stack[] = array( $page, $depth );
 				}
-				$out[] = array(
-					'id'     => (int) $page->ID,
-					'title'  => wp_strip_all_tags( get_the_title( $page ) ),
-					'parent' => (int) $page->post_parent,
-					'depth'  => (int) $depth,
-				);
-				$children = array_values( array_filter( $items, static function ( $candidate ) use ( $page ) {
-					return (int) $candidate->post_parent === (int) $page->ID;
-				} ) );
-				if ( $children ) {
-					$append_tree( $children, $page->ID, $depth + 1 );
-				}
+				unset( $children[ $parent ] );
 			}
 		};
-		$all_pages = get_pages( array(
-			'post_status' => 'publish',
-			'sort_column' => 'menu_order,post_title',
-			'sort_order'  => 'ASC',
-			'hierarchical' => false,
-		) );
-		$append_tree( $all_pages, 0, 0 );
+		$push( 0, 0 );
+		while ( $stack ) {
+			list( $page, $depth ) = array_pop( $stack );
+			$out[] = array(
+				'id'     => (int) $page->ID,
+				'title'  => wp_strip_all_tags( get_the_title( $page ) ),
+				'parent' => (int) $page->post_parent,
+				'depth'  => $depth,
+			);
+			$push( (int) $page->ID, $depth + 1 );
+		}
 		return $out;
 	}
 
@@ -154,7 +145,7 @@ final class KS_Source {
 			return array();
 		}
 		$ttl = (int) $source['cache_min'] * MINUTE_IN_SECONDS;
-		$key = 'ks_' . md5( wp_json_encode( array( $slider_id, $source, get_option( 'ks_content_ver', '0' ), get_locale() ) ) );
+		$key = 'kashsl_' . md5( wp_json_encode( array( $slider_id, $source, get_option( 'kashsl_content_ver', '0' ), get_locale() ) ) );
 		if ( $use_cache && $ttl > 0 ) {
 			$hit = get_transient( $key );
 			if ( is_array( $hit ) ) {
@@ -172,7 +163,7 @@ final class KS_Source {
 		if ( 'pages' === $source['type'] ) {
 			$ids = array_values( array_unique( array_filter( array_map( 'absint', (array) $source['page_ids'] ) ) ) );
 			if ( ! $ids ) { return array(); }
-			$valid = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post__in' => $ids, 'numberposts' => count( $ids ), 'orderby' => 'post__in' ) );
+			$valid = get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post__in' => $ids, 'numberposts' => count( $ids ), 'has_password' => false, 'orderby' => 'post__in' ) );
 			return self::normalise_items( $valid, $source, 'page' );
 		}
 		$args = array(
@@ -189,13 +180,13 @@ final class KS_Source {
 			// Use a named meta_query clause for numeric price sorting instead of meta_key.
 			// This avoids the WordPress Coding Standards slow_db_query_meta_key warning.
 			$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to sort WooCommerce products by numeric price.
-				'ks_price_clause' => array(
+				'kashsl_price_clause' => array(
 					'key'     => '_price',
 					'compare' => 'EXISTS',
 					'type'    => 'NUMERIC',
 				),
 			);
-			$args['orderby'] = array( 'ks_price_clause' => 'NUMERIC' );
+			$args['orderby'] = array( 'kashsl_price_clause' => $source['order'] );
 		} elseif ( 'menu_order' === $source['orderby'] ) {
 			$args['orderby'] = 'menu_order date';
 		} else {

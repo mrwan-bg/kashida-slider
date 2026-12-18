@@ -2,13 +2,16 @@
 (function () {
 	'use strict';
 
-	var D = window.KS_ADMIN, T = D.i18n, cfg = D.config;
+	var D = window.KASHSL_ADMIN, T = D.i18n, cfg = D.config;
 	var app = document.getElementById('ks-app');
 	if (!D || !app) { return; }
+	/* PHP sends an empty terms map as a JSON array; string keys added to an array are lost by JSON.stringify(). */
+	if (!cfg.source.terms || Array.isArray(cfg.source.terms)) { cfg.source.terms = {}; }
 
-	var custom = cfg.mode === 'custom' || (cfg.mode === 'carousel' && cfg.source.type === 'custom');
+	var logos = cfg.mode === 'logos';
+	var custom = cfg.mode === 'custom' || logos || (cfg.mode === 'carousel' && cfg.source.type === 'custom');
 	var tabKeys = Object.keys(D.tabs);
-	var state = { cur: 0, tab: (cfg.mode === 'carousel' && cfg.source.type === 'custom') ? 'content' : tabKeys[0], device: 'desktop', dirty: false };
+	var state = { cur: 0, tab: (cfg.mode === 'carousel' && cfg.source.type === 'custom') ? 'content' : tabKeys[0], device: 'desktop', dirty: false, rev: 0 };
 	var SIZES = { desktop: 1200, tablet: 768, mobile: 375 };
 	var el = {}, previewTimer = null, previewAbort = null, dragFrom = null, fxBusy = false, fxGuard = null;
 
@@ -37,6 +40,7 @@
 	}
 	function changed(skipPreview) {
 		state.dirty = true;
+		state.rev++;
 		setStatus('dirty', T.unsaved);
 		if (!skipPreview) { schedulePreview(); }
 	}
@@ -69,7 +73,7 @@
 		var set = function (v) {
 			obj[key] = v;
 			changed();
-			if (def.type === 'select' || opts.rerender) { renderPanel(true); }
+			if (def.type === 'select' || def.type === 'toggle' || opts.rerender) { renderPanel(true); }
 			if (key === 'h_d' || key === 'h_t' || key === 'h_m') { fit(); }
 		};
 
@@ -128,15 +132,36 @@
 
 	/* ---------- panel ---------- */
 	function showField(def, o) {
+		if (logos && (def.key === 'pause_hover' || def.key === 'show_pause') && o.logo_display === 'marquee') { return true; }
 		if (!def.show) { return true; }
 		return [].concat(def.show[1]).indexOf(String(o[def.show[0]])) > -1;
 	}
 
+	/* Settings that have no effect in the current slider type are not offered. Their saved values are kept. */
+	function applies(key) {
+		if (!logos && key.indexOf('logo_') === 0) { return false; }
+		if (logos) {
+			var strip = cfg.settings.logo_display === 'marquee', grid = cfg.settings.logo_display === 'grid';
+			if (['logo_speed', 'logo_reverse'].indexOf(key) > -1) { return strip; }
+			if (key === 'pause_hover' || key === 'show_pause') { return true; }
+			if (['autoplay', 'interval', 'loop', 'arrows', 'dots', 'carousel_move', 'carousel_speed', 'mouse_drag', 'progress'].indexOf(key) > -1) { return !strip && !grid; }
+			return key.indexOf('logo_') === 0 || key.indexOf('slider_') === 0 || ['bg_image', 'heading', 'btn1_url', 'btn1_new'].indexOf(key) > -1;
+		}
+		var carousel = cfg.mode === 'carousel';
+		if (!carousel && key.indexOf('carousel_') === 0) { return false; }
+		if (carousel && ['layout', 'split_side', 'split_stack', 'transition', 'direction', 'duration', 'easing', 'text_anim', 'text_stagger', 'image_motion', 'image_motion_size', 'h_d', 'h_t', 'h_m', 'btn2_label', 'btn2_url', 'btn2_new'].indexOf(key) > -1) { return false; }
+		if ((carousel || !custom) && ['b2_style', 'b2_bg', 'b2_color'].indexOf(key) > -1) { return false; }
+		return custom || key !== 'bg_image_m';
+	}
+
 	function renderPanel(keepScroll) {
+		var active = keepScroll && el.body && el.body.contains(document.activeElement) ? document.activeElement.getAttribute('data-key') : null;
 		var scroll = el.body ? el.body.scrollTop : 0;
 		el.tabs.textContent = '';
 		tabKeys.forEach(function (k) {
 			if (cfg.mode === 'carousel' && k === 'content' && !custom) { return; }
+			/* A static grid has no movement to configure. */
+			if (logos && k === 'animation' && cfg.settings.logo_display === 'grid') { return; }
 			el.tabs.appendChild(h('button', { type: 'button', role: 'tab', class: 'ks-tab' + (k === state.tab ? ' is-active' : ''), 'aria-selected': k === state.tab ? 'true' : 'false', text: D.tabs[k], onclick: function () { state.tab = k; renderPanel(); } }));
 		});
 		el.body.textContent = '';
@@ -147,23 +172,23 @@
 			el.body.appendChild(h('p', { class: 'description ks-note', text: T.dynNote }));
 		}
 		if (state.tab === 'source') { renderSource(el.body); }
+		if (logos && state.tab === 'content') { el.body.appendChild(addImagesButton()); }
 		var obj = target();
 		var add = function (def, o) {
 			if (def.tab !== state.tab) { return; }
-			/* Hero/split presets are not meaningful inside a multi-card carousel; use Carousel layout instead. */
-			if (cfg.mode === 'carousel' && ['layout', 'split_side', 'split_stack'].indexOf(def.key) > -1) { return; }
-			if (def.key && def.key.indexOf('carousel_') === 0 && cfg.mode !== 'carousel') { return; }
+			if (!applies(def.key)) { return; }
 			if (def.scope === 'custom' && !custom) { return; }
 			if (!showField(def, o)) { return; }
 			el.body.appendChild(control(def, o));
 		};
 		D.slideFields.forEach(function (d) { add(d, obj); });
-		D.globalFields.forEach(function (d) {
-			if (cfg.mode === 'carousel' && ['transition', 'direction', 'duration'].indexOf(d.key) > -1) { return; }
-			add(d, cfg.settings);
-		});
-		if (state.tab === 'animation' && cfg.mode !== 'carousel') { renderFxPreview(el.body); }
+		var isLogo = function (d) { return d.key.indexOf('logo_') === 0; };
+		/* Logo galleries list their own settings before the shared container settings. */
+		(logos ? D.globalFields.filter(isLogo).concat(D.globalFields.filter(function (d) { return !isLogo(d); })) : D.globalFields).forEach(function (d) { add(d, cfg.settings); });
+		if (state.tab === 'animation' && cfg.mode !== 'carousel' && !logos) { renderFxPreview(el.body); }
 		if (keepScroll) { el.body.scrollTop = scroll; }
+		/* Rebuilding the panel must not drop keyboard focus. */
+		if (active) { var again = el.body.querySelector('[data-key="' + active + '"]'); if (again && again.focus) { again.focus({ preventScroll: true }); } }
 	}
 
 	/* ---------- animation preview control ---------- */
@@ -212,6 +237,32 @@
 		fit();
 	}
 
+	/* True for the placeholder item of a new slider that has not been edited yet. */
+	function untouched(slide) {
+		var d = D.defaults.slides[0];
+		return Object.keys(d).every(function (k) { return String(slide[k]).toLowerCase() === String(d[k]).toLowerCase(); });
+	}
+	function addImagesButton() {
+		return h('button', { type: 'button', class: 'button button-primary ks-add-media-items', text: T.addImages || 'Add multiple images', onclick: function () {
+			pickImages(function (attachments) {
+				if (!attachments.length) { return; }
+				var added = 0;
+				if (cfg.slides.length === 1 && untouched(cfg.slides[0])) { cfg.slides = []; }
+				attachments.forEach(function (a) {
+					if (cfg.slides.length >= D.maxSlides) { return; }
+					var slide = clone(D.defaults.slides[0]), full = a.url || (a.sizes && a.sizes.full ? a.sizes.full.url : '');
+					/* Logos are displayed small, so the original upload is not needed when WordPress made a large size. */
+					slide.bg_image = logos && a.sizes && a.sizes.large ? a.sizes.large.url : full;
+					if (logos) { slide.heading = a.alt || a.title || ''; }
+					else if (a.title) { slide.heading = a.title; }
+					cfg.slides.push(slide); added++;
+				});
+				state.cur = cfg.slides.length - 1; state.tab = 'content'; changed(); renderStrip(); renderPanel(); schedulePreview(0);
+				if (added < attachments.length) { window.alert(T.maxSlides || 'The maximum number of items has been reached.'); }
+			});
+		} });
+	}
+
 	function renderSource(box) {
 		var S = cfg.source, src = D.sources, type = S.type;
 		var again = function () { renderPanel(true); };
@@ -233,21 +284,7 @@
 		}));
 		if (type === 'custom' && cfg.mode === 'carousel') {
 			box.appendChild(h('p', { class: 'description', text: T.customItemsHelp || 'Add and manage carousel items in the Content tab.' }));
-			box.appendChild(h('button', { type: 'button', class: 'button button-primary ks-add-media-items', text: T.addImages || 'Add multiple images', onclick: function () {
-				pickImages(function (attachments) {
-					if (!attachments.length) { return; }
-					var added = 0;
-					attachments.forEach(function (a) {
-						if (cfg.slides.length >= D.maxSlides) { return; }
-						var slide = clone(D.defaults.slides[0]);
-						slide.bg_image = a.url || (a.sizes && a.sizes.full ? a.sizes.full.url : '');
-						if (a.title && (!slide.heading || slide.heading === D.defaults.slides[0].heading)) { slide.heading = a.title; }
-						cfg.slides.push(slide); added++;
-					});
-					if (added) { custom = true; state.cur = cfg.slides.length - 1; state.tab = 'content'; changed(); renderStrip(); renderPanel(); schedulePreview(0); }
-					if (added < attachments.length) { window.alert(T.maxSlides || 'The maximum number of items has been reached.'); }
-				});
-			} }));
+			box.appendChild(addImagesButton());
 			if (cfg.slides.length) { box.appendChild(h('p', { class: 'description ks-custom-count', text: (T.customItemCount || 'Custom items') + ': ' + cfg.slides.length })); }
 			return;
 		}
@@ -264,7 +301,7 @@
 				var matches = pageItems.filter(function (page) { return page.title.toLowerCase().indexOf(q) !== -1; });
 				if (!matches.length) { list.appendChild(h('p', { class: 'description', text: T.pageNone || 'No published pages match your search.' })); }
 				matches.forEach(function (page) {
-					var id = Number(page.id), cb = h('input', { type: 'checkbox', checked: selected.indexOf(id) !== -1, onchange: function (e) { if (e.target.checked && selected.indexOf(id) === -1) { selected.push(id); } else if (!e.target.checked) { selected = selected.filter(function (x) { return x !== id; }); } S.page_ids = selected.slice(); changed(); drawPages(); } });
+					var id = Number(page.id), cb = h('input', { type: 'checkbox', checked: selected.indexOf(id) !== -1, onchange: function (e) { if (e.target.checked && selected.indexOf(id) === -1) { selected.push(id); } else if (!e.target.checked) { selected = selected.filter(function (x) { return x !== id; }); } S.page_ids = selected.slice(); changed(); drawOrder(); } });
 					list.appendChild(h('label', { class: 'ks-page-option' + (page.depth ? ' ks-page-option-child' : '') }, [cb, h('span', { class: 'ks-page-tree-title', text: (page.depth ? ('— '.repeat(Math.min(Number(page.depth), 8))) : '') + page.title })]));
 				});
 			}
@@ -299,9 +336,11 @@
 			box.appendChild(sel(T.postType, 'post_type', Object.keys(src.portfolio.types).map(function (k) { return [k, src.portfolio.types[k].label + ' (' + k + ')']; }), S, function () { S.terms = {}; again(); }));
 			taxes = src.portfolio.types[S.post_type].taxes;
 		} else {
-			taxes = src[type].taxes;
+			taxes = (src[type] && src[type].taxes) || {};
 		}
 
+		/* Selected pages have their own list and order, so count, term filters and sorting do not apply. */
+		if (type !== 'pages') {
 		box.appendChild(num(T.count, 'count', S, 1, 20));
 
 		var tk = Object.keys(taxes);
@@ -322,10 +361,13 @@
 			box.appendChild(h('fieldset', { class: 'ks-fieldset' }, [h('legend', { text: taxes[tax].label }), list]));
 		});
 
-		var ob = [['date', T.date], ['title', T.title], ['menu_order', T.menuOrder]];
+		var ob = [['date', T.date], ['title', T.title]];
+		/* Blog posts have no menu order. */
+		if (type !== 'post' || S.orderby === 'menu_order') { ob.push(['menu_order', T.menuOrder]); }
 		if (type === 'product') { ob.push(['price', T.price]); }
 		box.appendChild(sel(T.orderby, 'orderby', ob, S));
 		box.appendChild(sel(T.order, 'order', [['DESC', T.desc], ['ASC', T.asc]], S));
+		}
 
 		box.appendChild(h('span', { class: 'ks-label', text: T.fields }));
 		var fl = [['show_image', T.fImage], ['show_title', T.fTitle], ['show_excerpt', T.fExcerpt]];
@@ -405,7 +447,7 @@
 			if (doc && doc.documentElement && doc.body) {
 				var rootPreview = doc.querySelector('.ks-carousel, .ks-slider');
 				var measured = rootPreview ? Math.ceil(rootPreview.getBoundingClientRect().height) : Math.max(doc.body.scrollHeight || 0, doc.documentElement.scrollHeight || 0);
-				if (measured > 0) { contentHeight = Math.min(configuredHeight, measured); }
+				if (measured > 0) { contentHeight = measured; }
 			}
 		} catch (ignore) {}
 		var avail = Math.max(240, el.stage.clientWidth - 32);
@@ -425,7 +467,7 @@
 		previewAbort = new AbortController();
 		if (fxBusy) { fxEnd(true); }
 		var fd = new FormData();
-		fd.append('action', 'ks_preview');
+		fd.append('action', 'kashsl_preview');
 		fd.append('nonce', D.nonce);
 		fd.append('id', D.id);
 		fd.append('start', state.cur);
@@ -449,10 +491,11 @@
 		if (e.data.ks === 'fx-done') { fxEnd(e.data.ok !== false); return; }
 		if (e.data.ks !== 'select') { return; }
 		var map = custom
-			? { heading: ['content', 'heading'], desc: ['content', 'desc'], btn1: ['content', 'btn1_label'], btn2: ['content', 'btn2_label'] }
+			? { heading: ['content', 'heading'], desc: ['content', 'desc'], btn1: ['content', 'btn1_label'], btn2: ['content', 'btn2_label'], logo: ['content', 'heading'] }
 			: { heading: ['typography', 'h_color'], desc: ['typography', 'd_color'], btn1: ['buttons', 'b1_bg'], btn2: ['buttons', 'b2_bg'] };
 		var m = map[e.data.el];
 		if (!m) { return; }
+		if (custom && e.data.i > -1 && e.data.i < cfg.slides.length && e.data.i !== state.cur) { state.cur = e.data.i; renderStrip(); }
 		state.tab = m[0]; renderPanel();
 		var f = el.body.querySelector('[data-key="' + m[1] + '"]');
 		if (f) { f.focus(); }
@@ -462,9 +505,10 @@
 	function save() {
 		if (state.saving) { return; }
 		state.saving = true;
+		var rev = state.rev;
 		setStatus('saving', T.saving);
 		var fd = new FormData();
-		fd.append('action', 'ks_save');
+		fd.append('action', 'kashsl_save');
 		fd.append('nonce', D.nonce);
 		fd.append('id', D.id);
 		fd.append('config', JSON.stringify(cfg));
@@ -472,7 +516,11 @@
 			.then(function (r) { return r.json(); })
 			.then(function (j) {
 				state.saving = false;
-				if (j && j.success) { state.dirty = false; setStatus('saved', T.saved); }
+				if (j && j.success) {
+					/* Edits made while the request was running are not part of what was saved. */
+					if (state.rev === rev) { state.dirty = false; setStatus('saved', T.saved); }
+					else { setStatus('dirty', T.unsaved); }
+				}
 				else { setStatus('error', (j && j.data && j.data.message) || T.saveFailed); }
 			})
 			.catch(function () { state.saving = false; setStatus('error', T.saveFailed); });
@@ -519,7 +567,7 @@
 		el.frameWrap = h('div', { class: 'ks-frame-wrap' }, [el.frame]);
 		el.err = h('p', { class: 'ks-preview-err', hidden: true });
 		el.stage = h('div', { class: 'ks-stage' }, [el.frameWrap, el.err]);
-		el.strip = h('div', { class: 'ks-strip', role: 'list' });
+		el.strip = h('div', { class: 'ks-strip' + (logos ? ' ks-strip-logos' : ''), role: 'list' });
 		el.dynHint = h('p', { class: 'description ks-hint', text: T.dynNote, hidden: custom });
 		el.strip.hidden = !custom;
 		var main = h('div', { class: 'ks-main' }, [el.stage, el.strip, el.dynHint, h('p', { class: 'description ks-hint', text: T.clickHint })]);

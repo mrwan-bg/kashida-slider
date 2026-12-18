@@ -1,0 +1,43 @@
+/* Kashida Slider - shared Kashida admin menu item. */
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image {
+	position: relative !important;
+	display: inline-block !important;
+	box-sizing: border-box !important;
+	width: 36px !important;
+	height: 34px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: none !important;
+	opacity: 1 !important;
+	filter: none !important;
+	vertical-align: top !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+	content: "" !important;
+	display: block !important;
+	position: absolute !important;
+	top: 7px !important;
+	left: 8px !important;
+	width: 20px !important;
+	height: 20px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: url("../img/kashida-menu-icon.svg") center center / 20px 20px no-repeat !important;
+	color: transparent !important;
+	font-size: 0 !important;
+	line-height: 20px !important;
+}
+body.rtl #adminmenu #toplevel_page_kashida-dashboard > a.menu-top .wp-menu-image:before {
+	left: auto !important;
+	right: 8px !important;
+}
+#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li > a[href$="page=kashida-slider"]:before {
+	content: "\f161" !important;
+	display: inline-block !important;
+	width: 18px !important;
+	height: 18px !important;
+	margin: 0 8px 0 0 !important;
+	vertical-align: -4px !important;
+	font: normal 18px/18px dashicons !important;
+	color: #c3c4c7 !important;
+}

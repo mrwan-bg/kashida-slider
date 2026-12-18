@@ -1,39 +1,39 @@
-
 msgid ""
 msgstr ""
-"Project-Id-Version: Kashida Slider 1.4.8 1.4.7\n"
+"Project-Id-Version: Kashida Slider 1.5.0\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-10-17 19:30+0000\n"
 "PO-Revision-Date: 2026-10-17 19:40+0000\n"
 "Last-Translator: Kashida Media Services <https://kashida.ly/>\n"
 "Language: ar\n"
 "Language-Team: ar <LL@li.org>\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : "
-"n%100>=11 ? 4 : 5);\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#, python-format
+#, php-format
 msgid "%s (copy)"
 msgstr "%s (نسخة)"
 
-msgid ""
-"A Custom slider is built slide by slide: you choose every image, heading, text and button "
-"yourself."
+msgid "A Carousel slider displays multiple cards at once. Choose custom items or retrieve items from Blog, WooCommerce or Portfolio, then set how many items are shown on desktop, tablet and mobile."
+msgstr "يعرض سلايدر Carousel عدة بطاقات في الوقت نفسه. اختر عناصر مخصصة أو اجلب العناصر من المقالات أو WooCommerce أو معرض الأعمال، ثم حدّد عدد العناصر الظاهرة على الكمبيوتر والجهاز اللوحي والهاتف."
+
+msgid "A Custom slider is built slide by slide: you choose every image, heading, text and button yourself."
 msgstr "تُنشئ السلايدر المخصص شريحةً تلو الأخرى، وتختار بنفسك كل صورة وعنوان ونص وزر."
 
-msgid ""
-"A Dynamic slider has one design that is applied to your latest published posts, WooCommerce "
-"products or portfolio projects. New content appears automatically; you never rebuild slides by "
-"hand."
-msgstr ""
-"يستخدم السلايدر الديناميكي تصميمًا واحدًا لعرض أحدث المقالات المنشورة أو منتجات WooCommerce أو "
-"مشاريع معرض الأعمال. يظهر المحتوى الجديد تلقائيًا دون الحاجة إلى إنشاء الشرائح يدويًا."
+msgid "A Dynamic slider has one design that is applied to your latest published posts, WooCommerce products or portfolio projects. New content appears automatically; you never rebuild slides by hand."
+msgstr "يستخدم السلايدر الديناميكي تصميمًا واحدًا لعرض أحدث المقالات المنشورة أو منتجات WooCommerce أو مشاريع معرض الأعمال. يظهر المحتوى الجديد تلقائيًا دون الحاجة إلى إنشاء الشرائح يدويًا."
+
+msgid "A Logo gallery shows client or partner logos without any text, as a static grid, a carousel or a continuously moving strip."
+msgstr "يعرض معرض الشعارات شعارات العملاء أو الشركاء دون أي نص، في شبكة ثابتة أو كاروسيل أو شريط متحرك باستمرار."
 
 msgid "A dynamic slider is empty"
 msgstr "السلايدر الديناميكي فارغ"
+
+msgid "A gallery needs at least one logo."
+msgstr "يجب أن يحتوي المعرض على شعار واحد على الأقل."
 
 msgid "A lightweight visual slider builder for custom and dynamic content."
 msgstr "منشئ سلايدر مرئي خفيف للمحتوى المخصص والديناميكي."
@@ -47,21 +47,29 @@ msgstr "يجب أن يحتوي السلايدر على شريحة واحدة ع�
 msgid "A slider needs at least one slide."
 msgstr "يجب أن يحتوي السلايدر على شريحة واحدة على الأقل."
 
-msgid ""
-"Add a Raw HTML or Text Block element to the page and paste the shortcode into it. Any builder "
-"element that processes WordPress shortcodes will work. The slider fills the width of its "
-"container."
-msgstr ""
-"أضف عنصر HTML خام أو كتلة نصية إلى الصفحة وألصق الرمز المختصر بداخله. يعمل أي عنصر في منشئ "
-"الصفحات يعالج الرموز المختصرة في WordPress. ويملأ السلايدر عرض الحاوية التي يوجد داخلها."
+msgid "Add a Raw HTML or Text Block element to the page and paste the shortcode into it. Any builder element that processes WordPress shortcodes will work. The slider fills the width of its container."
+msgstr "أضف عنصر HTML خام أو كتلة نصية إلى الصفحة وألصق الرمز المختصر بداخله. يعمل أي عنصر في منشئ الصفحات يعالج الرموز المختصرة في WordPress. ويملأ السلايدر عرض الحاوية التي يوجد داخلها."
 
 msgid "Add a Shortcode block to your page, paste the shortcode, and update the page."
 msgstr "أضف كتلة الرمز المختصر إلى الصفحة، ثم ألصق الرمز وحدّث الصفحة."
 
-msgid ""
-"Add at least two slides (or make sure the source returns two or more items) to preview a "
-"transition."
+msgid "Add and manage carousel items in the Content tab."
+msgstr "أضف عناصر الكاروسيل وأدرها من تبويب المحتوى."
+
+msgid "Add at least two slides (or make sure the source returns two or more items) to preview a transition."
 msgstr "أضف شريحتين على الأقل (أو تأكد من أن المصدر يعرض عنصرين أو أكثر) لمعاينة الانتقال."
+
+msgid "Add logo"
+msgstr "إضافة شعار"
+
+msgid "Add logo images to display this gallery."
+msgstr "أضف صور الشعارات ليظهر هذا المعرض."
+
+msgid "Add multiple images"
+msgstr "إضافة عدة صور"
+
+msgid "Add multiple logos"
+msgstr "إضافة عدة شعارات"
 
 msgid "Add slide"
 msgstr "إضافة شريحة"
@@ -81,8 +89,14 @@ msgstr "كل السلايدرات"
 msgid "All sources"
 msgstr "كل المصادر"
 
+msgid "Always grayscale"
+msgstr "رمادي دائمًا"
+
 msgid "Animation"
 msgstr "الحركة"
+
+msgid "Appearance"
+msgstr "المظهر"
 
 msgid "Apply"
 msgstr "تطبيق"
@@ -90,13 +104,16 @@ msgstr "تطبيق"
 msgid "Are Arabic and right-to-left layouts supported?"
 msgstr "هل تدعم الإضافة العربية واتجاه اليمين إلى اليسار؟"
 
+msgid "Arrows, pagination dots, autoplay, swipe and keyboard focus are supported where applicable. The carousel adapts to the available width and keeps each item independently linked."
+msgstr "تتوفر الأسهم ونقاط الصفحات والتشغيل التلقائي والسحب والتنقل بلوحة المفاتيح حيثما ينطبق ذلك. يتكيف Carousel مع العرض المتاح، ويحتفظ كل عنصر برابطه المستقل."
+
 msgid "Ascending"
 msgstr "تصاعدي"
 
 msgid "Author"
 msgstr "المؤلف"
 
-#, python-format
+#, php-format
 msgid "Auto (up to %d)"
 msgstr "تلقائي (حتى %d)"
 
@@ -111,6 +128,9 @@ msgstr "العودة إلى مكتبة السلايدرات"
 
 msgid "Background"
 msgstr "الخلفية"
+
+msgid "Background color"
+msgstr "لون الخلفية"
 
 msgid "Background fill"
 msgstr "تعبئة الخلفية"
@@ -139,6 +159,9 @@ msgstr "مقالات المدونة ومنتجات WooCommerce وأنواع ال
 msgid "Bold"
 msgstr "عريض"
 
+msgid "Border color"
+msgstr "لون الإطار"
+
 msgid "Border radius (px)"
 msgstr "استدارة الزوايا (بكسل)"
 
@@ -148,20 +171,14 @@ msgstr "أسفل"
 msgid "Breadcrumb"
 msgstr "مسار التنقل"
 
-msgid ""
-"Build a custom slider slide by slide, or generate slides automatically from your posts, products "
-"or portfolio."
+msgid "Build a custom slider slide by slide, or generate slides automatically from your posts, products or portfolio."
 msgstr "أنشئ سلايدر مخصصًا شريحةً تلو الأخرى، أو أنشئ الشرائح تلقائيًا من المقالات أو المنتجات أو مشاريع معرض الأعمال."
 
 msgid "Button"
 msgstr "الزر"
 
-msgid ""
-"Button URLs must start with http://, https://, mailto: or tel:, or be a relative address such as "
-"/contact."
-msgstr ""
-"يجب أن يبدأ رابط الزر بـ http:// أو https:// أو mailto: أو tel:، أو أن يكون مسارًا نسبيًا مثل "
-"/contact."
+msgid "Button URLs must start with http://, https://, mailto: or tel:, or be a relative address such as /contact."
+msgstr "يجب أن يبدأ رابط الزر بـ http:// أو https:// أو mailto: أو tel:، أو أن يكون مسارًا نسبيًا مثل /contact."
 
 msgid "Button label (blank = default)"
 msgstr "نص الزر (اتركه فارغًا لاستخدام الافتراضي)"
@@ -187,8 +204,50 @@ msgstr "هل يمكن تحويل سلايدر مخصص إلى ديناميكي؟
 msgid "Cancel"
 msgstr "إلغاء"
 
+msgid "Card border color"
+msgstr "لون إطار البطاقة"
+
+msgid "Card border width (px)"
+msgstr "سماكة إطار البطاقة (بكسل)"
+
+msgid "Carousel"
+msgstr "كاروسيل"
+
+msgid "Carousel card corner radius (px)"
+msgstr "استدارة زوايا بطاقات الكاروسيل (بكسل)"
+
+msgid "Carousel columns: desktop"
+msgstr "أعمدة الكاروسيل: سطح المكتب"
+
+msgid "Carousel columns: mobile"
+msgstr "أعمدة الكاروسيل: الهاتف"
+
+msgid "Carousel columns: tablet"
+msgstr "أعمدة الكاروسيل: الجهاز اللوحي"
+
+msgid "Carousel image shape"
+msgstr "شكل صورة الكاروسيل"
+
+msgid "Carousel image shape supports Rectangle, Square (1:1) and Circle. Use Image to text spacing to control the gap between each image and its title or text. Set the gap between cards and the number of visible cards independently for desktop, tablet and mobile."
+msgstr "تدعم أشكال صور الكاروسيل: مستطيل، ومربع بنسبة 1:1، ودائرة. استخدم إعداد المسافة بين الصورة والنص للتحكم في الفراغ بين الصورة والعنوان أو النص. ويمكن ضبط المسافة بين البطاقات وعدد البطاقات الظاهرة بشكل مستقل للحاسوب والجهاز اللوحي والهاتف."
+
+msgid "Carousel layout"
+msgstr "نمط الكاروسيل"
+
+msgid "Carousel pages"
+msgstr "صفحات الكاروسيل"
+
+msgid "Carousel slider"
+msgstr "سلايدر دائري"
+
+msgid "Carousel sliders"
+msgstr "سلايدرات الكاروسيل"
+
 msgid "Center"
 msgstr "توسيط"
+
+msgid "Centered active card"
+msgstr "بطاقة نشطة في المنتصف"
 
 msgid "Change"
 msgstr "تغيير"
@@ -196,12 +255,11 @@ msgstr "تغيير"
 msgid "Changes do not appear immediately"
 msgstr "التغييرات لا تظهر فورًا"
 
-msgid ""
-"Check that the shortcode ID matches a slider in the Slider Library. If the slider was deleted, "
-"administrators see a notice and visitors see nothing."
-msgstr ""
-"تحقق من أن معرّف الرمز المختصر يطابق سلايدر موجودًا في المكتبة. إذا حُذف السلايدر، يظهر تنبيه "
-"للمسؤول ولا يرى الزوار شيئًا."
+msgid "Check that the shortcode ID matches a slider in the Slider Library. If the slider was deleted, administrators see a notice and visitors see nothing."
+msgstr "تحقق من أن معرّف الرمز المختصر يطابق سلايدر موجودًا في المكتبة. إذا حُذف السلايدر، يظهر تنبيه للمسؤول ولا يرى الزوار شيئًا."
+
+msgid "Check the name of each logo. It is not displayed, but screen readers and search engines use it. Add a link if the logo should open a website."
+msgstr "راجع اسم كل شعار. لا يظهر الاسم للزوار، لكن تستخدمه قارئات الشاشة ومحركات البحث. وأضف رابطًا إن أردت أن يفتح الشعار موقعًا."
 
 msgid "Choose \"Blog posts\" under Content source."
 msgstr "اختر «مقالات المدونة» ضمن «مصدر المحتوى»."
@@ -209,8 +267,23 @@ msgstr "اختر «مقالات المدونة» ضمن «مصدر المحتو�
 msgid "Choose \"Portfolio projects\", then select the portfolio post type."
 msgstr "اختر «مشاريع معرض الأعمال»، ثم حدّد نوع المحتوى الخاص بالمشاريع."
 
+msgid "Choose Carousel Slider when creating a new slider. In the Source tab, select Custom images and items to add your own cards, or select Blog, WooCommerce or Portfolio to retrieve published content automatically."
+msgstr "اختر Carousel عند إنشاء سلايدر جديد. في تبويب «المصدر»، اختر «صور وعناصر مخصصة» لإضافة بطاقاتك، أو اختر المقالات أو WooCommerce أو معرض الأعمال لجلب المحتوى المنشور تلقائيًا."
+
+msgid "Choose Logo gallery when creating a new slider."
+msgstr "اختر «معرض شعارات» عند إنشاء سلايدر جديد."
+
+msgid "Choose Selected pages as the content source to build a slider from specific published WordPress pages instead of automatically fetching the latest posts."
+msgstr "اختر «الصفحات المحددة» مصدرًا للمحتوى لإنشاء سلايدر من صفحات ووردبريس المنشورة التي تحددها بدلًا من جلب أحدث المقالات تلقائيًا."
+
 msgid "Choose an image"
 msgstr "اختيار صورة"
+
+msgid "Choose the movement of a slider"
+msgstr "اختيار حركة السلايدر"
+
+msgid "Circle"
+msgstr "دائري"
 
 msgid "Click \"Add slide\" in the toolbar to add a slide."
 msgstr "اضغط «إضافة شريحة» في شريط الأدوات لإضافة شريحة."
@@ -218,20 +291,17 @@ msgstr "اضغط «إضافة شريحة» في شريط الأدوات لإضا
 msgid "Click \"Create and open editor\"."
 msgstr "اضغط على «إنشاء وفتح المحرر»."
 
-msgid ""
-"Click Save before checking the site. Then clear any page-cache, CDN or browser cache. Dynamic "
-"sliders refresh automatically when content changes, but cache plugins may serve an older copy of "
-"the page."
-msgstr ""
-"اضغط «حفظ» قبل فحص الموقع، ثم امسح ذاكرة التخزين المؤقت للصفحة أو CDN أو المتصفح. تتحدث "
-"السلايدرات الديناميكية تلقائيًا عند تغيير المحتوى، لكن إضافات التخزين المؤقت قد تعرض نسخة قديمة "
-"من الصفحة."
+msgid "Click Save before checking the site. Then clear any page-cache, CDN or browser cache. Dynamic sliders refresh automatically when content changes, but cache plugins may serve an older copy of the page."
+msgstr "اضغط «حفظ» قبل فحص الموقع، ثم امسح ذاكرة التخزين المؤقت للصفحة أو CDN أو المتصفح. تتحدث السلايدرات الديناميكية تلقائيًا عند تغيير المحتوى، لكن إضافات التخزين المؤقت قد تعرض نسخة قديمة من الصفحة."
 
 msgid "Color"
 msgstr "اللون"
 
 msgid "Colors, typography and layouts"
 msgstr "الألوان والخطوط والتخطيطات"
+
+msgid "Constant speed"
+msgstr "سرعة ثابتة"
 
 msgid "Contain"
 msgstr "احتواء الصورة بالكامل"
@@ -240,10 +310,13 @@ msgid "Content"
 msgstr "المحتوى"
 
 msgid "Content source"
-msgstr 'مصدر المحتوى'
+msgstr "مصدر المحتوى"
 
 msgid "Content spacing (px)"
 msgstr "المسافة بين عناصر المحتوى (بكسل)"
+
+msgid "Continuous strip"
+msgstr "شريط متصل"
 
 msgid "Copied!"
 msgstr "تم النسخ!"
@@ -257,14 +330,23 @@ msgstr "نسخ الشورت كود"
 msgid "Copy failed. Select the shortcode and copy it manually."
 msgstr "فشل النسخ. حدّد الشورت كود وانسخه يدوياً."
 
+msgid "Corner radius (px)"
+msgstr "استدارة الزوايا (بكسل)"
+
 msgid "Cover"
 msgstr "ملء المساحة"
 
 msgid "Create New Slider"
 msgstr "إنشاء سلايدر جديد"
 
+msgid "Create a logo gallery"
+msgstr "إنشاء معرض شعارات"
+
 msgid "Create a new slider"
 msgstr "إنشاء سلايدر جديد"
+
+msgid "Create and configure a carousel"
+msgstr "إنشاء Carousel وضبطه"
 
 msgid "Create and open editor"
 msgstr "إنشاء وفتح المحرر"
@@ -278,11 +360,14 @@ msgstr "تاريخ الإنشاء"
 msgid "Creation mode"
 msgstr "وضع الإنشاء"
 
-msgid "Crossfade"
-msgstr "تلاشي متقاطع"
-
 msgid "Custom"
 msgstr "مخصص"
+
+msgid "Custom images and items"
+msgstr "صور وعناصر مخصصة"
+
+msgid "Custom items"
+msgstr "العناصر المخصصة"
 
 msgid "Custom slider"
 msgstr "سلايدر مخصص"
@@ -296,18 +381,27 @@ msgstr "السلايدر المخصص مقابل السلايدر الدينام
 msgid "Date"
 msgstr "التاريخ"
 
+msgid "Delay between text elements (ms)"
+msgstr "الفاصل بين عناصر النص (مللي ثانية)"
+
 msgid "Delete"
 msgstr "حذف"
 
-#, python-format
+#, php-format
 msgid "Delete \"%s\" permanently? This cannot be undone."
 msgstr "حذف \"%s\" نهائياً؟ لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Delete logo"
+msgstr "حذف الشعار"
 
 msgid "Delete slide"
 msgstr "حذف الشريحة"
 
 msgid "Delete slider?"
 msgstr "حذف السلايدر؟"
+
+msgid "Delete this logo?"
+msgstr "هل تريد حذف هذا الشعار؟"
 
 msgid "Delete this slide?"
 msgstr "حذف هذه الشريحة؟"
@@ -342,14 +436,23 @@ msgstr "المطوّر"
 msgid "Direction"
 msgstr "الاتجاه"
 
+msgid "Display"
+msgstr "طريقة العرض"
+
 msgid "Does duplicating share settings with the original?"
 msgstr "هل تشارك النسخة المكررة الإعدادات مع الأصل؟"
 
 msgid "Down"
 msgstr "أسفل"
 
+msgid "Drag with the mouse"
+msgstr "السحب بالفأرة"
+
 msgid "Duplicate"
 msgstr "تكرار"
+
+msgid "Duplicate logo"
+msgstr "تكرار الشعار"
 
 msgid "Duplicate slide"
 msgstr "تكرار الشريحة"
@@ -366,32 +469,19 @@ msgstr "السلايدرات ذات المحتوى الديناميكي"
 msgid "Dynamic sliders show nothing (to visitors) when no published content matches their filters."
 msgstr "لا تعرض السلايدرات الديناميكية أي محتوى للزوار عندما لا يطابق المحتوى المنشور المرشحات المحددة."
 
-msgid ""
-"Dynamic slides use these design settings for every item. Text and images come from your content "
-"automatically."
+msgid "Dynamic slides use these design settings for every item. Text and images come from your content automatically."
 msgstr "تستخدم الشرائح الديناميكية إعدادات التصميم هذه لكل عنصر، وتُجلب النصوص والصور تلقائيًا من المحتوى."
 
-msgid ""
-"Each thumbnail below the preview has buttons to move it earlier or later, duplicate it, or delete"
-" it. You can also drag thumbnails to reorder them."
-msgstr ""
-"تحتوي كل صورة مصغرة أسفل المعاينة على أزرار لنقل الشريحة إلى الأمام أو الخلف أو تكرارها أو حذفها."
-" ويمكنك أيضًا سحب الصور المصغرة لتغيير ترتيبها."
+msgid "Each thumbnail below the preview has buttons to move it earlier or later, duplicate it, or delete it. You can also drag thumbnails to reorder them."
+msgstr "تحتوي كل صورة مصغرة أسفل المعاينة على أزرار لنقل الشريحة إلى الأمام أو الخلف أو تكرارها أو حذفها. ويمكنك أيضًا سحب الصور المصغرة لتغيير ترتيبها."
 
-msgid ""
-"Each time the slider is displayed it fetches published content that matches its saved filters. "
-"Drafts, private and password-protected items are never shown. Results are cached for a short time"
-" (set in Source → Cache duration) and the cache is cleared automatically when content is "
-"published, updated or deleted."
-msgstr ""
-"في كل مرة يظهر فيها السلايدر، يجلب المحتوى المنشور الذي يطابق عوامل التصفية المحفوظة. لا تُعرض "
-"المسودات أو المحتويات الخاصة أو المحمية بكلمة مرور. تُخزَّن النتائج مؤقتًا لفترة قصيرة (تُحدد من "
-"المصدر ← مدة التخزين المؤقت)، وتُمسح الذاكرة المؤقتة تلقائيًا عند نشر المحتوى أو تحديثه أو حذفه."
+msgid "Each time the slider is displayed it fetches published content that matches its saved filters. Drafts, private and password-protected items are never shown. Results are cached for a short time (set in Source → Cache duration) and the cache is cleared automatically when content is published, updated or deleted."
+msgstr "في كل مرة يظهر فيها السلايدر، يجلب المحتوى المنشور الذي يطابق عوامل التصفية المحفوظة. لا تُعرض المسودات أو المحتويات الخاصة أو المحمية بكلمة مرور. تُخزَّن النتائج مؤقتًا لفترة قصيرة (تُحدد من المصدر ← مدة التخزين المؤقت)، وتُمسح الذاكرة المؤقتة تلقائيًا عند نشر المحتوى أو تحديثه أو حذفه."
 
 msgid "Edit"
 msgstr "تعديل"
 
-#, python-format
+#, php-format
 msgid "Edit %s"
 msgstr "تعديل %s"
 
@@ -407,12 +497,8 @@ msgstr "فعّل WP_DEBUG وافتح وحدة تحكم المتصفح للبحث
 msgid "End"
 msgstr "النهاية"
 
-msgid ""
-"Every slider has its own shortcode, shown on its card in the Slider Library and in the editor "
-"toolbar. Click the shortcode button to copy it."
-msgstr ""
-"لكل سلايدر رمز مختصر خاص يظهر في بطاقته داخل المكتبة وفي شريط أدوات المحرر. اضغط زر الرمز المختصر"
-" لنسخه."
+msgid "Every slider has its own shortcode, shown on its card in the Slider Library and in the editor toolbar. Click the shortcode button to copy it."
+msgstr "لكل سلايدر رمز مختصر خاص يظهر في بطاقته داخل المكتبة وفي شريط أدوات المحرر. اضغط زر الرمز المختصر لنسخه."
 
 msgid "Excerpt"
 msgstr "المقتطف"
@@ -432,8 +518,14 @@ msgstr "تلاشي"
 msgid "Fallback image (used when an item has no featured image)"
 msgstr "الصورة البديلة (تُستخدم عند عدم وجود صورة بارزة)"
 
+msgid "Fast start, soft stop"
+msgstr "بداية سريعة وتوقف ناعم"
+
 msgid "Fields to show"
 msgstr "الحقول المعروضة"
+
+msgid "Fill the current dot"
+msgstr "تعبئة النقطة الحالية"
 
 msgid "Filter by terms"
 msgstr "تصفية حسب المصطلحات"
@@ -447,13 +539,26 @@ msgstr "موضع التركيز الأفقي X (%)"
 msgid "Focal point Y (%)"
 msgstr "موضع التركيز الرأسي Y (%)"
 
+msgid "From the side"
+msgstr "من الجانب"
+
 msgid "Full background"
 msgstr "الخلفية بالكامل"
+
+msgid "Gap between items (px)"
+msgstr "المسافة بين العناصر (بالبكسل)"
+
+msgid "Gap between logos (px)"
+msgstr "المسافة بين الشعارات (بكسل)"
 
 msgid "Getting started"
 msgstr "البدء"
 
-#, python-format
+#, php-format
+msgid "Go to item %d"
+msgstr "الانتقال إلى العنصر %d"
+
+#, php-format
 msgid "Go to slide %d"
 msgstr "انتقل إلى الشريحة %d"
 
@@ -465,6 +570,9 @@ msgstr "زاوية التدرّج"
 
 msgid "Gradient end color"
 msgstr "لون نهاية التدرّج"
+
+msgid "Grayscale, original colors on hover"
+msgstr "رمادي، وتظهر الألوان الأصلية عند المرور"
 
 msgid "Heading"
 msgstr "العنوان الرئيسي"
@@ -502,13 +610,8 @@ msgstr "المعرّف"
 msgid "If no suitable post type exists, the editor says so and you can choose another source."
 msgstr "إذا لم يتوفر نوع محتوى مناسب، فسيعرض المحرر تنبيهًا ويمكنك اختيار مصدر آخر."
 
-msgid ""
-"If the shortcode appears as plain text, it was probably pasted into a field that does not process"
-" shortcodes. Use a Shortcode block or a builder element that supports them. Keep the straight "
-"quotes exactly as copied."
-msgstr ""
-"إذا ظهر الرمز المختصر كنص عادي، فمن المحتمل لصقه في حقل لا يعالج الرموز المختصرة. استخدم كتلة "
-"الرمز المختصر أو عنصرًا يدعمها، وحافظ على علامات الاقتباس المستقيمة كما نُسخت."
+msgid "If the shortcode appears as plain text, it was probably pasted into a field that does not process shortcodes. Use a Shortcode block or a builder element that supports them. Keep the straight quotes exactly as copied."
+msgstr "إذا ظهر الرمز المختصر كنص عادي، فمن المحتمل لصقه في حقل لا يعالج الرموز المختصرة. استخدم كتلة الرمز المختصر أو عنصرًا يدعمها، وحافظ على علامات الاقتباس المستقيمة كما نُسخت."
 
 msgid "If the slider works, the conflict comes from the theme or plugin you disabled; note its name."
 msgstr "إذا عمل السلايدر، فالتعارض ناتج عن القالب أو الإضافة التي عطّلتها؛ سجّل اسمها."
@@ -519,6 +622,12 @@ msgstr "الصورة"
 msgid "Image at bottom"
 msgstr "الصورة في الأسفل"
 
+msgid "Image carousel"
+msgstr "كاروسيل الصور"
+
+msgid "Image movement amount (%)"
+msgstr "مقدار حركة الصورة (%)"
+
 msgid "Image on top"
 msgstr "الصورة في الأعلى"
 
@@ -528,17 +637,26 @@ msgstr "موضع الصورة (التقسيم)"
 msgid "Image sizing"
 msgstr "حجم عرض الصورة"
 
+msgid "Image to text spacing (px)"
+msgstr "المسافة بين الصورة والنص (بكسل)"
+
 msgid "Images do not display"
 msgstr "الصور لا تظهر"
 
-msgid ""
-"In the Animation tab choose a transition: Fade, Crossfade, Slide, Zoom In, Zoom Out, Push or Wipe"
-" / Reveal. Slide, Push and Wipe also have a direction. Set the duration in milliseconds and click"
-" Preview Animation to see the effect without saving."
-msgstr ""
-"في تبويب «الحركة»، اختر تأثير الانتقال: تلاشي أو تلاشي متداخل أو انزلاق أو تكبير أو تصغير أو دفع "
-"أو كشف. يمكن تحديد اتجاه الانزلاق والدفع والكشف. حدّد المدة بالمللي ثانية واضغط «معاينة الحركة» "
-"لمشاهدة التأثير دون حفظ."
+msgid "In Layout, set outer padding to add space inside the carousel container. Enable or disable the outer border independently from card borders, and configure each border color and width. Set card corner radius separately."
+msgstr "من تبويب «التخطيط»، حدّد الحشو لإضافة مساحة داخل حاوية السلايدر. يمكنك إظهار الإطار الخارجي أو إخفاؤه بصورة مستقلة عن إطارات البطاقات، وتخصيص لون وسماكة كل إطار. ويمكن ضبط استدارة زوايا البطاقات بشكل منفصل."
+
+msgid "In the Animation tab choose a transition: Fade, Slide, Zoom In, Zoom Out, Push or Wipe / Reveal. Slide, Push and Wipe also have a direction. Set the duration in milliseconds and click Preview Animation to see the effect without saving."
+msgstr "في تبويب «الحركة»، اختر تأثير الانتقال: تلاشي أو انزلاق أو تكبير أو تصغير أو دفع أو كشف. يمكن تحديد اتجاه الانزلاق والدفع والكشف. حدّد المدة بالمللي ثانية واضغط «معاينة الحركة» لمشاهدة التأثير دون حفظ."
+
+msgid "In the Layout tab, choose Static grid, Carousel or Continuous strip."
+msgstr "من تبويب التخطيط، اختر شبكة ثابتة أو كاروسيل أو شريطًا متصلًا."
+
+msgid "In the Logos tab, click \"Add multiple logos\" and select the images. Transparent PNG, WebP or SVG files give the best result."
+msgstr "من تبويب الشعارات، اضغط «إضافة عدة شعارات» واختر الصور. أفضل نتيجة تكون مع ملفات PNG أو WebP أو SVG بخلفية شفافة."
+
+msgid "Incomplete row alignment"
+msgstr "محاذاة الصف غير المكتمل"
 
 msgid "Infinite loop"
 msgstr "تكرار لا نهائي"
@@ -555,15 +673,20 @@ msgstr "تم استلام بيانات غير صالحة."
 msgid "Is the slider responsive?"
 msgstr "هل السلايدر متجاوب؟"
 
-msgid ""
-"Its taxonomies and terms (for example project categories) appear as checkboxes; tick the ones to "
-"include."
-msgstr ""
-"تظهر التصنيفات الهرمية ومصطلحاتها (مثل تصنيفات المشاريع) في شكل مربعات اختيار؛ حدّد العناصر التي "
-"تريد تضمينها."
+msgid "Items"
+msgstr "العناصر"
+
+msgid "Items per navigation"
+msgstr "عدد العناصر عند كل تنقل"
+
+msgid "Its taxonomies and terms (for example project categories) appear as checkboxes; tick the ones to include."
+msgstr "تظهر التصنيفات الهرمية ومصطلحاتها (مثل تصنيفات المشاريع) في شكل مربعات اختيار؛ حدّد العناصر التي تريد تضمينها."
 
 msgid "JavaScript is required to use the slider editor."
 msgstr "يتطلب محرر السلايدر تفعيل جافاسكربت."
+
+msgid "Kashida"
+msgstr "كشيدة"
 
 msgid "Kashida Media Services"
 msgstr "خدمات كشيدة الإعلامية"
@@ -571,12 +694,8 @@ msgstr "خدمات كشيدة الإعلامية"
 msgid "Kashida Slider"
 msgstr "كشيدة سلايدر"
 
-msgid ""
-"Kashida Slider is a lightweight visual builder for hero banners and content carousels. You design"
-" in a live preview and show the result anywhere on your site with a shortcode."
-msgstr ""
-"Kashida Slider أداة مرئية خفيفة لإنشاء اللافتات الرئيسية ودوّارات المحتوى. صمّم باستخدام المعاينة"
-" المباشرة، ثم اعرض النتيجة في أي مكان بموقعك باستخدام الرمز المختصر."
+msgid "Kashida Slider is a lightweight visual builder for hero banners and content carousels. You design in a live preview and show the result anywhere on your site with a shortcode."
+msgstr "Kashida Slider أداة مرئية خفيفة لإنشاء اللافتات الرئيسية ودوّارات المحتوى. صمّم باستخدام المعاينة المباشرة، ثم اعرض النتيجة في أي مكان بموقعك باستخدام الرمز المختصر."
 
 msgid "Kashida Slider navigation"
 msgstr "التنقل في كشيدة سلايدر"
@@ -599,12 +718,8 @@ msgstr "يتحكم التخطيط أيضًا في محاذاة النص وموض
 msgid "Layout preset"
 msgstr "نمط التخطيط"
 
-msgid ""
-"Layout: Hero Overlay (text over a full image), Split (text on one side, image on the other) or "
-"Minimal (typography only). Switching layouts never deletes your content."
-msgstr ""
-"التخطيط: تراكب رئيسي (النص فوق الصورة)، أو مقسوم (النص في جانب والصورة في الآخر)، أو بسيط (يعتمد "
-"على النص). لا يؤدي تغيير التخطيط إلى حذف المحتوى."
+msgid "Layout: Hero Overlay (text over a full image), Split (text on one side, image on the other) or Minimal (typography only). Switching layouts never deletes your content."
+msgstr "التخطيط: تراكب رئيسي (النص فوق الصورة)، أو مقسوم (النص في جانب والصورة في الآخر)، أو بسيط (يعتمد على النص). لا يؤدي تغيير التخطيط إلى حذف المحتوى."
 
 msgid "Learn more"
 msgstr "اعرف المزيد"
@@ -615,15 +730,53 @@ msgstr "يسار"
 msgid "License"
 msgstr "الترخيص"
 
+msgid "Link (optional)"
+msgstr "الرابط (اختياري)"
+
 msgid "Loading editor…"
 msgstr "جارٍ تحميل المحرر…"
 
-msgid ""
-"Make sure the shortcode is in a block or element that processes shortcodes, and that the page was"
-" updated and any cache plugin was cleared."
-msgstr ""
-"تأكد من وضع الرمز المختصر في كتلة أو عنصر يعالج الرموز المختصرة، ومن تحديث الصفحة ومسح ذاكرة "
-"التخزين المؤقت إن وجدت."
+msgid "Logo"
+msgstr "الشعار"
+
+msgid "Logo colors"
+msgstr "ألوان الشعارات"
+
+msgid "Logo gallery"
+msgstr "معرض شعارات"
+
+msgid "Logo image"
+msgstr "صورة الشعار"
+
+msgid "Logo opacity (%), full on hover"
+msgstr "شفافية الشعار (%)، وتكتمل عند المرور"
+
+msgid "Logos"
+msgstr "الشعارات"
+
+msgid "Logos are never cropped: each one is fitted inside the maximum height you set. Use the Appearance tab for grayscale, opacity, background and border."
+msgstr "لا تُقص الشعارات أبدًا، بل يُضبط كل شعار داخل أقصى ارتفاع تحدده. استخدم تبويب المظهر للتدرج الرمادي والشفافية والخلفية والإطار."
+
+msgid "Logos per row: desktop"
+msgstr "عدد الشعارات في الصف: سطح المكتب"
+
+msgid "Logos per row: mobile"
+msgstr "عدد الشعارات في الصف: الجوال"
+
+msgid "Logos per row: tablet"
+msgstr "عدد الشعارات في الصف: الجهاز اللوحي"
+
+msgid "Make sure the shortcode is in a block or element that processes shortcodes, and that the page was updated and any cache plugin was cleared."
+msgstr "تأكد من وضع الرمز المختصر في كتلة أو عنصر يعالج الرموز المختصرة، ومن تحديث الصفحة ومسح ذاكرة التخزين المؤقت إن وجدت."
+
+msgid "Maximum logo height: desktop (px)"
+msgstr "أقصى ارتفاع للشعار: سطح المكتب (بكسل)"
+
+msgid "Maximum logo height: mobile (px)"
+msgstr "أقصى ارتفاع للشعار: الجوال (بكسل)"
+
+msgid "Maximum number of logos reached."
+msgstr "بلغت الحد الأقصى لعدد الشعارات."
 
 msgid "Maximum number of slides reached."
 msgstr "تم بلوغ الحد الأقصى لعدد الشرائح."
@@ -667,11 +820,26 @@ msgstr "الهاتف: حجم العنوان (بكسل)"
 msgid "Modified"
 msgstr "تاريخ التعديل"
 
+msgid "Motion style"
+msgstr "نمط الحركة"
+
+msgid "Move down"
+msgstr "نقل إلى الأسفل"
+
 msgid "Move earlier"
 msgstr "نقل للأمام"
 
 msgid "Move later"
 msgstr "نقل للخلف"
+
+msgid "Move up"
+msgstr "نقل إلى الأعلى"
+
+msgid "Movement duration (ms, 0 = automatic)"
+msgstr "مدة الحركة (مللي ثانية، 0 = تلقائي)"
+
+msgid "Name (alternative text, not displayed)"
+msgstr "الاسم (نص بديل لا يظهر للزوار)"
 
 msgid "Name A–Z"
 msgstr "الاسم أ–ي"
@@ -682,16 +850,23 @@ msgstr "الاسم ي–أ"
 msgid "Newest modified"
 msgstr "الأحدث تعديلاً"
 
+msgid "Next items"
+msgstr "العناصر التالية"
+
 msgid "Next slide"
 msgstr "الشريحة التالية"
 
 msgid "No categories or tags available for this source."
 msgstr "لا تتوفر تصنيفات أو وسوم لهذا المصدر."
 
-msgid ""
-"No portfolio-type content was found. Your theme or plugin must register a public custom post type"
-" (for example \"portfolio\"). Please choose another source."
+msgid "No items are available for this carousel."
+msgstr "لا توجد عناصر متاحة لهذا الكاروسيل."
+
+msgid "No portfolio-type content was found. Your theme or plugin must register a public custom post type (for example \"portfolio\"). Please choose another source."
 msgstr "لم يتم العثور على محتوى من نوع معرض الأعمال. يجب أن يوفّر القالب أو الإضافة نوع محتوى مخصصًا عامًا (مثل \"portfolio\"). يُرجى اختيار مصدر آخر."
+
+msgid "No published pages match your search."
+msgstr "لا توجد صفحات منشورة تطابق بحثك."
 
 msgid "No sliders match your search"
 msgstr "لا توجد سلايدرات مطابقة لبحثك"
@@ -699,9 +874,7 @@ msgstr "لا توجد سلايدرات مطابقة لبحثك"
 msgid "No. A duplicate is an independent copy with its own ID and shortcode."
 msgstr "لا. النسخة المكررة مستقلة ولها معرّف ورمز مختصر خاصان بها."
 
-msgid ""
-"No. The mode is fixed when the slider is created. Create a new slider in the other mode; you can "
-"keep the original."
+msgid "No. The mode is fixed when the slider is created. Create a new slider in the other mode; you can keep the original."
 msgstr "لا. يُحدد النمط عند إنشاء السلايدر. أنشئ سلايدر جديدًا بالنمط الآخر ويمكنك الاحتفاظ بالأصلي."
 
 msgid "None"
@@ -713,12 +886,11 @@ msgstr "عدد العناصر"
 msgid "Oldest modified"
 msgstr "الأقدم تعديلاً"
 
-msgid ""
-"On right-to-left sites horizontal directions are mirrored automatically, and the arrow keys and "
-"swipe gestures follow the reading direction."
-msgstr ""
-"في المواقع ذات اتجاه الكتابة من اليمين إلى اليسار، تنعكس الاتجاهات الأفقية تلقائيًا، وتتبع مفاتيح"
-" الأسهم وإيماءات السحب اتجاه القراءة."
+msgid "On right-to-left sites horizontal directions are mirrored automatically, and the arrow keys and swipe gestures follow the reading direction."
+msgstr "في المواقع ذات اتجاه الكتابة من اليمين إلى اليسار، تنعكس الاتجاهات الأفقية تلقائيًا، وتتبع مفاتيح الأسهم وإيماءات السحب اتجاه القراءة."
+
+msgid "Only published pages are offered. Pages in different languages are separate WordPress pages; select the language-specific page IDs you want to display."
+msgstr "تُعرض الصفحات المنشورة فقط. تُعامل الصفحات بلغات مختلفة كصفحات منفصلة في ووردبريس؛ حدّد معرّفات الصفحات باللغة التي تريد عرضها."
 
 msgid "Open Kashida Slider → Create New Slider."
 msgstr "افتح كشيدة سلايدر ← إنشاء سلايدر جديد."
@@ -729,22 +901,32 @@ msgstr "فتح الزر الأساسي في علامة تبويب جديدة"
 msgid "Open secondary button in a new tab"
 msgstr "فتح الزر الثانوي في علامة تبويب جديدة"
 
-msgid ""
-"Open the Content tab to edit the heading and description, and to set the label and destination "
-"URL of the primary button and an optional secondary button. You can also click any text or button"
-" inside the preview to jump to its setting."
-msgstr ""
-"افتح تبويب «المحتوى» لتعديل العنوان والوصف وتحديد نص الزر الأساسي ورابطه، مع إمكانية إضافة زر "
-"ثانوي. ويمكنك النقر على أي نص أو زر في المعاينة للانتقال إلى إعداده."
+msgid "Open the Content tab to edit the heading and description, and to set the label and destination URL of the primary button and an optional secondary button. You can also click any text or button inside the preview to jump to its setting."
+msgstr "افتح تبويب «المحتوى» لتعديل العنوان والوصف وتحديد نص الزر الأساسي ورابطه، مع إمكانية إضافة زر ثانوي. ويمكنك النقر على أي نص أو زر في المعاينة للانتقال إلى إعداده."
 
 msgid "Open the Slider Library and click the shortcode button on your slider card to copy the shortcode."
 msgstr "افتح مكتبة السلايدرات واضغط زر الرمز المختصر في بطاقة السلايدر لنسخه."
 
+msgid "Open the link in a new tab"
+msgstr "فتح الرابط في تبويب جديد"
+
 msgid "Order"
 msgstr "الاتجاه"
 
+msgid "Original colors"
+msgstr "الألوان الأصلية"
+
 msgid "Original size"
 msgstr "الحجم الأصلي"
+
+msgid "Outer border color"
+msgstr "لون الإطار الخارجي"
+
+msgid "Outer border width (px)"
+msgstr "سماكة الإطار الخارجي (بكسل)"
+
+msgid "Outer padding (px)"
+msgstr "الحشو الخارجي (بكسل)"
 
 msgid "Outline"
 msgstr "محدد بإطار"
@@ -754,6 +936,9 @@ msgstr "لون التراكب"
 
 msgid "Overlay opacity (%)"
 msgstr "شفافية التراكب (%)"
+
+msgid "Page titles, featured images, links and text excerpts are taken from the selected pages. The original page content is not modified."
+msgstr "تُجلب عناوين الصفحات وصورها البارزة وروابطها ومقتطفاتها النصية من الصفحات المحددة، دون تعديل محتوى الصفحات الأصلي."
 
 msgid "Paste the shortcode and update the page."
 msgstr "ألصق الرمز المختصر ثم حدّث الصفحة."
@@ -770,9 +955,7 @@ msgstr "اختر تصنيفات المنتجات ووسومها لتصفيتها
 msgid "Playing…"
 msgstr "جارٍ التشغيل…"
 
-msgid ""
-"Plays the selected effect on the preview. Nothing is saved and the slider returns to its starting"
-" slide."
+msgid "Plays the selected effect on the preview. Nothing is saved and the slider returns to its starting slide."
 msgstr "يشغّل التأثير المحدد في المعاينة. لا يتم حفظ أي تغيير، ويعود السلايدر إلى الشريحة الأولى بعد انتهاء المعاينة."
 
 msgid "Plugin information"
@@ -796,14 +979,8 @@ msgstr "نوع محتوى معرض الأعمال"
 msgid "Portfolio projects"
 msgstr "مشاريع معرض الأعمال"
 
-msgid ""
-"Portfolios are not part of WordPress itself: each theme or plugin registers its own content type "
-"and taxonomies. Kashida Slider therefore lists every public custom post type on your site (except"
-" posts, pages and products) so you can choose the one that holds your projects."
-msgstr ""
-"معارض الأعمال ليست جزءًا افتراضيًا من WordPress؛ إذ يضيف كل قالب أو إضافة نوع المحتوى والتصنيفات "
-"الخاصة به. لذلك يعرض Kashida Slider جميع أنواع المحتوى المخصصة العامة في موقعك، باستثناء المقالات"
-" والصفحات والمنتجات، لتختار النوع الذي يحتوي على مشاريعك."
+msgid "Portfolios are not part of WordPress itself: each theme or plugin registers its own content type and taxonomies. Kashida Slider therefore lists every public custom post type on your site (except posts, pages and products) so you can choose the one that holds your projects."
+msgstr "معارض الأعمال ليست جزءًا افتراضيًا من WordPress؛ إذ يضيف كل قالب أو إضافة نوع المحتوى والتصنيفات الخاصة به. لذلك يعرض Kashida Slider جميع أنواع المحتوى المخصصة العامة في موقعك، باستثناء المقالات والصفحات والمنتجات، لتختار النوع الذي يحتوي على مشاريعك."
 
 msgid "Posts without a featured image use the fallback image if you set one."
 msgstr "تستخدم المقالات التي لا تحتوي على صورة بارزة الصورة البديلة إذا حددتها."
@@ -816,6 +993,9 @@ msgstr "معاينة الحركة"
 
 msgid "Preview could not be loaded."
 msgstr "تعذّر تحميل المعاينة."
+
+msgid "Previous items"
+msgstr "العناصر السابقة"
 
 msgid "Previous slide"
 msgstr "الشريحة السابقة"
@@ -838,24 +1018,17 @@ msgstr "نص الزر الأساسي"
 msgid "Primary text color"
 msgstr "لون النص الأساسي"
 
-msgid ""
-"Problems that go away when you change a setting or content are configuration issues. A PHP error "
-"or a JavaScript error that mentions kashida-slider is a likely plugin defect: report it with the "
-"error text and your WordPress and PHP versions."
-msgstr ""
-"المشكلات التي تختفي عند تغيير إعداد أو محتوى غالبًا ما تكون مشكلات ضبط. أما أخطاء PHP أو "
-"JavaScript التي تذكر kashida-slider فقد تشير إلى خلل في الإضافة؛ أرسل نص الخطأ مع إصداري "
-"WordPress وPHP."
+msgid "Problems that go away when you change a setting or content are configuration issues. A PHP error or a JavaScript error that mentions kashida-slider is a likely plugin defect: report it with the error text and your WordPress and PHP versions."
+msgstr "المشكلات التي تختفي عند تغيير إعداد أو محتوى غالبًا ما تكون مشكلات ضبط. أما أخطاء PHP أو JavaScript التي تذكر kashida-slider فقد تشير إلى خلل في الإضافة؛ أرسل نص الخطأ مع إصداري WordPress وPHP."
 
 msgid "Products can also be sorted by price. Products hidden from the catalog are skipped."
 msgstr "يمكن أيضًا ترتيب المنتجات حسب السعر. ويتم تجاهل المنتجات المخفية من الكتالوج."
 
-msgid ""
-"Products require an active WooCommerce. Portfolios require a theme or plugin that registers a "
-"public portfolio-type content type."
-msgstr ""
-"تتطلب المنتجات تفعيل WooCommerce. ويتطلب معرض الأعمال قالبًا أو إضافة تسجّل نوع محتوى عامًا خاصًا"
-" بالمشاريع."
+msgid "Products require an active WooCommerce. Portfolios require a theme or plugin that registers a public portfolio-type content type."
+msgstr "تتطلب المنتجات تفعيل WooCommerce. ويتطلب معرض الأعمال قالبًا أو إضافة تسجّل نوع محتوى عامًا خاصًا بالمشاريع."
+
+msgid "Progress bar"
+msgstr "شريط تقدم"
 
 msgid "Publication date"
 msgstr "تاريخ النشر"
@@ -863,14 +1036,8 @@ msgstr "تاريخ النشر"
 msgid "Push"
 msgstr "دفع"
 
-msgid ""
-"Re-select the image in the Background tab. If the image was deleted from the media library, or "
-"the site address changed (for example from http to https) after the slider was saved, the stored "
-"address no longer works. Also check that the slide height is large enough to show the image."
-msgstr ""
-"أعد اختيار الصورة من تبويب «الخلفية». إذا حُذفت الصورة من مكتبة الوسائط أو تغيّر عنوان الموقع "
-"(مثل الانتقال من http إلى https) بعد حفظ السلايدر، فقد يصبح العنوان المحفوظ غير صالح. تحقق أيضًا "
-"من أن ارتفاع الشريحة كافٍ لعرض الصورة."
+msgid "Re-select the image in the Background tab. If the image was deleted from the media library, or the site address changed (for example from http to https) after the slider was saved, the stored address no longer works. Also check that the slide height is large enough to show the image."
+msgstr "أعد اختيار الصورة من تبويب «الخلفية». إذا حُذفت الصورة من مكتبة الوسائط أو تغيّر عنوان الموقع (مثل الانتقال من http إلى https) بعد حفظ السلايدر، فقد يصبح العنوان المحفوظ غير صالح. تحقق أيضًا من أن ارتفاع الشريحة كافٍ لعرض الصورة."
 
 msgid "Read more"
 msgstr "اقرأ المزيد"
@@ -878,20 +1045,17 @@ msgstr "اقرأ المزيد"
 msgid "Read the Help Center"
 msgstr "اقرأ مركز المساعدة"
 
+msgid "Rectangle"
+msgstr "مستطيل"
+
 msgid "Regular"
 msgstr "عادي"
 
 msgid "Remove"
 msgstr "إزالة"
 
-msgid ""
-"Remove category or tag filters to see whether any content is returned. Confirm that the content "
-"is published (not draft or private) and, for products, visible in the catalog. Several filters "
-"narrow the result: items must match every selected taxonomy."
-msgstr ""
-"أزل مرشحات التصنيفات أو الوسوم للتحقق من ظهور المحتوى. تأكد من أن المحتوى منشور وليس مسودة أو "
-"خاصًا، وأن المنتجات ظاهرة في الكتالوج. تؤدي إضافة عدة مرشحات إلى تضييق النتائج، إذ يجب أن يطابق "
-"العنصر كل التصنيفات المحددة."
+msgid "Remove category or tag filters to see whether any content is returned. Confirm that the content is published (not draft or private) and, for products, visible in the catalog. Several filters narrow the result: items must match every selected taxonomy."
+msgstr "أزل مرشحات التصنيفات أو الوسوم للتحقق من ظهور المحتوى. تأكد من أن المحتوى منشور وليس مسودة أو خاصًا، وأن المنتجات ظاهرة في الكتالوج. تؤدي إضافة عدة مرشحات إلى تضييق النتائج، إذ يجب أن يطابق العنصر كل التصنيفات المحددة."
 
 msgid "Replace 123 with your slider's ID. The id attribute is the only attribute the shortcode supports."
 msgstr "استبدل 123 بمعرّف السلايدر. الخاصية id هي الخاصية الوحيدة التي يدعمها الرمز المختصر."
@@ -908,8 +1072,14 @@ msgstr "مشكلات التخطيط المتجاوب"
 msgid "Results refresh automatically when content changes."
 msgstr "تُحدّث النتائج تلقائيًا عند تغيير المحتوى."
 
+msgid "Reverse the movement direction"
+msgstr "عكس اتجاه الحركة"
+
 msgid "Right"
 msgstr "يمين"
+
+msgid "Rise"
+msgstr "صعود"
 
 msgid "Same as larger screen"
 msgstr "مثل الشاشة الأكبر"
@@ -928,6 +1098,12 @@ msgstr "جارٍ الحفظ…"
 
 msgid "Search by name…"
 msgstr "ابحث بالاسم…"
+
+msgid "Search pages by title"
+msgstr "ابحث عن الصفحات حسب العنوان"
+
+msgid "Search pages by title, then tick the pages you want to include. The page picker displays parent and child pages with indentation to reflect the WordPress page hierarchy."
+msgstr "ابحث عن الصفحات حسب العنوان، ثم حدّد الصفحات التي تريد تضمينها. تعرض قائمة الاختيار الصفحات الرئيسية والفرعية مع إزاحة توضّح التسلسل الهرمي للصفحات في ووردبريس."
 
 msgid "Search sliders by name"
 msgstr "البحث عن السلايدرات بالاسم"
@@ -950,30 +1126,26 @@ msgstr "لون النص الثانوي"
 msgid "Select image"
 msgstr "اختيار صورة"
 
-msgid ""
-"Select the correct portfolio post type first; the list of taxonomies depends on it. Only "
-"taxonomies that have at least one term are listed, and the theme or plugin that provides the "
-"portfolio must be active."
-msgstr ""
-"حدّد نوع محتوى معرض الأعمال الصحيح أولًا؛ فقائمة التصنيفات تعتمد عليه. لا تظهر إلا التصنيفات التي"
-" تحتوي على عنصر واحد على الأقل، ويجب أن يكون القالب أو الإضافة التي توفر معرض الأعمال مفعّلة."
+msgid "Select pages and use the arrows to set their display order."
+msgstr "حدّد الصفحات واستخدم الأسهم لتعيين ترتيب عرضها."
 
-msgid ""
-"Select the slide, open the Background tab and click \"Select image\" to pick a file from the "
-"media library. Use the focal point sliders to choose which part of the image stays visible when "
-"it is cropped, and set sizing to Cover, Contain or Original size."
-msgstr ""
-"حدّد الشريحة، ثم افتح تبويب «الخلفية» واضغط «اختيار صورة» لتحديد ملف من مكتبة الوسائط. استخدم "
-"عناصر التحكم بنقطة التركيز لتحديد الجزء الذي سيظل ظاهرًا عند قص الصورة، واختر طريقة العرض: تغطية "
-"أو احتواء أو الحجم الأصلي."
+msgid "Select the correct portfolio post type first; the list of taxonomies depends on it. Only taxonomies that have at least one term are listed, and the theme or plugin that provides the portfolio must be active."
+msgstr "حدّد نوع محتوى معرض الأعمال الصحيح أولًا؛ فقائمة التصنيفات تعتمد عليه. لا تظهر إلا التصنيفات التي تحتوي على عنصر واحد على الأقل، ويجب أن يكون القالب أو الإضافة التي توفر معرض الأعمال مفعّلة."
+
+msgid "Select the slide, open the Background tab and click \"Select image\" to pick a file from the media library. Use the focal point sliders to choose which part of the image stays visible when it is cropped, and set sizing to Cover, Contain or Original size."
+msgstr "حدّد الشريحة، ثم افتح تبويب «الخلفية» واضغط «اختيار صورة» لتحديد ملف من مكتبة الوسائط. استخدم عناصر التحكم بنقطة التركيز لتحديد الجزء الذي سيظل ظاهرًا عند قص الصورة، واختر طريقة العرض: تغطية أو احتواء أو الحجم الأصلي."
+
+msgid "Selected WordPress pages"
+msgstr "صفحات ووردبريس المحددة"
+
+msgid "Selected pages"
+msgstr "الصفحات المحددة"
 
 msgid "Semi-bold"
 msgstr "شبه عريض"
 
 msgid "Set the number of posts (1–20), then sort by date, title or menu order, ascending or descending."
-msgstr ""
-"حدّد عدد المقالات (من 1 إلى 20)، ثم رتّبها حسب التاريخ أو العنوان أو ترتيب القائمة تصاعديًا أو "
-"تنازليًا."
+msgstr "حدّد عدد المقالات (من 1 إلى 20)، ثم رتّبها حسب التاريخ أو العنوان أو ترتيب القائمة تصاعديًا أو تنازليًا."
 
 msgid "Set the number of projects, sorting and which fields to show (image, title, excerpt, button)."
 msgstr "حدّد عدد المشاريع وطريقة ترتيبها والحقول التي تريد عرضها (الصورة والعنوان والمقتطف والزر)."
@@ -987,32 +1159,50 @@ msgstr "تم نسخ الشورت كود"
 msgid "Shortcode placement problems"
 msgstr "مشكلات وضع الرمز المختصر"
 
+msgid "Show a background behind each logo"
+msgstr "إظهار خلفية خلف كل شعار"
+
+msgid "Show a border around each logo"
+msgstr "إظهار إطار حول كل شعار"
+
+msgid "Show card borders"
+msgstr "إظهار إطارات البطاقات"
+
+msgid "Show client or partner logos without text, as a static grid, a carousel or a continuous strip."
+msgstr "اعرض شعارات العملاء أو الشركاء دون نص، في شبكة ثابتة أو كاروسيل أو شريط متصل."
+
+msgid "Show multiple cards at once using images, blog posts, products, or portfolio projects."
+msgstr "اعرض عدة بطاقات في الوقت نفسه باستخدام الصور أو المقالات أو المنتجات أو المشاريع."
+
 msgid "Show navigation arrows"
 msgstr "إظهار أسهم التنقل"
 
-msgid ""
-"Show or hide the image, title, excerpt, publication date and button. You can change the button "
-"label and the excerpt length."
-msgstr ""
-"يمكنك إظهار الصورة والعنوان والمقتطف وتاريخ النشر والزر أو إخفاؤها. كما يمكنك تغيير نص الزر وطول "
-"المقتطف."
+msgid "Show or hide the image, title, excerpt, publication date and button. You can change the button label and the excerpt length."
+msgstr "يمكنك إظهار الصورة والعنوان والمقتطف وتاريخ النشر والزر أو إخفاؤها. كما يمكنك تغيير نص الزر وطول المقتطف."
+
+msgid "Show outer border"
+msgstr "إظهار الإطار الخارجي"
 
 msgid "Show pagination dots"
 msgstr "إظهار نقاط الترقيم"
 
-msgid ""
-"Show the product image, name, price (sale prices are shown with the regular price) and button. "
-"The button links to the product page."
-msgstr ""
-"اعرض صورة المنتج واسمه وسعره (يظهر سعر التخفيض بجوار السعر الأصلي) والزر. يوجّه الزر إلى صفحة "
-"المنتج."
+msgid "Show the pause button"
+msgstr "إظهار زر الإيقاف المؤقت"
 
+msgid "Show the product image, name, price (sale prices are shown with the regular price) and button. The button links to the product page."
+msgstr "اعرض صورة المنتج واسمه وسعره (يظهر سعر التخفيض بجوار السعر الأصلي) والزر. يوجّه الزر إلى صفحة المنتج."
+
+#, php-format
 msgid "Showing %1$d of %2$d"
 msgstr "عرض %1$d من %2$d"
+
+msgid "Sideways"
+msgstr "حركة جانبية"
 
 msgid "Slide"
 msgstr "انزلاق"
 
+#, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "شريحة %1$d من %2$d"
 
@@ -1021,6 +1211,9 @@ msgstr "السلايدر"
 
 msgid "Slider Library"
 msgstr "مكتبة السلايدرات"
+
+msgid "Slider container corner radius (px)"
+msgstr "استدارة زوايا حاوية السلايدر (بكسل)"
 
 msgid "Slider created."
 msgstr "تم إنشاء السلايدر."
@@ -1058,6 +1251,18 @@ msgstr "الشرائح"
 msgid "Slides are generated automatically from blog posts, WooCommerce products or portfolio projects."
 msgstr "تُنشأ الشرائح تلقائياً من مقالات المدونة أو منتجات ووكومرس أو مشاريع معرض الأعمال."
 
+msgid "Slight bounce (zoom and text)"
+msgstr "ارتداد خفيف (للتكبير والنص)"
+
+msgid "Slow image movement"
+msgstr "حركة بطيئة للصورة"
+
+msgid "Slow image movement zooms or moves the image gently while the slide is displayed."
+msgstr "تقرّب «الحركة البطيئة للصورة» الصورة أو تحركها بهدوء أثناء عرض الشريحة."
+
+msgid "Smooth"
+msgstr "ناعم"
+
 msgid "Solid"
 msgstr "مصمت"
 
@@ -1073,17 +1278,32 @@ msgstr "ترتيب حسب"
 msgid "Source"
 msgstr "المصدر"
 
+msgid "Space around each logo (px)"
+msgstr "المساحة حول كل شعار (بكسل)"
+
 msgid "Split Layout"
 msgstr "تخطيط مقسّم"
 
 msgid "Split layout on small screens"
 msgstr "التخطيط المقسّم على الشاشات الصغيرة"
 
+msgid "Square"
+msgstr "مربع"
+
+msgid "Standard cards"
+msgstr "بطاقات قياسية"
+
 msgid "Start"
 msgstr "البداية"
 
 msgid "Start autoplay"
 msgstr "بدء التشغيل التلقائي"
+
+msgid "Static grid"
+msgstr "شبكة ثابتة"
+
+msgid "Strip speed (pixels per second)"
+msgstr "سرعة الشريط (بكسل في الثانية)"
 
 msgid "Tablet"
 msgstr "الجهاز اللوحي"
@@ -1103,13 +1323,17 @@ msgstr "الجهاز اللوحي: حجم الوصف (بكسل)"
 msgid "Tablet: heading size (px)"
 msgstr "الجهاز اللوحي: حجم العنوان (بكسل)"
 
-msgid ""
-"Temporarily switch to a default theme such as Twenty Twenty-Four, or deactivate other plugins one"
-" at a time."
+msgid "Temporarily switch to a default theme such as Twenty Twenty-Four, or deactivate other plugins one at a time."
 msgstr "بدّل مؤقتًا إلى قالب افتراضي مثل Twenty Twenty-Four، أو عطّل الإضافات الأخرى واحدة تلو الأخرى."
 
 msgid "Text alignment"
 msgstr "محاذاة النص"
+
+msgid "Text entrance"
+msgstr "دخول النص"
+
+msgid "Text entrance makes the heading, description and buttons appear one after the other."
+msgstr "يُظهر «دخول النص» العنوان ثم الوصف ثم الأزرار بالتتابع."
 
 msgid "Text overlay"
 msgstr "تراكب خلف النص"
@@ -1117,37 +1341,25 @@ msgstr "تراكب خلف النص"
 msgid "That slider no longer exists."
 msgstr "هذا السلايدر لم يعد موجوداً."
 
-msgid ""
-"The Preview button in the toolbar opens the saved slider on its own page. Save first so that page"
-" shows your latest changes."
-msgstr ""
-"يفتح زر «معاينة» في شريط الأدوات السلايدر المحفوظ في صفحة مستقلة. احفظ أولًا لضمان عرض أحدث "
-"التغييرات."
+msgid "The Preview button in the toolbar opens the saved slider on its own page. Save first so that page shows your latest changes."
+msgstr "يفتح زر «معاينة» في شريط الأدوات السلايدر المحفوظ في صفحة مستقلة. احفظ أولًا لضمان عرض أحدث التغييرات."
 
-msgid ""
-"The Responsive tab sets the slider height for each device, plus heading, description, button and "
-"spacing sizes for tablet and mobile. You can also set a different alignment and an optional "
-"mobile background image. Use the device buttons above the preview to check the result."
-msgstr ""
-"يتيح تبويب «التجاوب» ضبط ارتفاع السلايدر لكل جهاز، وأحجام العنوان والوصف ونص الزر والمسافات "
-"للجهاز اللوحي والهاتف. ويمكنك تحديد محاذاة مختلفة وصورة خلفية اختيارية للهاتف. استخدم أزرار "
-"الأجهزة أعلى المعاينة لمراجعة النتيجة."
+msgid "The Responsive tab sets the slider height for each device, plus heading, description, button and spacing sizes for tablet and mobile. You can also set a different alignment and an optional mobile background image. Use the device buttons above the preview to check the result."
+msgstr "يتيح تبويب «التجاوب» ضبط ارتفاع السلايدر لكل جهاز، وأحجام العنوان والوصف ونص الزر والمسافات للجهاز اللوحي والهاتف. ويمكنك تحديد محاذاة مختلفة وصورة خلفية اختيارية للهاتف. استخدم أزرار الأجهزة أعلى المعاينة لمراجعة النتيجة."
+
+msgid "The WordPress Media Library is unavailable."
+msgstr "مكتبة وسائط ووردبريس غير متاحة."
+
+msgid "The continuous strip has a pause button, and it is shown as a static gallery to visitors who ask their device to reduce motion."
+msgstr "للشريط المتصل زر إيقاف، ويظهر معرضًا ثابتًا لمن فعّل تقليل الحركة على جهازه."
 
 msgid "The mode is chosen when the slider is created and cannot be changed afterwards."
 msgstr "يُحدَّد نمط السلايدر عند إنشائه ولا يمكن تغييره لاحقًا."
 
-msgid ""
-"The preview in the editor updates as you change settings. Use the Desktop, Tablet and Mobile "
-"buttons to check each screen size. Click Save (or press Ctrl/Cmd+S) to store your work; the "
-"status next to the button shows whether you have unsaved changes."
-msgstr ""
-"تتحدّث المعاينة داخل المحرر عند تغيير الإعدادات. استخدم أزرار الكمبيوتر والجهاز اللوحي والهاتف "
-"لمراجعة كل حجم شاشة. اضغط «حفظ» أو Ctrl/Cmd+S لحفظ العمل؛ وتوضح الحالة بجوار الزر ما إذا كانت "
-"هناك تغييرات غير محفوظة."
+msgid "The preview in the editor updates as you change settings. Use the Desktop, Tablet and Mobile buttons to check each screen size. Click Save (or press Ctrl/Cmd+S) to store your work; the status next to the button shows whether you have unsaved changes."
+msgstr "تتحدّث المعاينة داخل المحرر عند تغيير الإعدادات. استخدم أزرار الكمبيوتر والجهاز اللوحي والهاتف لمراجعة كل حجم شاشة. اضغط «حفظ» أو Ctrl/Cmd+S لحفظ العمل؛ وتوضح الحالة بجوار الزر ما إذا كانت هناك تغييرات غير محفوظة."
 
-msgid ""
-"The product source needs WooCommerce to be installed and active. Activate it and reload the "
-"editor."
+msgid "The product source needs WooCommerce to be installed and active. Activate it and reload the editor."
 msgstr "يتطلب مصدر المنتجات تثبيت WooCommerce وتفعيله. فعّله ثم أعد تحميل المحرر."
 
 msgid "The slider does not appear"
@@ -1156,12 +1368,17 @@ msgstr "السلايدر لا يظهر"
 msgid "This slider does not exist or was deleted."
 msgstr "هذا السلايدر غير موجود أو تم حذفه."
 
-msgid ""
-"Tick one or more categories (and tags) to limit the posts. Leave everything unticked to use all "
-"posts."
-msgstr ""
-"حدّد تصنيفًا واحدًا أو أكثر (ووسومًا) لتصفية المقالات. اترك الخيارات دون تحديد لاستخدام جميع "
-"المقالات."
+msgid "Tick one or more categories (and tags) to limit the posts. Leave everything unticked to use all posts."
+msgstr "حدّد تصنيفًا واحدًا أو أكثر (ووسومًا) لتصفية المقالات. اترك الخيارات دون تحديد لاستخدام جميع المقالات."
+
+msgid "Time indicator"
+msgstr "مؤشر الوقت"
+
+msgid "Time indicator shows how long is left before autoplay moves on. Use the Preview button to see it, because autoplay does not run inside the editor."
+msgstr "يوضح «مؤشر الوقت» المدة المتبقية قبل الانتقال التلقائي. استخدم زر المعاينة لرؤيته، لأن التشغيل التلقائي لا يعمل داخل المحرر."
+
+msgid "Tip: click a logo in the preview to edit it."
+msgstr "تلميح: اضغط على أي شعار في المعاينة لتعديله."
 
 msgid "Tip: click text or buttons in the preview to edit them."
 msgstr "تلميح: اضغط على النص أو الأزرار في المعاينة لتعديلها."
@@ -1187,8 +1404,8 @@ msgstr "استكشاف الأخطاء وإصلاحها"
 msgid "Try a different name or clear the filters."
 msgstr "جرّب اسماً آخر أو أزل عوامل التصفية."
 
-msgid "Type a name and choose Custom or Dynamic."
-msgstr "اكتب اسمًا واختر مخصص أو ديناميكي."
+msgid "Type a name and choose Custom, Dynamic, Carousel or Logo gallery."
+msgstr "اكتب اسمًا واختر «مخصص» أو «ديناميكي» أو «كاروسيل» أو «معرض شعارات»."
 
 msgid "Typography"
 msgstr "الخطوط"
@@ -1208,14 +1425,14 @@ msgstr "أعلى"
 msgid "Updating preview…"
 msgstr "جارٍ تحديث المعاينة…"
 
-msgid ""
-"Use the Tablet and Mobile preview and the Responsive tab: raise the mobile height if text is cut "
-"off, reduce the font sizes, or reduce the content spacing. The Split layout stacks the image and "
-"text on screens narrower than 900 px."
-msgstr ""
-"استخدم معاينتي الجهاز اللوحي والهاتف وتبويب «التجاوب». زد ارتفاع الهاتف إذا قُص النص، أو قلل "
-"أحجام الخطوط والمسافات. يعرض تخطيط «مقسوم» الصورة والنص أحدهما فوق الآخر على الشاشات الأضيق من "
-"900 بكسل."
+msgid "Use the Layout tab to select a card style, set the total number of dynamic items in Source, and configure how many cards appear on desktop, tablet and mobile. The gap setting controls spacing between cards."
+msgstr "استخدم تبويب «التخطيط» لاختيار نمط البطاقة، وحدد العدد الإجمالي للعناصر الديناميكية في «المصدر»، ثم اضبط عدد البطاقات الظاهرة على الكمبيوتر والجهاز اللوحي والهاتف. يتحكم خيار الفاصل في المسافة بين البطاقات."
+
+msgid "Use the Tablet and Mobile preview and the Responsive tab: raise the mobile height if text is cut off, reduce the font sizes, or reduce the content spacing. The Split layout stacks the image and text on screens narrower than 900 px."
+msgstr "استخدم معاينتي الجهاز اللوحي والهاتف وتبويب «التجاوب». زد ارتفاع الهاتف إذا قُص النص، أو قلل أحجام الخطوط والمسافات. يعرض تخطيط «مقسوم» الصورة والنص أحدهما فوق الآخر على الشاشات الأضيق من 900 بكسل."
+
+msgid "Use the up and down arrows in the selected-pages list to control the display order. This order is saved with the slider."
+msgstr "استخدم سهمي الأعلى والأسفل في قائمة الصفحات المحددة للتحكم في ترتيب العرض. يُحفظ هذا الترتيب مع السلايدر."
 
 msgid "Use this image"
 msgstr "استخدام هذه الصورة"
@@ -1231,6 +1448,9 @@ msgstr "عرض المنتج"
 
 msgid "View project"
 msgstr "عرض المشروع"
+
+msgid "Visitors who ask their device to reduce motion see the content without these effects."
+msgstr "يرى الزوار الذين فعّلوا تقليل الحركة على أجهزتهم المحتوى دون هذه التأثيرات."
 
 msgid "WPBakery and other page builders"
 msgstr "WPBakery ومنشئو الصفحات الآخرون"
@@ -1250,13 +1470,8 @@ msgstr "ما مصادر المحتوى المدعومة؟"
 msgid "Wipe / Reveal"
 msgstr "مسح / كشف"
 
-msgid ""
-"Without an image you can use a solid color or a two-color gradient. The Text overlay setting "
-"darkens only the area behind the text by default; choose \"Full background\" to cover the whole "
-"image."
-msgstr ""
-"يمكنك استخدام لون ثابت أو تدرج لوني من لونين دون صورة. يؤثر خيار تراكب النص افتراضيًا في المنطقة "
-"خلف النص فقط؛ اختر «الخلفية بالكامل» لتغطية الصورة كلها."
+msgid "Without an image you can use a solid color or a two-color gradient. The Text overlay setting darkens only the area behind the text by default; choose \"Full background\" to cover the whole image."
+msgstr "يمكنك استخدام لون ثابت أو تدرج لوني من لونين دون صورة. يؤثر خيار تراكب النص افتراضيًا في المنطقة خلف النص فقط؛ اختر «الخلفية بالكامل» لتغطية الصورة كلها."
 
 msgid "WooCommerce"
 msgstr "ووكومرس"
@@ -1264,9 +1479,7 @@ msgstr "ووكومرس"
 msgid "WooCommerce is not active on this site. Activate it to use products."
 msgstr "إضافة WooCommerce غير مفعّلة على هذا الموقع. فعّلها لاستخدام المنتجات."
 
-msgid ""
-"WooCommerce must be installed and active; otherwise the product source shows a notice and no "
-"products are displayed."
+msgid "WooCommerce must be installed and active; otherwise the product source shows a notice and no products are displayed."
 msgstr "يجب تثبيت WooCommerce وتفعيله؛ وإلا فسيظهر تنبيه في مصدر المنتجات ولن تُعرض أي منتجات."
 
 msgid "WooCommerce options are missing"
@@ -1275,27 +1488,14 @@ msgstr "خيارات WooCommerce غير موجودة"
 msgid "WooCommerce products"
 msgstr "منتجات WooCommerce"
 
-msgid ""
-"Yes. Height, text sizes, spacing and alignment can be set separately for desktop, tablet and "
-"mobile, and the slider never overflows its container."
-msgstr ""
-"نعم. يمكن ضبط الارتفاع وأحجام النصوص والمسافات والمحاذاة بشكل منفصل للكمبيوتر والجهاز اللوحي "
-"والهاتف، ولا يتجاوز السلايدر عرض الحاوية."
+msgid "Yes. Height, text sizes, spacing and alignment can be set separately for desktop, tablet and mobile, and the slider never overflows its container."
+msgstr "نعم. يمكن ضبط الارتفاع وأحجام النصوص والمسافات والمحاذاة بشكل منفصل للكمبيوتر والجهاز اللوحي والهاتف، ولا يتجاوز السلايدر عرض الحاوية."
 
-msgid ""
-"Yes. The interface and the slider follow the site language direction. The plugin is translation-"
-"ready; it only appears in a given language if a translation file for that language is installed."
-msgstr ""
-"نعم. تتبع الواجهة والسلايدر اتجاه لغة الموقع. الإضافة جاهزة للترجمة، وتظهر بلغة معينة عند توفر "
-"ملف ترجمة لتلك اللغة."
+msgid "Yes. The interface and the slider follow the site language direction. The plugin is translation-ready; it only appears in a given language if a translation file for that language is installed."
+msgstr "نعم. تتبع الواجهة والسلايدر اتجاه لغة الموقع. الإضافة جاهزة للترجمة، وتظهر بلغة معينة عند توفر ملف ترجمة لتلك اللغة."
 
-msgid ""
-"Yes. Use the Slider Library to edit, duplicate or delete any slider. Deleting asks for "
-"confirmation and cannot be undone. A page that still contains the shortcode of a deleted slider "
-"shows nothing to visitors."
-msgstr ""
-"نعم. استخدم مكتبة السلايدرات لتعديل أي سلايدر أو نسخه أو حذفه. يتطلب الحذف تأكيدًا ولا يمكن "
-"التراجع عنه. ولن تعرض الصفحة التي تحتوي على رمز سلايدر محذوف أي محتوى للزوار."
+msgid "Yes. Use the Slider Library to edit, duplicate or delete any slider. Deleting asks for confirmation and cannot be undone. A page that still contains the shortcode of a deleted slider shows nothing to visitors."
+msgstr "نعم. استخدم مكتبة السلايدرات لتعديل أي سلايدر أو نسخه أو حذفه. يتطلب الحذف تأكيدًا ولا يمكن التراجع عنه. ولن تعرض الصفحة التي تحتوي على رمز سلايدر محذوف أي محتوى للزوار."
 
 msgid "You are not allowed to do that."
 msgstr "غير مسموح لك بتنفيذ هذا الإجراء."
@@ -1303,14 +1503,8 @@ msgstr "غير مسموح لك بتنفيذ هذا الإجراء."
 msgid "You are not allowed to preview this slider."
 msgstr "ليست لديك صلاحية معاينة هذا السلايدر."
 
-msgid ""
-"You can switch autoplay on or off, set the interval, pause on hover, loop infinitely, and show or"
-" hide the arrows and pagination dots. Visitors who prefer reduced motion get instant slide "
-"changes and autoplay starts paused."
-msgstr ""
-"يمكن تشغيل العرض التلقائي أو إيقافه، وتحديد الفاصل الزمني والإيقاف عند مرور المؤشر والتكرار "
-"المستمر، وإظهار الأسهم ونقاط الصفحات أو إخفائها. تُعرض الانتقالات فورًا لمن يفضّلون تقليل الحركة،"
-" ويبدأ التشغيل التلقائي متوقفًا مؤقتًا."
+msgid "You can switch autoplay on or off, set the interval, pause on hover, loop infinitely, and show or hide the arrows and pagination dots. Visitors who prefer reduced motion get instant slide changes and autoplay starts paused."
+msgstr "يمكن تشغيل العرض التلقائي أو إيقافه، وتحديد الفاصل الزمني والإيقاف عند مرور المؤشر والتكرار المستمر، وإظهار الأسهم ونقاط الصفحات أو إخفائها. تُعرض الانتقالات فورًا لمن يفضّلون تقليل الحركة، ويبدأ التشغيل التلقائي متوقفًا مؤقتًا."
 
 msgid "You do not have permission to access this page."
 msgstr "ليس لديك صلاحية الوصول إلى هذه الصفحة."
@@ -1335,188 +1529,3 @@ msgstr "مثال: سلايدر الصفحة الرئيسية"
 
 msgid "slide"
 msgstr "شريحة"
-
-msgid "Carousel slider"
-msgstr "سلايدر دائري"
-
-msgid "Show multiple cards at once using images, blog posts, products, or portfolio projects."
-msgstr "اعرض عدة بطاقات في الوقت نفسه باستخدام الصور أو المقالات أو المنتجات أو المشاريع."
-
-msgid "Carousel"
-msgstr "كاروسيل"
-
-msgid "Carousel layout"
-msgstr "نمط الكاروسيل"
-
-msgid "Standard cards"
-msgstr "بطاقات قياسية"
-
-msgid "Centered active card"
-msgstr "بطاقة نشطة في المنتصف"
-
-msgid "Image carousel"
-msgstr "كاروسيل الصور"
-
-msgid "Product cards"
-msgstr "بطاقات المنتجات"
-
-msgid "Compact cards"
-msgstr "بطاقات مدمجة"
-
-msgid "Visible items: desktop"
-msgstr "عدد الأعمدة على سطح المكتب"
-
-msgid "Visible items: tablet"
-msgstr "عدد الأعمدة على الجهاز اللوحي"
-
-msgid "Visible items: mobile"
-msgstr "عدد الأعمدة على الهاتف"
-
-msgid "Gap between items (px)"
-msgstr "المسافة بين العناصر (بالبكسل)"
-
-msgid "Items per navigation"
-msgstr "عدد العناصر عند كل تنقل"
-
-msgid "Custom images and items"
-msgstr "صور وعناصر مخصصة"
-
-msgid "Add and manage carousel items in the Content tab."
-msgstr "أضف عناصر الكاروسيل وأدرها من تبويب المحتوى."
-
-msgid "Previous items"
-msgstr "العناصر السابقة"
-
-msgid "Next items"
-msgstr "العناصر التالية"
-
-msgid "Carousel pages"
-msgstr "صفحات الكاروسيل"
-
-msgid "No items are available for this carousel."
-msgstr "لا توجد عناصر متاحة لهذا الكاروسيل."
-
-#, python-format
-msgid "Go to item %d"
-msgstr "الانتقال إلى العنصر %d"
-
-msgid "Carousel sliders"
-msgstr "سلايدرات الكاروسيل"
-
-msgid "Create and configure a carousel"
-msgstr "إنشاء Carousel وضبطه"
-
-msgid ""
-"Choose Carousel Slider when creating a new slider. In the Source tab, select Custom images and "
-"items to add your own cards, or select Blog, WooCommerce or Portfolio to retrieve published "
-"content automatically."
-msgstr ""
-"اختر Carousel عند إنشاء سلايدر جديد. في تبويب «المصدر»، اختر «صور وعناصر مخصصة» لإضافة بطاقاتك، "
-"أو اختر المقالات أو WooCommerce أو معرض الأعمال لجلب المحتوى المنشور تلقائيًا."
-
-msgid ""
-"Use the Layout tab to select a card style, set the total number of dynamic items in Source, and "
-"configure how many cards appear on desktop, tablet and mobile. The gap setting controls spacing "
-"between cards."
-msgstr ""
-"استخدم تبويب «التخطيط» لاختيار نمط البطاقة، وحدد العدد الإجمالي للعناصر الديناميكية في «المصدر»، "
-"ثم اضبط عدد البطاقات الظاهرة على الكمبيوتر والجهاز اللوحي والهاتف. يتحكم خيار الفاصل في المسافة "
-"بين البطاقات."
-
-msgid ""
-"Arrows, pagination dots, autoplay, swipe and keyboard focus are supported where applicable. The "
-"carousel adapts to the available width and keeps each item independently linked."
-msgstr ""
-"تتوفر الأسهم ونقاط الصفحات والتشغيل التلقائي والسحب والتنقل بلوحة المفاتيح حيثما ينطبق ذلك. يتكيف"
-" Carousel مع العرض المتاح، ويحتفظ كل عنصر برابطه المستقل."
-
-msgid "Carousel card corner radius (px)"
-msgstr "استدارة زوايا بطاقات الكاروسيل (بكسل)"
-
-msgid "Carousel image shape"
-msgstr "شكل صورة الكاروسيل"
-
-msgid "Rectangle"
-msgstr "مستطيل"
-
-msgid "Circle"
-msgstr "دائري"
-
-msgid "Slider container corner radius (px)"
-msgstr "استدارة زوايا حاوية السلايدر (بكسل)"
-
-msgid "Add multiple images"
-msgstr "إضافة عدة صور"
-
-msgid "Custom items"
-msgstr "العناصر المخصصة"
-
-msgid "The WordPress Media Library is unavailable."
-msgstr "مكتبة وسائط ووردبريس غير متاحة."
-
-msgid "Dynamic slider guide"
-msgstr "دليل السلايدر الديناميكي"
-
-msgid "Carousel guide"
-msgstr "دليل عرض Carousel"
-
-msgid "Add Multiple Images"
-msgstr "إضافة عدة صور"
-
-msgid "Replace image for selected item"
-msgstr "استبدال صورة العنصر المحدد"
-
-msgid ""
-"A Carousel slider displays multiple cards at once. Choose custom items or retrieve items from "
-"Blog, WooCommerce or Portfolio, then set how many items are shown on desktop, tablet and mobile."
-msgstr ""
-"يعرض سلايدر Carousel عدة بطاقات في الوقت نفسه. اختر عناصر مخصصة أو اجلب العناصر من المقالات أو "
-"WooCommerce أو معرض الأعمال، ثم حدّد عدد العناصر الظاهرة على الكمبيوتر والجهاز اللوحي والهاتف."
-
-msgid "Type a name and choose Custom, Dynamic or Carousel."
-msgstr "أدخل اسمًا واختر سلايدر مخصصًا أو ديناميكيًا أو Carousel."
-
-msgid "Selected WordPress pages"
-msgstr 'صفحات ووردبريس المحددة'
-
-msgid "Choose Selected pages as the content source to build a slider from specific published WordPress pages instead of automatically fetching the latest posts."
-msgstr 'اختر «الصفحات المحددة» مصدرًا للمحتوى لإنشاء سلايدر من صفحات ووردبريس المنشورة التي تحددها بدلًا من جلب أحدث المقالات تلقائيًا.'
-
-msgid "Search pages by title, then tick the pages you want to include. The page picker displays parent and child pages with indentation to reflect the WordPress page hierarchy."
-msgstr 'ابحث عن الصفحات حسب العنوان، ثم حدّد الصفحات التي تريد تضمينها. تعرض قائمة الاختيار الصفحات الرئيسية والفرعية مع إزاحة توضّح التسلسل الهرمي للصفحات في ووردبريس.'
-
-msgid "Use the up and down arrows in the selected-pages list to control the display order. This order is saved with the slider."
-msgstr 'استخدم سهمي الأعلى والأسفل في قائمة الصفحات المحددة للتحكم في ترتيب العرض. يُحفظ هذا الترتيب مع السلايدر.'
-
-msgid "Only published pages are offered. Pages in different languages are separate WordPress pages; select the language-specific page IDs you want to display."
-msgstr 'تُعرض الصفحات المنشورة فقط. تُعامل الصفحات بلغات مختلفة كصفحات منفصلة في ووردبريس؛ حدّد معرّفات الصفحات باللغة التي تريد عرضها.'
-
-msgid "Page titles, featured images, links and text excerpts are taken from the selected pages. The original page content is not modified."
-msgstr 'تُجلب عناوين الصفحات وصورها البارزة وروابطها ومقتطفاتها النصية من الصفحات المحددة، دون تعديل محتوى الصفحات الأصلي.'
-
-msgid "In Layout, set outer padding to add space inside the carousel container. Enable or disable the outer border independently from card borders, and configure each border color and width. Set card corner radius separately."
-msgstr "من تبويب «التخطيط»، حدّد الحشو لإضافة مساحة داخل حاوية السلايدر. يمكنك إظهار الإطار الخارجي أو إخفاؤه بصورة مستقلة عن إطارات البطاقات، وتخصيص لون وسماكة كل إطار. ويمكن ضبط استدارة زوايا البطاقات بشكل منفصل."
-
-msgid "Carousel image shape supports Rectangle, Square (1:1) and Circle. Use Image to text spacing to control the gap between each image and its title or text. Set the gap between cards and the number of visible cards independently for desktop, tablet and mobile."
-msgstr "تدعم أشكال صور الكاروسيل: مستطيل، ومربع بنسبة 1:1، ودائرة. استخدم إعداد المسافة بين الصورة والنص للتحكم في الفراغ بين الصورة والعنوان أو النص. ويمكن ضبط المسافة بين البطاقات وعدد البطاقات الظاهرة بشكل مستقل للحاسوب والجهاز اللوحي والهاتف."
-
-msgid "Selected pages"
-msgstr "الصفحات المحددة"
-
-msgid "Search pages by title"
-msgstr "ابحث عن الصفحات حسب العنوان"
-
-msgid "Select pages and use the arrows to set their display order."
-msgstr "حدّد الصفحات واستخدم الأسهم لتعيين ترتيب عرضها."
-
-msgid "No published pages match your search."
-msgstr "لا توجد صفحات منشورة تطابق بحثك."
-
-msgid "Move up"
-msgstr "نقل إلى الأعلى"
-
-msgid "Move down"
-msgstr "نقل إلى الأسفل"
-
-msgid "Selected pages:"
-msgstr "الصفحات المحددة:"

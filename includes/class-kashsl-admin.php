@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class KS_Admin {
+final class KASHSL_Admin {
 
 	const SLUG = 'kashida-slider';
 
@@ -15,14 +15,17 @@ final class KS_Admin {
 	private static $hooks = array();
 
 	public static function hooks() {
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'register_kashida_parent_menu' ), 5 );
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 10 );
+		add_action( 'admin_menu', array( __CLASS__, 'cleanup_kashida_parent_submenu' ), 9999 );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'menu_styles' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
-		add_action( 'admin_post_ks_create', array( __CLASS__, 'handle_create' ) );
-		add_action( 'admin_post_ks_duplicate', array( __CLASS__, 'handle_duplicate' ) );
-		add_action( 'admin_post_ks_delete', array( __CLASS__, 'handle_delete' ) );
-		add_action( 'wp_ajax_ks_save', array( __CLASS__, 'ajax_save' ) );
-		add_action( 'wp_ajax_ks_preview', array( __CLASS__, 'ajax_preview' ) );
-		add_filter( 'plugin_action_links_' . plugin_basename( KS_FILE ), array( __CLASS__, 'action_links' ) );
+		add_action( 'admin_post_kashsl_create', array( __CLASS__, 'handle_create' ) );
+		add_action( 'admin_post_kashsl_duplicate', array( __CLASS__, 'handle_duplicate' ) );
+		add_action( 'admin_post_kashsl_delete', array( __CLASS__, 'handle_delete' ) );
+		add_action( 'wp_ajax_kashsl_save', array( __CLASS__, 'ajax_save' ) );
+		add_action( 'wp_ajax_kashsl_preview', array( __CLASS__, 'ajax_preview' ) );
+		add_filter( 'plugin_action_links_' . plugin_basename( KASHSL_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
 	public static function action_links( $links ) {
@@ -43,13 +46,58 @@ final class KS_Admin {
 		return add_query_arg( array( 'page' => self::SLUG . '-help' ), admin_url( 'admin.php' ) );
 	}
 
+	/**
+	 * Register the shared Kashida parent menu only when another Kashida plugin
+	 * has not already registered it.
+	 */
+	public static function register_kashida_parent_menu() {
+		global $admin_page_hooks;
+
+		if ( isset( $admin_page_hooks['kashida-dashboard'] ) ) {
+			return;
+		}
+
+		add_menu_page(
+			__( 'Kashida', 'kashida-slider' ),
+			__( 'Kashida', 'kashida-slider' ),
+			'edit_posts',
+			'kashida-dashboard',
+			'__return_null',
+			'none',
+			58
+		);
+	}
+
+	/**
+	 * Remove WordPress's automatic duplicate submenu link to the shared parent.
+	 */
+	public static function cleanup_kashida_parent_submenu() {
+		remove_submenu_page( 'kashida-dashboard', 'kashida-dashboard' );
+	}
+
 	public static function menu() {
-		$cap   = ks_capability();
-		$icon  = 'dashicons-images-alt2'; // Use a native WordPress Dashicon for consistent admin-menu sizing and contrast.
-		self::$hooks[] = add_menu_page( __( 'Kashida Slider', 'kashida-slider' ), __( 'Kashida Slider', 'kashida-slider' ), $cap, self::SLUG, array( __CLASS__, 'page' ), $icon, 58 );
-		self::$hooks[] = add_submenu_page( self::SLUG, __( 'Slider Library', 'kashida-slider' ), __( 'Slider Library', 'kashida-slider' ), $cap, self::SLUG, array( __CLASS__, 'page' ) );
-		self::$hooks[] = add_submenu_page( self::SLUG, __( 'Create New Slider', 'kashida-slider' ), __( 'Create New Slider', 'kashida-slider' ), $cap, self::SLUG . '-new', array( __CLASS__, 'page' ) );
-		self::$hooks[] = add_submenu_page( self::SLUG, __( 'Help', 'kashida-slider' ), __( 'Help', 'kashida-slider' ), $cap, self::SLUG . '-help', array( __CLASS__, 'page' ) );
+		$cap = kashsl_capability();
+
+		self::$hooks[] = add_submenu_page(
+			'kashida-dashboard',
+			__( 'Kashida Slider', 'kashida-slider' ),
+			__( 'Slider', 'kashida-slider' ),
+			$cap,
+			self::SLUG,
+			array( __CLASS__, 'page' )
+		);
+		self::$hooks[] = add_submenu_page( 'kashida-dashboard', __( 'Create New Slider', 'kashida-slider' ), __( 'Create New Slider', 'kashida-slider' ), $cap, self::SLUG . '-new', array( __CLASS__, 'page' ) );
+		self::$hooks[] = add_submenu_page( 'kashida-dashboard', __( 'Help', 'kashida-slider' ), __( 'Help', 'kashida-slider' ), $cap, self::SLUG . '-help', array( __CLASS__, 'page' ) );
+	}
+
+	/**
+	 * Shared Kashida mark and Slider icon in the admin menu. Slider's secondary pages stay collapsed unless one of them is open.
+	 */
+	public static function menu_styles( $hook ) {
+		wp_enqueue_style( 'kashida-slider-menu', KASHSL_URL . 'assets/css/admin-menu.css', array(), kashsl_asset_version( 'assets/css/admin-menu.css' ) );
+		if ( ! in_array( $hook, self::$hooks, true ) ) {
+			wp_add_inline_style( 'kashida-slider-menu', '#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li:has(> a[href*="page=kashida-slider-new"]),#adminmenu #toplevel_page_kashida-dashboard > ul.wp-submenu > li:has(> a[href*="page=kashida-slider-help"]){display:none !important}' );
+		}
 	}
 
 	/** @return string list|new|edit|help */
@@ -75,11 +123,11 @@ final class KS_Admin {
 		if ( ! in_array( $hook, self::$hooks, true ) ) {
 			return;
 		}
-		wp_enqueue_style( 'kashida-slider-admin', KS_URL . 'assets/css/admin.css', array(), KS_VERSION );
+		wp_enqueue_style( 'kashida-slider-admin', KASHSL_URL . 'assets/css/admin.css', array(), kashsl_asset_version( 'assets/css/admin.css' ) );
 		$screen = self::screen();
 		if ( 'list' === $screen ) {
-			wp_enqueue_script( 'kashida-slider-list', KS_URL . 'assets/js/admin-list.js', array(), KS_VERSION, true );
-			wp_localize_script( 'kashida-slider-list', 'KS_LIST', array(
+			wp_enqueue_script( 'kashida-slider-list', KASHSL_URL . 'assets/js/admin-list.js', array(), kashsl_asset_version( 'assets/js/admin-list.js' ), true );
+			wp_localize_script( 'kashida-slider-list', 'KASHSL_LIST', array(
 				'dlgTitle' => __( 'Delete slider?', 'kashida-slider' ),
 				/* translators: %s: slider name */
 				'dlgBody'  => __( 'Delete "%s" permanently? This cannot be undone.', 'kashida-slider' ),
@@ -93,26 +141,26 @@ final class KS_Admin {
 		if ( 'edit' !== $screen ) {
 			return;
 		}
-		$slider = KS_Storage::get( self::editing() );
+		$slider = KASHSL_Storage::get( self::editing() );
 		if ( ! $slider ) {
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_script( 'kashida-slider-admin', KS_URL . 'assets/js/admin.js', array(), KS_VERSION, true );
-		wp_localize_script( 'kashida-slider-admin', 'KS_ADMIN', array(
+		wp_enqueue_script( 'kashida-slider-admin', KASHSL_URL . 'assets/js/admin.js', array(), kashsl_asset_version( 'assets/js/admin.js' ), true );
+		wp_localize_script( 'kashida-slider-admin', 'KASHSL_ADMIN', array(
 			'ajax'     => admin_url( 'admin-ajax.php' ),
-			'nonce'    => wp_create_nonce( 'ks_admin' ),
+			'nonce'    => wp_create_nonce( 'kashsl_admin' ),
 			'id'       => $slider['id'],
 			'config'   => $slider['config'],
-			'slideFields'  => self::export( KS_Schema::slide_fields() ),
-			'globalFields' => self::export( KS_Schema::global_fields() ),
-			'tabs'     => KS_Schema::tabs( $slider['config']['mode'] ),
-			'defaults' => KS_Schema::defaults(),
-			'sources'  => in_array( $slider['config']['mode'], array( 'dynamic', 'carousel' ), true ) ? KS_Source::editor_data() : null,
-			'previewUrl' => add_query_arg( array( 'ks_preview' => $slider['id'], '_wpnonce' => wp_create_nonce( 'ks_preview_' . $slider['id'] ) ), home_url( '/' ) ),
+			'slideFields'  => self::export( KASHSL_Schema::editor_slide_fields( $slider['config']['mode'] ) ),
+			'globalFields' => self::export( KASHSL_Schema::global_fields() ),
+			'tabs'     => KASHSL_Schema::tabs( $slider['config']['mode'] ),
+			'defaults' => KASHSL_Schema::defaults( $slider['config']['mode'] ),
+			'sources'  => in_array( $slider['config']['mode'], array( 'dynamic', 'carousel' ), true ) ? KASHSL_Source::editor_data() : null,
+			'previewUrl' => add_query_arg( array( 'kashsl_preview' => $slider['id'], '_wpnonce' => wp_create_nonce( 'kashsl_preview_' . $slider['id'] ) ), home_url( '/' ) ),
 			'listUrl'  => self::url(),
-			'maxSlides' => KS_Schema::MAX_SLIDES,
-			'i18n'     => self::strings(),
+			'maxSlides' => KASHSL_Schema::MAX_SLIDES,
+			'i18n'     => 'logos' === $slider['config']['mode'] ? array_merge( self::strings(), self::logo_strings() ) : self::strings(),
 		) );
 	}
 
@@ -122,6 +170,16 @@ final class KS_Admin {
 			$out[] = array_merge( array( 'key' => $k ), $f );
 		}
 		return $out;
+	}
+
+	/** Editor wording for logo galleries, where the items are logos instead of slides. */
+	private static function logo_strings() {
+		return array(
+			'addSlide' => __( 'Add logo', 'kashida-slider' ), 'duplicate' => __( 'Duplicate logo', 'kashida-slider' ), 'delete' => __( 'Delete logo', 'kashida-slider' ),
+			'confirmDelete' => __( 'Delete this logo?', 'kashida-slider' ), 'lastSlide' => __( 'A gallery needs at least one logo.', 'kashida-slider' ),
+			'maxSlides' => __( 'Maximum number of logos reached.', 'kashida-slider' ), 'slide' => __( 'Logo', 'kashida-slider' ),
+			'addImages' => __( 'Add multiple logos', 'kashida-slider' ), 'clickHint' => __( 'Tip: click a logo in the preview to edit it.', 'kashida-slider' ),
+		);
 	}
 
 	private static function strings() {
@@ -176,6 +234,7 @@ final class KS_Admin {
 			'cart'    => '<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/>',
 			'folder'  => '<path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>',
 			'layers'  => '<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+			'logos'   => '<rect x="2" y="7" width="5" height="10" rx="1"/><circle cx="12" cy="12" r="3"/><path d="M20 8l3 8h-6z"/>',
 			'chevron' => '<path d="M9 6l6 6-6 6"/>',
 		);
 		if ( ! isset( $paths[ $name ] ) ) {
@@ -195,8 +254,8 @@ final class KS_Admin {
 		$active = 'edit' === $screen ? 'list' : $screen;
 
 		echo '<div class="ks-shell"><header class="ks-header"><div class="ks-header-main">';
-		echo '<a class="ks-brand" href="https://kashida.ly/" target="_blank" rel="noopener"><img class="ks-logo-img" src="' . esc_url( KS_URL . 'assets/img/kashida-logo.svg' ) . '" width="150" height="30" alt="' . esc_attr__( 'Kashida Media Services', 'kashida-slider' ) . '"></a>';
-		echo '<div class="ks-header-text"><p class="ks-product">' . esc_html__( 'Kashida Slider', 'kashida-slider' ) . ' <span class="ks-version" dir="ltr">v' . esc_html( KS_VERSION ) . '</span></p>';
+		echo '<a class="ks-brand" href="https://kashida.ly/" target="_blank" rel="noopener"><img class="ks-logo-img" src="' . esc_url( KASHSL_URL . 'assets/img/kashida-logo.svg' ) . '" width="150" height="30" alt="' . esc_attr__( 'Kashida Media Services', 'kashida-slider' ) . '"></a>';
+		echo '<div class="ks-header-text"><p class="ks-product">' . esc_html__( 'Kashida Slider', 'kashida-slider' ) . ' <span class="ks-version" dir="ltr">v' . esc_html( KASHSL_VERSION ) . '</span></p>';
 		echo '<p class="ks-tagline">' . esc_html__( 'A lightweight visual slider builder for custom and dynamic content.', 'kashida-slider' ) . '</p></div></div>';
 		echo '<nav class="ks-nav" aria-label="' . esc_attr__( 'Kashida Slider navigation', 'kashida-slider' ) . '"><ul>';
 		foreach ( $items as $key => $it ) {
@@ -206,12 +265,12 @@ final class KS_Admin {
 	}
 
 	private static function footer() {
-		echo '</div><footer class="ks-footer"><img class="ks-footer-mark" src="' . esc_url( KS_URL . 'assets/img/kashida-mark.svg' ) . '" width="18" height="18" alt="">';
+		echo '</div><footer class="ks-footer"><img class="ks-footer-mark" src="' . esc_url( KASHSL_URL . 'assets/img/kashida-mark.svg' ) . '" width="18" height="18" alt="">';
 		echo '<span dir="ltr"><a href="https://kashida.ly/" target="_blank" rel="noopener">Kashida Media Services</a> by Mrwan elGobee</span></footer></div>';
 	}
 
 	public static function page() {
-		if ( ! current_user_can( ks_capability() ) ) {
+		if ( ! current_user_can( kashsl_capability() ) ) {
 			wp_die( esc_html__( 'You do not have permission to access this page.', 'kashida-slider' ) );
 		}
 		$screen = self::screen();
@@ -239,7 +298,7 @@ final class KS_Admin {
 	}
 
 	private static function notices() {
-		$msg = isset( $_GET['ks_msg'] ) ? sanitize_key( $_GET['ks_msg'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$msg = isset( $_GET['kashsl_msg'] ) ? sanitize_key( $_GET['kashsl_msg'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$map = array(
 			'created'    => array( 'success', __( 'Slider created.', 'kashida-slider' ) ),
 			'duplicated' => array( 'success', __( 'Slider duplicated.', 'kashida-slider' ) ),
@@ -264,43 +323,53 @@ final class KS_Admin {
 			'post'      => __( 'Blog', 'kashida-slider' ),
 			'product'   => __( 'WooCommerce', 'kashida-slider' ),
 			'portfolio' => __( 'Portfolio', 'kashida-slider' ),
+			'pages'     => __( 'Selected pages', 'kashida-slider' ),
 		);
-		return $labels[ $cfg['source']['type'] ];
+		$type = $cfg['source']['type'];
+		return isset( $labels[ $type ] ) ? $labels[ $type ] : $type;
 	}
 
 	private static function thumb_style( $cfg ) {
-		$d = in_array( $cfg['mode'], array( 'dynamic', 'carousel' ), true ) && 'custom' !== $cfg['source']['type'] ? $cfg['design'] : $cfg['slides'][0];
+		$own = KASHSL_Schema::has_own_items( $cfg );
+		$d   = $own ? $cfg['slides'][0] : $cfg['design'];
 		$bg = 'gradient' === $d['bg_type'] ? sprintf( 'linear-gradient(%ddeg,%s,%s)', $d['bg_angle'], $d['bg_color'], $d['bg_color2'] ) : $d['bg_color'];
+		if ( 'logos' === $cfg['mode'] ) {
+			return $d['bg_image'] ? 'background:url("' . esc_url( $d['bg_image'] ) . '") center/60% auto no-repeat,#fff;' : 'background:#fff;';
+		}
 		$css = 'background:' . $bg . ';';
-		if ( ( 'custom' === $cfg['mode'] || ( 'carousel' === $cfg['mode'] && 'custom' === $cfg['source']['type'] ) ) && $d['bg_image'] ) {
+		if ( $own && $d['bg_image'] ) {
 			$css = 'background:url("' . esc_url( $d['bg_image'] ) . '") center/cover no-repeat,' . $bg . ';';
 		}
 		return $css;
 	}
 
 	private static function page_list() {
-		$s      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$mode   = isset( $_GET['mode'] ) && in_array( $_GET['mode'], array( 'custom', 'dynamic', 'carousel' ), true ) ? $_GET['mode'] : ''; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
-		$source = isset( $_GET['source'] ) && in_array( $_GET['source'], array( 'post', 'product', 'portfolio' ), true ) ? $_GET['source'] : ''; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+		$ok     = isset( $_GET['kashsl_filter'] ) && wp_verify_nonce( sanitize_key( $_GET['kashsl_filter'] ), 'kashsl_filter' );
+		$s      = $ok && isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
+		$mode   = $ok && isset( $_GET['mode'] ) ? sanitize_key( $_GET['mode'] ) : '';
+		$mode   = in_array( $mode, KASHSL_Schema::MODES, true ) ? $mode : '';
+		$source = $ok && isset( $_GET['source'] ) ? sanitize_key( $_GET['source'] ) : '';
+		$source = in_array( $source, array( 'post', 'pages', 'product', 'portfolio' ), true ) ? $source : '';
 		$sorts  = array(
 			'modified_desc' => array( 'modified', 'DESC', __( 'Newest modified', 'kashida-slider' ) ),
 			'modified_asc'  => array( 'modified', 'ASC', __( 'Oldest modified', 'kashida-slider' ) ),
 			'name_asc'      => array( 'title', 'ASC', __( 'Name A–Z', 'kashida-slider' ) ),
 			'name_desc'     => array( 'title', 'DESC', __( 'Name Z–A', 'kashida-slider' ) ),
 		);
-		$sort   = isset( $_GET['sort'] ) && isset( $sorts[ $_GET['sort'] ] ) ? $_GET['sort'] : 'modified_desc'; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+		$sort   = $ok && isset( $_GET['sort'] ) ? sanitize_key( $_GET['sort'] ) : '';
+		$sort   = isset( $sorts[ $sort ] ) ? $sort : 'modified_desc';
 
 		$action = '<a href="' . esc_url( self::new_url() ) . '" class="button button-primary ks-btn-primary">' . self::icon( 'plus', 16 ) . esc_html__( 'Create New Slider', 'kashida-slider' ) . '</a>';
 		self::page_title( __( 'Slider Library', 'kashida-slider' ), $action );
 		self::notices();
 
-		$total = KS_Storage::count();
+		$total = KASHSL_Storage::count();
 		if ( 0 === $total ) {
 			echo '<div class="ks-empty"><div class="ks-empty-ico" aria-hidden="true">' . self::icon( 'layers', 28 ) . '</div><h2>' . esc_html__( 'Create your first slider', 'kashida-slider' ) . '</h2><p>' . esc_html__( 'Build a custom slider slide by slide, or generate slides automatically from your posts, products or portfolio.', 'kashida-slider' ) . '</p><a class="button button-primary ks-btn-primary" href="' . esc_url( self::new_url() ) . '">' . esc_html__( 'Create New Slider', 'kashida-slider' ) . '</a> <a class="button" href="' . esc_url( self::help_url() ) . '">' . esc_html__( 'Read the Help Center', 'kashida-slider' ) . '</a></div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 			return;
 		}
 
-		$all  = KS_Storage::all( $s, $sorts[ $sort ][0], $sorts[ $sort ][1] );
+		$all  = KASHSL_Storage::all( $s, $sorts[ $sort ][0], $sorts[ $sort ][1] );
 		$list = array();
 		foreach ( $all as $sl ) {
 			$c = $sl['config'];
@@ -315,9 +384,10 @@ final class KS_Admin {
 
 		// Filter bar (read-only GET form).
 		echo '<form method="get" class="ks-filters" role="search"><input type="hidden" name="page" value="' . esc_attr( self::SLUG ) . '">';
+		wp_nonce_field( 'kashsl_filter', 'kashsl_filter', false );
 		echo '<label class="screen-reader-text" for="ks-s">' . esc_html__( 'Search sliders by name', 'kashida-slider' ) . '</label><input type="search" id="ks-s" name="s" value="' . esc_attr( $s ) . '" placeholder="' . esc_attr__( 'Search by name…', 'kashida-slider' ) . '">';
-		echo '<label class="screen-reader-text" for="ks-mode">' . esc_html__( 'Creation mode', 'kashida-slider' ) . '</label><select id="ks-mode" name="mode"><option value="">' . esc_html__( 'All modes', 'kashida-slider' ) . '</option><option value="custom"' . selected( $mode, 'custom', false ) . '>' . esc_html__( 'Custom', 'kashida-slider' ) . '</option><option value="dynamic"' . selected( $mode, 'dynamic', false ) . '>' . esc_html__( 'Dynamic', 'kashida-slider' ) . '</option><option value="carousel"' . selected( $mode, 'carousel', false ) . '>' . esc_html__( 'Carousel', 'kashida-slider' ) . '</option></select>';
-		echo '<label class="screen-reader-text" for="ks-src">' . esc_html__( 'Content source', 'kashida-slider' ) . '</label><select id="ks-src" name="source"><option value="">' . esc_html__( 'All sources', 'kashida-slider' ) . '</option><option value="post"' . selected( $source, 'post', false ) . '>' . esc_html__( 'Blog', 'kashida-slider' ) . '</option><option value="product"' . selected( $source, 'product', false ) . '>' . esc_html__( 'WooCommerce', 'kashida-slider' ) . '</option><option value="portfolio"' . selected( $source, 'portfolio', false ) . '>' . esc_html__( 'Portfolio', 'kashida-slider' ) . '</option></select>';
+		echo '<label class="screen-reader-text" for="ks-mode">' . esc_html__( 'Creation mode', 'kashida-slider' ) . '</label><select id="ks-mode" name="mode"><option value="">' . esc_html__( 'All modes', 'kashida-slider' ) . '</option><option value="custom"' . selected( $mode, 'custom', false ) . '>' . esc_html__( 'Custom', 'kashida-slider' ) . '</option><option value="dynamic"' . selected( $mode, 'dynamic', false ) . '>' . esc_html__( 'Dynamic', 'kashida-slider' ) . '</option><option value="carousel"' . selected( $mode, 'carousel', false ) . '>' . esc_html__( 'Carousel', 'kashida-slider' ) . '</option><option value="logos"' . selected( $mode, 'logos', false ) . '>' . esc_html__( 'Logo gallery', 'kashida-slider' ) . '</option></select>';
+		echo '<label class="screen-reader-text" for="ks-src">' . esc_html__( 'Content source', 'kashida-slider' ) . '</label><select id="ks-src" name="source"><option value="">' . esc_html__( 'All sources', 'kashida-slider' ) . '</option><option value="post"' . selected( $source, 'post', false ) . '>' . esc_html__( 'Blog', 'kashida-slider' ) . '</option><option value="pages"' . selected( $source, 'pages', false ) . '>' . esc_html__( 'Selected pages', 'kashida-slider' ) . '</option><option value="product"' . selected( $source, 'product', false ) . '>' . esc_html__( 'WooCommerce', 'kashida-slider' ) . '</option><option value="portfolio"' . selected( $source, 'portfolio', false ) . '>' . esc_html__( 'Portfolio', 'kashida-slider' ) . '</option></select>';
 		echo '<label class="screen-reader-text" for="ks-sort">' . esc_html__( 'Sort by', 'kashida-slider' ) . '</label><select id="ks-sort" name="sort">';
 		foreach ( $sorts as $k => $so ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $sort, $k, false ) . '>' . esc_html( $so[2] ) . '</option>';
@@ -346,26 +416,30 @@ final class KS_Admin {
 		$id    = (int) $sl['id'];
 		$name  = $sl['name'];
 		$edit  = self::url( array( 'view' => 'edit', 'id' => $id ) );
-		$dup   = wp_nonce_url( admin_url( 'admin-post.php?action=ks_duplicate&id=' . $id ), 'ks_duplicate_' . $id );
-		$del   = wp_nonce_url( admin_url( 'admin-post.php?action=ks_delete&id=' . $id ), 'ks_delete_' . $id );
-		$prev  = add_query_arg( array( 'ks_preview' => $id, '_wpnonce' => wp_create_nonce( 'ks_preview_' . $id ) ), home_url( '/' ) );
+		$dup   = wp_nonce_url( admin_url( 'admin-post.php?action=kashsl_duplicate&id=' . $id ), 'kashsl_duplicate_' . $id );
+		$del   = wp_nonce_url( admin_url( 'admin-post.php?action=kashsl_delete&id=' . $id ), 'kashsl_delete_' . $id );
+		$prev  = add_query_arg( array( 'kashsl_preview' => $id, '_wpnonce' => wp_create_nonce( 'kashsl_preview_' . $id ) ), home_url( '/' ) );
 		$code  = '[kashida_slider id="' . $id . '"]';
 		$dyn   = 'dynamic' === $cfg['mode'];
 		$carousel = 'carousel' === $cfg['mode'];
+		$logos = 'logos' === $cfg['mode'];
 		$fmt   = get_option( 'date_format' );
-		$ico   = array( 'post' => 'post', 'product' => 'cart', 'portfolio' => 'folder' );
+		$ico   = array( 'post' => 'post', 'pages' => 'post', 'product' => 'cart', 'portfolio' => 'folder' );
 
 		echo '<li class="ks-slider-card"><a class="ks-thumb-box" href="' . esc_url( $edit ) . '" style="' . esc_attr( self::thumb_style( $cfg ) ) . '" aria-label="' . esc_attr( sprintf( /* translators: %s: slider name */ __( 'Edit %s', 'kashida-slider' ), $name ) ) . '">';
 		if ( $dyn || ( $carousel && 'custom' !== $cfg['source']['type'] ) ) {
 			echo '<span class="ks-thumb-ico">' . self::icon( $ico[ $cfg['source']['type'] ], 30 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
-		echo '<span class="ks-badge ' . ( $dyn || $carousel ? 'ks-badge-dynamic' : 'ks-badge-custom' ) . '">' . esc_html( $carousel ? __( 'Carousel', 'kashida-slider' ) : ( $dyn ? __( 'Dynamic', 'kashida-slider' ) : __( 'Custom', 'kashida-slider' ) ) ) . '</span></a>'; 
+		echo '<span class="ks-badge ' . ( $dyn || $carousel || $logos ? 'ks-badge-dynamic' : 'ks-badge-custom' ) . '">' . esc_html( $logos ? __( 'Logo gallery', 'kashida-slider' ) : ( $carousel ? __( 'Carousel', 'kashida-slider' ) : ( $dyn ? __( 'Dynamic', 'kashida-slider' ) : __( 'Custom', 'kashida-slider' ) ) ) ) . '</span></a>';
 		echo '<div class="ks-card-main"><h2 class="ks-card-title"><a href="' . esc_url( $edit ) . '">' . esc_html( $name ) . '</a></h2><dl class="ks-meta">';
 		echo '<div><dt>' . esc_html__( 'ID', 'kashida-slider' ) . '</dt><dd>' . esc_html( (string) absint( $id ) ) . '</dd></div>';
 		if ( $dyn || ( $carousel && 'custom' !== $cfg['source']['type'] ) ) {
 			echo '<div><dt>' . esc_html__( 'Source', 'kashida-slider' ) . '</dt><dd>' . esc_html( self::source_label( $cfg ) ) . '</dd></div>';
+			$max_items = 'pages' === $cfg['source']['type'] ? count( $cfg['source']['page_ids'] ) : $cfg['source']['count'];
 			/* translators: %d: maximum number of items */
-			echo '<div><dt>' . esc_html__( 'Slides', 'kashida-slider' ) . '</dt><dd>' . esc_html( sprintf( __( 'Auto (up to %d)', 'kashida-slider' ), $cfg['source']['count'] ) ) . '</dd></div>';
+			echo '<div><dt>' . esc_html__( 'Slides', 'kashida-slider' ) . '</dt><dd>' . esc_html( sprintf( __( 'Auto (up to %d)', 'kashida-slider' ), $max_items ) ) . '</dd></div>';
+		} elseif ( $logos ) {
+			echo '<div><dt>' . esc_html__( 'Logos', 'kashida-slider' ) . '</dt><dd>' . (int) count( $cfg['slides'] ) . '</dd></div>';
 		} elseif ( $carousel ) {
 			echo '<div><dt>' . esc_html__( 'Source', 'kashida-slider' ) . '</dt><dd>' . esc_html__( 'Custom items', 'kashida-slider' ) . '</dd></div>';
 			echo '<div><dt>' . esc_html__( 'Items', 'kashida-slider' ) . '</dt><dd>' . (int) count( $cfg['slides'] ) . '</dd></div>';
@@ -394,23 +468,24 @@ final class KS_Admin {
 		self::page_title( __( 'Create New Slider', 'kashida-slider' ) );
 		self::notices();
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ks-new ks-card-box">';
-		wp_nonce_field( 'ks_create' );
-		echo '<input type="hidden" name="action" value="ks_create">';
-		echo '<p><label for="ks-name"><strong>' . esc_html__( 'Slider name', 'kashida-slider' ) . '</strong></label><br><input type="text" id="ks-name" name="ks_name" class="regular-text" maxlength="100" required placeholder="' . esc_attr__( 'e.g. Home page hero', 'kashida-slider' ) . '"></p>';
+		wp_nonce_field( 'kashsl_create' );
+		echo '<input type="hidden" name="action" value="kashsl_create">';
+		echo '<p><label for="ks-name"><strong>' . esc_html__( 'Slider name', 'kashida-slider' ) . '</strong></label><br><input type="text" id="ks-name" name="kashsl_name" class="regular-text" maxlength="100" required placeholder="' . esc_attr__( 'e.g. Home page hero', 'kashida-slider' ) . '"></p>';
 		echo '<fieldset class="ks-cards"><legend class="screen-reader-text">' . esc_html__( 'Slider type', 'kashida-slider' ) . '</legend>';
 		$cards = array(
 			'custom'  => array( __( 'Custom slider', 'kashida-slider' ), __( 'Design each slide manually: images, text, buttons and layouts.', 'kashida-slider' ), 'layers' ),
 			'dynamic' => array( __( 'Dynamic content slider', 'kashida-slider' ), __( 'Slides are generated automatically from blog posts, WooCommerce products or portfolio projects.', 'kashida-slider' ), 'post' ),
 			'carousel' => array( __( 'Carousel slider', 'kashida-slider' ), __( 'Show multiple cards at once using images, blog posts, products, or portfolio projects.', 'kashida-slider' ), 'grid' ),
+			'logos'   => array( __( 'Logo gallery', 'kashida-slider' ), __( 'Show client or partner logos without text, as a static grid, a carousel or a continuous strip.', 'kashida-slider' ), 'logos' ),
 		);
 		foreach ( $cards as $val => $c ) {
-			echo '<label class="ks-card"><input type="radio" name="ks_mode" value="' . esc_attr( $val ) . '"' . checked( 'custom', $val, false ) . '><span class="ks-card-body">' . self::icon( $c[2], 22 ) . '<strong>' . esc_html( $c[0] ) . '</strong><span>' . esc_html( $c[1] ) . '</span></span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo '<label class="ks-card"><input type="radio" name="kashsl_mode" value="' . esc_attr( $val ) . '"' . checked( 'custom', $val, false ) . '><span class="ks-card-body">' . self::icon( $c[2], 22 ) . '<strong>' . esc_html( $c[0] ) . '</strong><span>' . esc_html( $c[1] ) . '</span></span></label>'; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		echo '</fieldset><p class="ks-form-actions"><button type="submit" class="button button-primary ks-btn-primary">' . esc_html__( 'Create and open editor', 'kashida-slider' ) . '</button> <a class="button" href="' . esc_url( self::url() ) . '">' . esc_html__( 'Cancel', 'kashida-slider' ) . '</a></p></form>';
 	}
 
 	private static function page_edit() {
-		$slider = KS_Storage::get( self::editing() );
+		$slider = KASHSL_Storage::get( self::editing() );
 		if ( ! $slider ) {
 			self::page_title( __( 'Edit Slider', 'kashida-slider' ) );
 			echo '<div class="notice notice-error inline"><p>' . esc_html__( 'This slider does not exist or was deleted.', 'kashida-slider' ) . ' <a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Back to the Slider Library', 'kashida-slider' ) . '</a></p></div>';
@@ -425,65 +500,62 @@ final class KS_Admin {
 
 	private static function page_help() {
 		self::page_title( __( 'Help Center', 'kashida-slider' ) );
-		KS_Help::render();
+		KASHSL_Help::render();
 	}
 
 	/* ---------- Handlers ---------- */
 
 	private static function back( $msg ) {
-		wp_safe_redirect( self::url( array( 'ks_msg' => $msg ) ) );
+		wp_safe_redirect( self::url( array( 'kashsl_msg' => $msg ) ) );
 		exit;
 	}
 
 	public static function handle_create() {
-		if ( ! current_user_can( ks_capability() ) ) {
+		check_admin_referer( 'kashsl_create' );
+		if ( ! current_user_can( kashsl_capability() ) ) {
 			self::back( 'denied' );
 		}
-		check_admin_referer( 'ks_create' );
-		$mode = isset( $_POST['ks_mode'] ) && in_array( $_POST['ks_mode'], array( 'dynamic', 'carousel' ), true ) ? sanitize_key( $_POST['ks_mode'] ) : 'custom';
-		$name = isset( $_POST['ks_name'] ) ? sanitize_text_field( wp_unslash( $_POST['ks_name'] ) ) : '';
-		$id   = KS_Storage::create( $name, $mode );
+		$mode = isset( $_POST['kashsl_mode'] ) ? sanitize_key( wp_unslash( $_POST['kashsl_mode'] ) ) : 'custom'; // KASHSL_Schema::defaults() rejects unknown modes.
+		$name = isset( $_POST['kashsl_name'] ) ? sanitize_text_field( wp_unslash( $_POST['kashsl_name'] ) ) : '';
+		$id   = KASHSL_Storage::create( $name, $mode );
 		if ( is_wp_error( $id ) ) {
 			self::back( 'error' );
 		}
-		wp_safe_redirect( self::url( array( 'view' => 'edit', 'id' => $id, 'ks_msg' => 'created' ) ) );
+		wp_safe_redirect( self::url( array( 'view' => 'edit', 'id' => $id, 'kashsl_msg' => 'created' ) ) );
 		exit;
 	}
 
 	public static function handle_duplicate() {
-		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is required to construct the action-specific nonce verified immediately below.
-		if ( ! current_user_can( ks_capability() ) ) {
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is part of the nonce action verified on the next line.
+		check_admin_referer( 'kashsl_duplicate_' . $id );
+		if ( ! current_user_can( kashsl_capability() ) ) {
 			self::back( 'denied' );
 		}
-		check_admin_referer( 'ks_duplicate_' . $id );
-		if ( ! KS_Storage::get( $id ) ) {
+		if ( ! KASHSL_Storage::get( $id ) ) {
 			self::back( 'invalid' );
 		}
-		$new = KS_Storage::duplicate( $id );
+		$new = KASHSL_Storage::duplicate( $id );
 		self::back( is_wp_error( $new ) ? 'error' : 'duplicated' );
 	}
 
 	public static function handle_delete() {
-		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is required to construct the action-specific nonce verified immediately below.
-		if ( ! current_user_can( ks_capability() ) ) {
+		$id = isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The ID is part of the nonce action verified on the next line.
+		check_admin_referer( 'kashsl_delete_' . $id );
+		if ( ! current_user_can( kashsl_capability() ) ) {
 			self::back( 'denied' );
 		}
-		check_admin_referer( 'ks_delete_' . $id );
-		if ( ! KS_Storage::get( $id ) ) {
+		if ( ! KASHSL_Storage::get( $id ) ) {
 			self::back( 'invalid' );
 		}
-		self::back( KS_Storage::delete( $id ) ? 'deleted' : 'error' );
+		self::back( KASHSL_Storage::delete( $id ) ? 'deleted' : 'error' );
 	}
 
-	private static function ajax_guard() {
-		check_ajax_referer( 'ks_admin', 'nonce' );
-		if ( ! current_user_can( ks_capability() ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'kashida-slider' ) ), 403 );
-		}
+	private static function deny_ajax() {
+		wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'kashida-slider' ) ), 403 );
 	}
 
-	private static function posted_config() {
-		$json = isset( $_POST['config'] ) ? wp_unslash( $_POST['config'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+	/** Decodes the editor's JSON. Every value is validated against the field schema by KASHSL_Schema::sanitize() before use. */
+	private static function decode_config( $json ) {
 		$data = is_string( $json ) && strlen( $json ) < 1500000 ? json_decode( $json, true ) : null;
 		if ( ! is_array( $data ) ) {
 			wp_send_json_error( array( 'message' => __( 'Invalid data received.', 'kashida-slider' ) ), 400 );
@@ -492,12 +564,16 @@ final class KS_Admin {
 	}
 
 	public static function ajax_save() {
-		self::ajax_guard();
-		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- ajax_guard() verifies the AJAX nonce before input is read.
-		if ( ! KS_Storage::get( $id ) ) {
+		check_ajax_referer( 'kashsl_admin', 'nonce' );
+		if ( ! current_user_can( kashsl_capability() ) ) {
+			self::deny_ajax();
+		}
+		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		if ( ! KASHSL_Storage::get( $id ) ) {
 			wp_send_json_error( array( 'message' => __( 'Slider not found.', 'kashida-slider' ) ), 404 );
 		}
-		$res = KS_Storage::save( $id, self::posted_config() );
+		$raw = self::decode_config( isset( $_POST['config'] ) ? wp_unslash( $_POST['config'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; sanitized field by field in KASHSL_Storage::save().
+		$res = KASHSL_Storage::save( $id, $raw );
 		if ( is_wp_error( $res ) ) {
 			wp_send_json_error( array( 'message' => $res->get_error_message() ), 500 );
 		}
@@ -505,17 +581,20 @@ final class KS_Admin {
 	}
 
 	public static function ajax_preview() {
-		self::ajax_guard();
-		$id     = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- ajax_guard() verifies the AJAX nonce before input is read.
-		$stored = KS_Storage::get( $id );
+		check_ajax_referer( 'kashsl_admin', 'nonce' );
+		if ( ! current_user_can( kashsl_capability() ) ) {
+			self::deny_ajax();
+		}
+		$id     = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
+		$stored = KASHSL_Storage::get( $id );
 		if ( ! $stored ) {
 			wp_send_json_error( array( 'message' => __( 'Slider not found.', 'kashida-slider' ) ), 404 );
 		}
-		$raw         = self::posted_config();
+		$raw         = self::decode_config( isset( $_POST['config'] ) ? wp_unslash( $_POST['config'] ) : '' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON; sanitized field by field below.
 		$raw['mode'] = $stored['config']['mode'];
-		$cfg         = KS_Schema::sanitize( $raw );
-		$start       = isset( $_POST['start'] ) ? absint( $_POST['start'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- ajax_guard() verifies the AJAX nonce before input is read.
-		$html        = KS_Renderer::render( $id, $cfg, array( 'preview' => true, 'start' => $start ) );
-		wp_send_json_success( array( 'html' => KS_Renderer::document( $html, true ) ) );
+		$cfg         = KASHSL_Schema::sanitize( $raw );
+		$start       = isset( $_POST['start'] ) ? absint( $_POST['start'] ) : 0;
+		$html        = KASHSL_Renderer::render( $id, $cfg, array( 'preview' => true, 'start' => $start ) );
+		wp_send_json_success( array( 'html' => KASHSL_Renderer::document( $html, true ) ) );
 	}
 }

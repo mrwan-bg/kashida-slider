@@ -7,10 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class KS_Storage {
+final class KASHSL_Storage {
 
-	const CPT  = 'ks_slider';
-	const META = '_ks_config';
+	const CPT  = 'kashsl_slider';
+	const META = '_kashsl_config';
 
 	public static function register() {
 		register_post_type(
@@ -30,10 +30,33 @@ final class KS_Storage {
 		);
 	}
 
+	/**
+	 * One-time move of sliders saved before 1.5.0, when the plugin used a shorter prefix.
+	 * Slider IDs do not change, so shortcodes already placed in pages keep working.
+	 */
+	public static function migrate() {
+		if ( false !== get_option( 'kashsl_schema_version' ) ) {
+			return;
+		}
+		$ids = get_posts( array( 'post_type' => 'ks_slider', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) );
+		foreach ( $ids as $id ) {
+			$json = get_post_meta( $id, '_ks_config', true );
+			if ( $json ) {
+				update_post_meta( $id, self::META, wp_slash( $json ) );
+			}
+			if ( set_post_type( $id, self::CPT ) ) {
+				delete_post_meta( $id, '_ks_config' );
+			}
+		}
+		delete_option( 'ks_schema_version' );
+		delete_option( 'ks_content_ver' );
+		add_option( 'kashsl_schema_version', KASHSL_SCHEMA_VERSION, '', false );
+	}
+
 	private static function decode( $post_id ) {
 		$json = get_post_meta( $post_id, self::META, true );
 		$data = is_string( $json ) ? json_decode( $json, true ) : null;
-		return KS_Schema::sanitize( is_array( $data ) ? $data : array() );
+		return KASHSL_Schema::sanitize( is_array( $data ) ? $data : array() );
 	}
 
 	/** @return array|null */
@@ -86,10 +109,10 @@ final class KS_Storage {
 	}
 
 	public static function create( $name, $mode ) {
-		$config         = KS_Schema::defaults( $mode );
+		$config         = KASHSL_Schema::defaults( $mode );
 		$name           = trim( sanitize_text_field( $name ) );
 		$config['name'] = '' !== $name ? $name : $config['name'];
-		if ( 'dynamic' === $config['mode'] || ( 'carousel' === $config['mode'] && 'custom' !== $config['source']['type'] ) ) {
+		if ( ! KASHSL_Schema::has_own_items( $config ) ) {
 			$config['slides'] = array();
 			$config['design']['layout'] = 'hero';
 		} else {
@@ -106,11 +129,11 @@ final class KS_Storage {
 	public static function save( $id, $raw ) {
 		$slider = self::get( $id );
 		if ( ! $slider ) {
-			return new WP_Error( 'ks_missing', __( 'Slider not found.', 'kashida-slider' ) );
+			return new WP_Error( 'kashsl_missing', __( 'Slider not found.', 'kashida-slider' ) );
 		}
 		$raw         = is_array( $raw ) ? $raw : array();
 		$raw['mode'] = $slider['config']['mode'];
-		$config      = KS_Schema::sanitize( $raw );
+		$config      = KASHSL_Schema::sanitize( $raw );
 		$res         = wp_update_post( array( 'ID' => $slider['id'], 'post_title' => $config['name'] ), true );
 		if ( is_wp_error( $res ) ) {
 			return $res;
@@ -123,7 +146,7 @@ final class KS_Storage {
 	public static function duplicate( $id ) {
 		$slider = self::get( $id );
 		if ( ! $slider ) {
-			return new WP_Error( 'ks_missing', __( 'Slider not found.', 'kashida-slider' ) );
+			return new WP_Error( 'kashsl_missing', __( 'Slider not found.', 'kashida-slider' ) );
 		}
 		$config         = $slider['config'];
 		/* translators: %s: slider name */
