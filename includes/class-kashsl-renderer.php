@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-final class KS_Renderer {
+final class KASHSL_Renderer {
 
 	private static $count = 0;
 
@@ -19,8 +19,8 @@ final class KS_Renderer {
 	}
 
 	public static function register_assets() {
-		wp_register_style( 'kashida-slider', KS_URL . 'assets/css/frontend.css', array(), KS_VERSION );
-		wp_register_script( 'kashida-slider', KS_URL . 'assets/js/frontend.js', array(), KS_VERSION, true );
+		wp_register_style( 'kashida-slider', KASHSL_URL . 'assets/css/frontend.css', array(), kashsl_asset_version( 'assets/css/frontend.css' ) );
+		wp_register_script( 'kashida-slider', KASHSL_URL . 'assets/js/frontend.js', array(), kashsl_asset_version( 'assets/js/frontend.js' ), true );
 	}
 
 	/** Enqueue early when the shortcode is present in the main content (avoids a style flash). */
@@ -39,9 +39,9 @@ final class KS_Renderer {
 	public static function shortcode( $atts ) {
 		$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'kashida_slider' );
 		$id   = absint( $atts['id'] );
-		$sl   = $id ? KS_Storage::get( $id ) : null;
+		$sl   = $id ? KASHSL_Storage::get( $id ) : null;
 		if ( ! $sl ) {
-			return current_user_can( ks_capability() )
+			return current_user_can( kashsl_capability() )
 				? '<p class="ks-notice">' . esc_html__( 'Kashida Slider: this slider does not exist or was deleted.', 'kashida-slider' ) . '</p>'
 				: '';
 		}
@@ -51,14 +51,14 @@ final class KS_Renderer {
 
 	/** Build the slide list: custom slides, or the design template combined with live content. */
 	private static function build_slides( $id, $cfg, $preview ) {
-		if ( 'custom' === $cfg['mode'] || ( 'carousel' === $cfg['mode'] && 'custom' === $cfg['source']['type'] ) ) {
+		if ( KASHSL_Schema::has_own_items( $cfg ) ) {
 			return $cfg['slides'];
 		}
 		$src    = $cfg['source'];
 		$design = $cfg['design'];
 		$label  = '' !== $src['button_label'] ? $src['button_label'] : ( 'product' === $src['type'] ? __( 'View product', 'kashida-slider' ) : ( 'post' === $src['type'] ? __( 'Read more', 'kashida-slider' ) : __( 'View project', 'kashida-slider' ) ) );
 		$out    = array();
-		foreach ( KS_Source::items( $src, $id, ! $preview ) as $it ) {
+		foreach ( KASHSL_Source::items( $src, $id, ! $preview ) as $it ) {
 			$s               = $design;
 			$image           = $it['image'] ? $it['image'] : ( $src['fallback_image'] ? $src['fallback_image'] : $design['bg_image'] );
 			$s['heading']    = $src['show_title'] ? $it['title'] : '';
@@ -92,7 +92,7 @@ final class KS_Renderer {
 		return array( 'left' => 'start', 'center' => 'center', 'right' => 'end' )[ $a ];
 	}
 
-	private static function slide_vars( $s ) {
+	private static function slide_vars( $s, $with_images = true ) {
 		$bg = 'gradient' === $s['bg_type'] ? sprintf( 'linear-gradient(%ddeg,%s,%s)', $s['bg_angle'], $s['bg_color'], $s['bg_color2'] ) : $s['bg_color'];
 		$v  = array(
 			'--ks-sbg'  => $bg,
@@ -135,10 +135,10 @@ final class KS_Renderer {
 			$v['--ks-j-m']  = self::jc( $s['align_m'] );
 			$v['--ks-ta-m'] = self::ta( $s['align_m'] );
 		}
-		if ( $s['bg_image'] ) {
+		if ( $with_images && $s['bg_image'] ) {
 			$v['--ks-bg'] = 'url("' . esc_url( $s['bg_image'] ) . '")';
 		}
-		if ( $s['bg_image_m'] ) {
+		if ( $with_images && $s['bg_image_m'] ) {
 			$v['--ks-bg-m'] = 'url("' . esc_url( $s['bg_image_m'] ) . '")';
 		}
 		$css = '';
@@ -157,9 +157,10 @@ final class KS_Renderer {
 		return '<a class="ks-btn ' . esc_attr( $cls ) . '" href="' . ( $url ? $url : '#' ) . '"' . $attr . ' data-ks-el="' . ( 'ks-btn1' === $cls ? 'btn1' : 'btn2' ) . '">' . esc_html( $label ) . '</a>';
 	}
 
-	private static function slide_html( $s, $i, $n ) {
+	/** Only the active slide carries its image in CSS; the others expose it in data attributes and frontend.js loads them when needed. */
+	private static function slide_html( $s, $i, $n, $active = true ) {
 		$layout = $s['layout'];
-		$cls    = 'ks-slide ks-layout-' . $layout . ' ks-ov-' . $s['overlay_mode'];
+		$cls    = 'ks-slide ks-layout-' . $layout . ' ks-ov-' . $s['overlay_mode'] . ( $active ? ' is-active' : '' );
 		if ( 'split' === $layout ) {
 			$cls .= ' ks-img-' . $s['split_side'] . ' ks-stack-' . $s['split_stack'];
 		}
@@ -188,12 +189,37 @@ final class KS_Renderer {
 		}
 		/* translators: 1: current slide number, 2: total slides */
 		$label = sprintf( __( 'Slide %1$d of %2$d', 'kashida-slider' ), $i + 1, $n );
-		return '<div class="' . esc_attr( $cls ) . '" role="group" aria-roledescription="' . esc_attr__( 'slide', 'kashida-slider' ) . '" aria-label="' . esc_attr( $label ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '" style="' . esc_attr( self::slide_vars( $s ) ) . '">'
+		$lazy = '';
+		if ( ! $active && $has_img ) {
+			$lazy .= $s['bg_image'] ? ' data-ks-bg="' . esc_url( $s['bg_image'] ) . '"' : '';
+			$lazy .= $s['bg_image_m'] ? ' data-ks-bg-m="' . esc_url( $s['bg_image_m'] ) . '"' : '';
+		}
+		return '<div class="' . esc_attr( $cls ) . '"' . $lazy . ' role="group" aria-roledescription="' . esc_attr__( 'slide', 'kashida-slider' ) . '" aria-label="' . esc_attr( $label ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '" style="' . esc_attr( self::slide_vars( $s, $active ) ) . '">'
 			. $media . '<div class="ks-inner"><div class="ks-content">' . $body . '</div></div></div>';
+	}
+
+	/** Preload the first visible image of the first slider on the page (usually the largest element above the fold). */
+	private static function preload_html( $s ) {
+		if ( 'minimal' === $s['layout'] || ! apply_filters( 'kashsl_preload_first_image', true ) ) {
+			return '';
+		}
+		$link = static function ( $url, $media ) {
+			return '<link rel="preload" as="image" fetchpriority="high" href="' . esc_url( $url ) . '"' . ( $media ? ' media="' . esc_attr( $media ) . '"' : '' ) . '>';
+		};
+		$html = '';
+		if ( $s['bg_image_m'] ) {
+			$html .= $link( $s['bg_image_m'], '(max-width: 600px)' );
+		}
+		if ( $s['bg_image'] ) {
+			$html .= $link( $s['bg_image'], $s['bg_image_m'] ? '(min-width: 600.02px)' : '' );
+		}
+		return $html;
 	}
 
 	/** Build safe CSS variables for one carousel card from the shared design schema. */
 	private static function carousel_item_style( $s ) {
+		$align_t = 'inherit' === $s['align_t'] ? $s['align'] : $s['align_t'];
+		$align_m = 'inherit' === $s['align_m'] ? $align_t : $s['align_m'];
 		$bg = 'gradient' === $s['bg_type'] ? sprintf( 'linear-gradient(%ddeg,%s,%s)', (int) $s['bg_angle'], $s['bg_color'], $s['bg_color2'] ) : $s['bg_color'];
 		$vars = array(
 			'--ks-card-bg'       => $bg,
@@ -221,7 +247,9 @@ final class KS_Renderer {
 			'--ks-card-pad-t'    => (int) $s['spacing_t'] . 'px',
 			'--ks-card-pad-m'    => (int) $s['spacing_m'] . 'px',
 			'--ks-card-max'      => (int) $s['max_width'] . 'px',
-			'--ks-card-align'    => 'left' === $s['align'] ? 'start' : ( 'right' === $s['align'] ? 'end' : 'center' ),
+			'--ks-card-align'    => self::ta( $s['align'] ),
+			'--ks-card-align-t'  => self::ta( $align_t ),
+			'--ks-card-align-m'  => self::ta( $align_m ),
 			'--ks-card-valign'   => 'top' === $s['valign'] ? 'flex-start' : ( 'bottom' === $s['valign'] ? 'flex-end' : 'center' ),
 		);
 		$css = '';
@@ -231,11 +259,111 @@ final class KS_Renderer {
 		return $css;
 	}
 
+	/** Previous/next buttons shared by card and logo carousels. */
+	private static function carousel_nav( $st ) {
+		if ( empty( $st['arrows'] ) ) {
+			return '';
+		}
+		$html  = '<button type="button" class="ks-carousel-nav ks-carousel-prev" aria-label="' . esc_attr__( 'Previous items', 'kashida-slider' ) . '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+		$html .= '<button type="button" class="ks-carousel-nav ks-carousel-next" aria-label="' . esc_attr__( 'Next items', 'kashida-slider' ) . '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+		return $html;
+	}
+
+	/** Class and element that show the time left before autoplay moves on. */
+	private static function progress_class( $st, $preview ) {
+		return $st['autoplay'] && ! $preview && 'none' !== $st['progress'] ? ' ks-progress-' . $st['progress'] : '';
+	}
+
+	private static function progress_bar( $st, $preview ) {
+		return ' ks-progress-bar' === self::progress_class( $st, $preview ) ? '<span class="ks-progress" aria-hidden="true"></span>' : '';
+	}
+
+	private static function pause_button() {
+		return '<button type="button" class="ks-pause" aria-label="' . esc_attr__( 'Pause autoplay', 'kashida-slider' ) . '" data-pause="' . esc_attr__( 'Pause autoplay', 'kashida-slider' ) . '" data-play="' . esc_attr__( 'Start autoplay', 'kashida-slider' ) . '"><span class="ks-ico" aria-hidden="true"></span></button>';
+	}
+
+	/** Pagination dots and pause button shared by card and logo carousels. */
+	private static function carousel_dots( $st, $n, $preview ) {
+		$has_pause = ! $preview && ! empty( $st['autoplay'] ) && ! empty( $st['show_pause'] );
+		if ( empty( $st['dots'] ) && ! $has_pause ) {
+			return '';
+		}
+		$html = '<div class="ks-carousel-dots" role="group" aria-label="' . esc_attr__( 'Carousel pages', 'kashida-slider' ) . '">' . ( $has_pause ? self::pause_button() : '' );
+		for ( $dot = 0; ! empty( $st['dots'] ) && $dot < $n; $dot++ ) {
+			/* translators: %d: one-based carousel item number. */
+			$html .= '<button type="button" class="ks-carousel-dot" data-index="' . (int) $dot . '" aria-label="' . esc_attr( sprintf( __( 'Go to item %d', 'kashida-slider' ), $dot + 1 ) ) . '"></button>';
+		}
+		return $html . '</div>';
+	}
+
+	/** Behaviour attributes read by frontend.js. */
+	private static function carousel_data( $st, $move, $preview ) {
+		return ' data-autoplay="' . ( ! $preview && ! empty( $st['autoplay'] ) ? '1' : '0' ) . '" data-interval="' . max( 1500, (int) $st['interval'] ) . '" data-pause-hover="' . ( ! empty( $st['pause_hover'] ) ? '1' : '0' ) . '" data-move="' . max( 1, min( 8, (int) $move ) ) . '" data-loop="' . ( ! empty( $st['loop'] ) ? '1' : '0' ) . '" data-drag="' . (int) $st['mouse_drag'] . '" data-duration="' . (int) $st['carousel_speed'] . '"';
+	}
+
+	/** One logo: an image with an optional link. Nothing is written as visible text. */
+	private static function logo_html( $s, $lazy ) {
+		$img = '<img class="ks-logo-img" src="' . esc_url( $s['bg_image'] ) . '" alt="' . esc_attr( $s['heading'] ) . '"' . ( $lazy ? ' loading="lazy"' : '' ) . ' decoding="async">';
+		$url = $s['btn1_url'] ? esc_url( $s['btn1_url'], array( 'http', 'https', 'mailto', 'tel' ) ) : '';
+		if ( ! $url ) {
+			return '<span class="ks-logo-box">' . $img . '</span>';
+		}
+		/* A link needs a name: without alternative text, use the address of the linked site. */
+		$label = '' === $s['heading'] ? (string) wp_parse_url( $s['btn1_url'], PHP_URL_HOST ) : '';
+		return '<a class="ks-logo-box" href="' . $url . '"' . ( $s['btn1_new'] ? ' target="_blank" rel="noopener noreferrer"' : '' ) . ( $label ? ' aria-label="' . esc_attr( $label ) . '"' : '' ) . '>' . $img . '</a>';
+	}
+
+	/** Logo gallery: static grid, carousel or continuous strip. */
+	private static function render_logos( $id, $cfg, $preview = false ) {
+		$logos = array_filter( $cfg['slides'], static function ( $s ) {
+			return '' !== $s['bg_image'];
+		} );
+		$n = count( $logos );
+		if ( ! $n ) {
+			return ( $preview || current_user_can( kashsl_capability() ) ) ? '<p class="ks-notice">' . esc_html__( 'Add logo images to display this gallery.', 'kashida-slider' ) . '</p>' : '';
+		}
+		++self::$count;
+		$st      = $cfg['settings'];
+		$display = $st['logo_display'];
+		$cols    = array( $st['logo_cols_d'], $st['logo_cols_t'], $st['logo_cols_m'] );
+		$few     = $n <= min( $cols );
+		$style   = sprintf(
+			'--ks-cv-d:%d;--ks-cv-t:%d;--ks-cv-m:%d;--ks-cgap:%dpx;--ks-logo-h:%dpx;--ks-logo-h-m:%dpx;--ks-logo-pad:%dpx;--ks-logo-opacity:%s;--ks-logo-bg:%s;--ks-card-border-width:%dpx;--ks-card-border-color:%s;--ks-carousel-radius:%dpx;--ks-logo-align:%s;--ks-slider-radius:%dpx;--ks-slider-padding:%dpx;--ks-slider-border-width:%dpx;--ks-slider-border-color:%s;',
+			$cols[0], $cols[1], $cols[2], $st['logo_gap'], $st['logo_height_d'], $st['logo_height_m'], $st['logo_pad'], number_format( $st['logo_opacity'] / 100, 2, '.', '' ),
+			$st['logo_bg'] ? $st['logo_bg_color'] : 'transparent', $st['logo_border'] ? 1 : 0, $st['logo_border_color'], $st['logo_radius'], 'start' === $st['logo_align'] ? 'flex-start' : 'center',
+			$st['slider_radius'], $st['slider_padding'], $st['slider_border'] ? $st['slider_border_width'] : 0, $st['slider_border_color']
+		);
+		$class = 'ks-carousel ks-logos ks-logos-' . $display . ' ks-logo-fx-' . $st['logo_effect'];
+		if ( 'carousel' === $display ) {
+			$class .= ( $few ? ' ks-static' : '' ) . ( $st['arrows'] ? ' ks-logos-nav' : '' ) . self::progress_class( $st, $preview );
+		}
+		$data = 'grid' === $display ? '' : self::carousel_data( $st, $st['carousel_move'], $preview );
+		if ( 'marquee' === $display ) {
+			$data .= ' data-speed="' . (int) $st['logo_speed'] . '" data-reverse="' . (int) $st['logo_reverse'] . '"';
+		}
+		$html = '<section id="' . esc_attr( 'ks-logos-' . (int) $id . '-' . self::$count ) . '" class="' . esc_attr( $class ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '" aria-label="' . esc_attr( $cfg['name'] ) . '"' . $data . ' style="' . esc_attr( $style ) . '">';
+
+		$items = '';
+		foreach ( $logos as $i => $s ) {
+			$edit   = $preview ? ' data-ks-el="logo" data-ks-i="' . (int) $i . '"' : '';
+			/* The strip needs every logo's width before it can start moving. */
+			$items .= '<div class="ks-logo' . ( 'carousel' === $display ? ' ks-carousel-item' : '' ) . '" role="listitem"' . $edit . '>' . self::logo_html( $s, 'marquee' !== $display ) . '</div>';
+		}
+		if ( 'carousel' === $display ) {
+			$html .= ( $few ? '' : self::carousel_nav( $st ) ) . '<div class="ks-carousel-track" tabindex="0" role="list">' . $items . '</div>' . ( $few ? '' : self::progress_bar( $st, $preview ) . self::carousel_dots( $st, $n, $preview ) );
+		} elseif ( 'marquee' === $display ) {
+			$html .= '<div class="ks-logos-view"><div class="ks-logos-list" role="list">' . $items . '</div></div>' . ( $st['show_pause'] ? '<div class="ks-carousel-dots">' . self::pause_button() . '</div>' : '' );
+		} else {
+			$html .= '<div class="ks-logos-list" role="list">' . $items . '</div>';
+		}
+		return $html . '</section>';
+	}
+
 	/** Render a responsive multi-item carousel using the same saved slider and source configuration. */
 	private static function render_carousel( $id, $cfg, $items, $preview = false ) {
 		$n = count( $items );
 		if ( ! $n ) {
-			return ( $preview || current_user_can( ks_capability() ) ) ? '<p class="ks-notice">' . esc_html__( 'No items are available for this carousel.', 'kashida-slider' ) . '</p>' : '';
+			return ( $preview || current_user_can( kashsl_capability() ) ) ? '<p class="ks-notice">' . esc_html__( 'No items are available for this carousel.', 'kashida-slider' ) . '</p>' : '';
 		}
 		++self::$count;
 		$st = $cfg['settings'];
@@ -256,20 +384,21 @@ final class KS_Renderer {
 		$card_radius = isset( $st['carousel_card_radius'] ) ? max( 0, min( 80, (int) $st['carousel_card_radius'] ) ) : 10;
 		$image_shape = isset( $st['carousel_image_shape'] ) && in_array( $st['carousel_image_shape'], array( 'rectangle', 'square', 'circle' ), true ) ? $st['carousel_image_shape'] : 'rectangle';
 		$container_radius = isset( $st['slider_radius'] ) ? max( 0, min( 40, (int) $st['slider_radius'] ) ) : 0;
-		$html = '<section id="' . esc_attr( $dom ) . '" class="ks-carousel ks-carousel-' . esc_attr( $layout ) . ' ks-carousel-shape-' . esc_attr( $image_shape ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '" aria-label="' . esc_attr( $cfg['name'] ) . '" data-autoplay="' . ( ! $preview && ! empty( $st['autoplay'] ) ? '1' : '0' ) . '" data-interval="' . max( 1500, (int) $st['interval'] ) . '" data-pause-hover="' . ( ! empty( $st['pause_hover'] ) ? '1' : '0' ) . '" data-move="' . max( 1, min( 8, (int) $st['carousel_move'] ) ) . '" data-loop="' . ( ! empty( $st['loop'] ) ? '1' : '0' ) . '" style="--ks-cv-d:' . $vd . ';--ks-cv-t:' . $vt . ';--ks-cv-m:' . $vm . ';--ks-cgap:' . $gap . 'px;--ks-carousel-radius:' . $card_radius . 'px;--ks-slider-radius:' . $container_radius . 'px;--ks-image-text-gap:' . max( 0, min( 60, (int) ( $st['carousel_image_text_gap'] ?? 8 ) ) ) . 'px;--ks-slider-padding:' . max( 0, min( 80, (int) ( $st['slider_padding'] ?? 0 ) ) ) . 'px;--ks-slider-border-width:' . ( ! empty( $st['slider_border'] ) ? max( 0, min( 8, (int) ( $st['slider_border_width'] ?? 1 ) ) ) : 0 ) . 'px;--ks-slider-border-color:' . esc_attr( $st['slider_border_color'] ?? '#dddddd' ) . ';--ks-card-border-width:' . ( ! empty( $st['carousel_card_border'] ) ? max( 0, min( 8, (int) ( $st['carousel_card_border_width'] ?? 1 ) ) ) : 0 ) . 'px;--ks-card-border-color:' . esc_attr( $st['carousel_card_border_color'] ?? '#e2e4e7' ) . ';">';
+		$html = '<section id="' . esc_attr( $dom ) . '" class="ks-carousel ks-carousel-' . esc_attr( $layout ) . ' ks-carousel-shape-' . esc_attr( $image_shape ) . ( $n <= min( $vd, $vt, $vm ) && 'centered' !== $layout ? ' ks-static' : '' ) . esc_attr( self::progress_class( $st, $preview ) ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '" aria-label="' . esc_attr( $cfg['name'] ) . '"' . self::carousel_data( $st, $st['carousel_move'], $preview ) . ' style="--ks-cv-d:' . $vd . ';--ks-cv-t:' . $vt . ';--ks-cv-m:' . $vm . ';--ks-cgap:' . $gap . 'px;--ks-carousel-radius:' . $card_radius . 'px;--ks-slider-radius:' . $container_radius . 'px;--ks-image-text-gap:' . max( 0, min( 60, (int) ( $st['carousel_image_text_gap'] ?? 8 ) ) ) . 'px;--ks-slider-padding:' . max( 0, min( 80, (int) ( $st['slider_padding'] ?? 0 ) ) ) . 'px;--ks-slider-border-width:' . ( ! empty( $st['slider_border'] ) ? max( 0, min( 8, (int) ( $st['slider_border_width'] ?? 1 ) ) ) : 0 ) . 'px;--ks-slider-border-color:' . esc_attr( $st['slider_border_color'] ?? '#dddddd' ) . ';--ks-card-border-width:' . ( ! empty( $st['carousel_card_border'] ) ? max( 0, min( 8, (int) ( $st['carousel_card_border_width'] ?? 1 ) ) ) : 0 ) . 'px;--ks-card-border-color:' . esc_attr( $st['carousel_card_border_color'] ?? '#e2e4e7' ) . ';">';
 		$html .= '<div class="ks-carousel-toolbar">';
-		if ( $n > min( $vd, $vt, $vm ) && ! empty( $st['arrows'] ) ) {
-			$html .= '<button type="button" class="ks-carousel-prev" aria-label="' . esc_attr__( 'Previous items', 'kashida-slider' ) . '"><span aria-hidden="true">' . ( is_rtl() ? '→' : '←' ) . '</span></button>';
-			$html .= '<button type="button" class="ks-carousel-next" aria-label="' . esc_attr__( 'Next items', 'kashida-slider' ) . '"><span aria-hidden="true">' . ( is_rtl() ? '←' : '→' ) . '</span></button>';
-		}
+		$few   = $n <= min( $vd, $vt, $vm );
+		$html .= $few ? '' : self::carousel_nav( $st );
+		$el    = static function ( $name ) use ( $preview ) {
+			return $preview ? ' data-ks-el="' . $name . '"' : '';
+		};
 		$html .= '</div><div class="ks-carousel-track" tabindex="0" role="list">';
-		foreach ( $items as $item ) {
+		foreach ( array_values( $items ) as $index => $item ) {
 			$image = ! empty( $item['bg_image'] ) ? $item['bg_image'] : '';
 			$title = isset( $item['heading'] ) ? $item['heading'] : '';
 			$desc = isset( $item['desc'] ) ? $item['desc'] : '';
 			$url = ! empty( $item['link'] ) ? $item['link'] : ( ! empty( $item['btn1_url'] ) ? $item['btn1_url'] : '' );
 			$style = self::carousel_item_style( $item );
-			$html .= '<article class="ks-carousel-item" role="listitem" style="' . esc_attr( $style ) . '">';
+			$html .= '<article class="ks-carousel-item" role="listitem"' . ( $preview ? ' data-ks-i="' . (int) $index . '"' : '' ) . ' style="' . esc_attr( $style ) . '">';
 			if ( $show_image && $image ) {
 				$fit = in_array( $item['bg_size'], array( 'cover', 'contain', 'auto' ), true ) ? $item['bg_size'] : 'cover';
 				$pos = (int) $item['pos_x'] . '% ' . (int) $item['pos_y'] . '%';
@@ -286,21 +415,14 @@ final class KS_Renderer {
 			$body_class = 'ks-carousel-body ks-ov-' . esc_attr( $item['overlay_mode'] );
 			$html .= '<div class="' . $body_class . '">';
 			if ( $show_date && ! empty( $item['date'] ) ) { $html .= '<time class="ks-carousel-date"' . ( ! empty( $item['iso'] ) ? ' datetime="' . esc_attr( $item['iso'] ) . '"' : '' ) . '>' . esc_html( $item['date'] ) . '</time>'; }
-			if ( $show_title && $title ) { $html .= '<h3 class="ks-carousel-title">' . esc_html( $title ) . '</h3>'; }
-			if ( $show_excerpt && $desc ) { $html .= '<p class="ks-carousel-desc">' . esc_html( $desc ) . '</p>'; }
+			if ( $show_title && $title ) { $html .= '<h3 class="ks-carousel-title"' . $el( 'heading' ) . '>' . esc_html( $title ) . '</h3>'; }
+			if ( $show_excerpt && $desc ) { $html .= '<p class="ks-carousel-desc"' . $el( 'desc' ) . '>' . esc_html( $desc ) . '</p>'; }
 			if ( $show_price && ! empty( $item['price'] ) ) { $html .= '<div class="ks-carousel-price">' . wp_kses_post( $item['price'] ) . '</div>'; }
-			if ( $show_button && $url && ! empty( $item['btn1_label'] ) && 'image' !== $layout ) { $html .= '<a class="ks-carousel-link" href="' . esc_url( $url ) . '"' . ( ! empty( $item['btn1_new'] ) ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . esc_html( $item['btn1_label'] ) . '</a>'; }
+			if ( $show_button && $url && ! empty( $item['btn1_label'] ) && 'image' !== $layout ) { $html .= '<a class="ks-carousel-link"' . $el( 'btn1' ) . ' href="' . esc_url( $url ) . '"' . ( ! empty( $item['btn1_new'] ) ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . esc_html( $item['btn1_label'] ) . '</a>'; }
 			$html .= '</div></article>';
 		}
 		$html .= '</div>';
-		if ( ! empty( $st['dots'] ) && $n > min( $vd, $vt, $vm ) ) {
-			$html .= '<div class="ks-carousel-dots" aria-label="' . esc_attr__( 'Carousel pages', 'kashida-slider' ) . '">';
-			for ( $dot = 0; $dot < $n; $dot++ ) {
-				/* translators: %d: one-based carousel item number. */
-				$html .= '<button type="button" class="ks-carousel-dot" data-index="' . (int) $dot . '" aria-label="' . esc_attr( sprintf( __( 'Go to item %d', 'kashida-slider' ), $dot + 1 ) ) . '"></button>';
-			}
-			$html .= '</div>';
-		}
+		$html .= $few ? '' : self::progress_bar( $st, $preview ) . self::carousel_dots( $st, $n, $preview );
 		$html .= '</section>';
 		return $html;
 	}
@@ -312,13 +434,16 @@ final class KS_Renderer {
 	 */
 	public static function render( $id, $cfg, $args = array() ) {
 		$preview = ! empty( $args['preview'] );
+		if ( 'logos' === $cfg['mode'] ) {
+			return self::render_logos( $id, $cfg, $preview );
+		}
 		$slides  = self::build_slides( $id, $cfg, $preview );
 		if ( 'carousel' === $cfg['mode'] ) {
 			return self::render_carousel( $id, $cfg, $slides, $preview );
 		}
 		$n       = count( $slides );
 		if ( ! $n ) {
-			if ( $preview || current_user_can( ks_capability() ) ) {
+			if ( $preview || current_user_can( kashsl_capability() ) ) {
 				return '<p class="ks-notice">' . esc_html__( 'Kashida Slider: no published content matches this slider\'s source settings.', 'kashida-slider' ) . '</p>';
 			}
 			return '';
@@ -331,6 +456,8 @@ final class KS_Renderer {
 			'transition' => $st['transition'],
 			'direction'  => $st['direction'],
 			'duration'   => (int) $st['duration'],
+			'easing'     => $st['easing'],
+			'drag'       => (bool) $st['mouse_drag'],
 			'autoplay'   => $preview ? false : (bool) $st['autoplay'],
 			'interval'   => (int) $st['interval'],
 			'pauseHover' => (bool) $st['pause_hover'],
@@ -341,12 +468,28 @@ final class KS_Renderer {
 		);
 		$container_radius = isset( $st['slider_radius'] ) ? max( 0, min( 40, (int) $st['slider_radius'] ) ) : 0;
 		$style = sprintf( '--ks-h:%dpx;--ks-h-t:%dpx;--ks-h-m:%dpx;--ks-dur:%dms;--ks-slider-radius:%dpx;', $st['h_d'], $st['h_t'], $st['h_m'], $st['duration'], $container_radius );
+		$style .= sprintf( '--ks-slider-padding:%dpx;--ks-slider-border-width:%dpx;--ks-slider-border-color:%s;', $st['slider_padding'], $st['slider_border'] ? $st['slider_border_width'] : 0, $st['slider_border_color'] );
 		$fxcls = ( 'fade' === $st['transition'] ? '' : ' ks-fx' ) . ( $rtl ? ' ks-rtl' : '' );
+		if ( 'none' !== $st['text_anim'] ) {
+			$ease   = array( 'smooth' => 'cubic-bezier(.2,.7,.3,1)', 'soft' => 'cubic-bezier(.16,1,.3,1)', 'linear' => 'linear', 'bounce' => 'cubic-bezier(.34,1.45,.64,1)' );
+			$fxcls .= ' ks-text ks-text-' . $st['text_anim'];
+			$style .= sprintf( '--ks-stagger:%dms;--ks-text-ease:%s;', $st['text_stagger'], $ease[ $st['easing'] ] );
+		}
+		if ( 'none' !== $st['image_motion'] ) {
+			/* The movement lasts as long as the slide stays on screen. */
+			$fxcls .= ' ks-motion ks-motion-' . $st['image_motion'];
+			$style .= sprintf( '--ks-motion:%s;--ks-motion-dur:%dms;', number_format( $st['image_motion_size'] / 100, 2, '.', '' ), $st['autoplay'] ? $st['interval'] + $st['duration'] : 8000 );
+		}
+		$pause = $st['autoplay'] && $st['show_pause'] && ! $preview;
+		if ( $n > 1 ) {
+			$fxcls .= ( $st['arrows'] ? ' ks-has-arrows' : '' ) . ( $st['dots'] || $pause ? ' ks-has-controls' : '' ) . self::progress_class( $st, $preview );
+		}
 
-		$html  = '<div id="' . esc_attr( $dom ) . '" class="ks-slider ks-t-' . esc_attr( $st['transition'] ) . $fxcls . '" role="region" aria-roledescription="' . esc_attr__( 'carousel', 'kashida-slider' ) . '" aria-label="' . esc_attr( $cfg['name'] ) . '" data-ks="' . esc_attr( wp_json_encode( $data ) ) . '" style="' . esc_attr( $style ) . '">';
+		$html  = 1 === self::$count && ! $preview ? self::preload_html( $slides[ $data['start'] ] ) : '';
+		$html .= '<div id="' . esc_attr( $dom ) . '" class="ks-slider ks-t-' . esc_attr( $st['transition'] ) . $fxcls . '" role="region" aria-roledescription="' . esc_attr__( 'carousel', 'kashida-slider' ) . '" aria-label="' . esc_attr( $cfg['name'] ) . '" data-ks="' . esc_attr( wp_json_encode( $data ) ) . '" style="' . esc_attr( $style ) . '">';
 		$html .= '<div class="ks-track" aria-live="off">';
 		foreach ( $slides as $i => $s ) {
-			$html .= self::slide_html( $s, $i, $n );
+			$html .= self::slide_html( $s, $i, $n, $i === $data['start'] );
 		}
 		$html .= '</div>';
 		if ( $n > 1 ) {
@@ -354,9 +497,10 @@ final class KS_Renderer {
 				$html .= '<button type="button" class="ks-arrow ks-prev" aria-label="' . esc_attr__( 'Previous slide', 'kashida-slider' ) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
 				$html .= '<button type="button" class="ks-arrow ks-next" aria-label="' . esc_attr__( 'Next slide', 'kashida-slider' ) . '"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
 			}
-			if ( $st['dots'] || $st['autoplay'] ) {
+			$html .= self::progress_bar( $st, $preview );
+			if ( $st['dots'] || $pause ) {
 				$html .= '<div class="ks-controls">';
-				if ( $st['autoplay'] && ! $preview ) {
+				if ( $pause ) {
 					$html .= '<button type="button" class="ks-pause" aria-label="' . esc_attr__( 'Pause autoplay', 'kashida-slider' ) . '"><span class="ks-ico" aria-hidden="true"></span></button>';
 				}
 				if ( $st['dots'] ) {
@@ -373,39 +517,32 @@ final class KS_Renderer {
 		return $html . '</div>';
 	}
 
-	/** Complete HTML document used by the editor iframe and the full-page preview. */
+	/** Complete HTML document used by the editor iframe and the full-page preview. It is not a theme page, so it prints only this plugin's registered assets. */
 	public static function document( $inner, $editor = false ) {
-		$lang = esc_attr( get_bloginfo( 'language' ) );
-		$dir  = is_rtl() ? 'rtl' : 'ltr';
-		$out  = '<!doctype html><html lang="' . $lang . '" dir="' . $dir . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">';
-		// This is a standalone iframe document, so enqueue APIs cannot add assets to its head.
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- Required in the standalone preview document.
-		$out .= '<link rel="stylesheet" href="' . esc_url( KS_URL . 'assets/css/frontend.css?ver=' . KS_VERSION ) . '">';
-		$out .= '<style>html,body{margin:0;padding:0;background:#f0f0f1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,sans-serif}.ks-notice{padding:2rem;text-align:center;color:#50575e}';
-		if ( $editor ) {
-			$out .= '[data-ks-el]{cursor:pointer}[data-ks-el]:hover{outline:2px dashed #F05C41;outline-offset:3px}';
-		}
-		$out .= '</style><style>html,body{margin:0!important;padding:0!important;overflow:hidden!important;scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}</style></head><body>' . $inner;
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- Required in the standalone preview document.
-		$out .= '<script src="' . esc_url( KS_URL . 'assets/js/frontend.js?ver=' . KS_VERSION ) . '"></script>'; 
-		if ( $editor ) {
-			// Editor-only: relays element clicks to the editor and runs the "Preview Animation" request from the parent window.
-			$out .= '<script>window.addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||d.ks!=="fx")return;var s=document.querySelector(".ks-slider");if(!s||!window.KashidaSlider){parent.postMessage({ks:"fx-done",ok:false},"*");return;}KashidaSlider.demo(s,{fx:d.fx,direction:d.direction,dur:d.dur},function(r){parent.postMessage({ks:"fx-done",ok:r},"*");});});';
-			$out .= 'document.addEventListener("click",function(e){var t=e.target.closest("[data-ks-el]");if(t){e.preventDefault();parent.postMessage({ks:"select",el:t.getAttribute("data-ks-el")},"*");}else if(e.target.closest("a")){e.preventDefault();}});</script>';
-		}
-		return $out . '</body></html>';
+		self::register_assets();
+		wp_register_style( 'kashida-slider-preview', KASHSL_URL . 'assets/css/preview.css', array( 'kashida-slider' ), kashsl_asset_version( 'assets/css/preview.css' ) );
+		wp_register_script( 'kashida-slider-preview', KASHSL_URL . 'assets/js/preview.js', array( 'kashida-slider' ), kashsl_asset_version( 'assets/js/preview.js' ), true );
+		ob_start();
+		wp_print_styles( array( 'kashida-slider-preview' ) );
+		$styles = ob_get_clean();
+		ob_start();
+		wp_print_scripts( array( $editor ? 'kashida-slider-preview' : 'kashida-slider' ) );
+		$scripts = ob_get_clean();
+
+		return '<!doctype html><html lang="' . esc_attr( get_bloginfo( 'language' ) ) . '" dir="' . ( is_rtl() ? 'rtl' : 'ltr' ) . '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">'
+			. $styles . '</head><body class="' . ( $editor ? 'ks-preview ks-preview-editor' : 'ks-preview' ) . '">' . $inner . $scripts . '</body></html>';
 	}
 
-	/** Full-page preview: /?ks_preview=ID&_wpnonce=… (admins only). */
+	/** Full-page preview: /?kashsl_preview=ID&_wpnonce=… (admins only). */
 	public static function preview_page() {
-		if ( empty( $_GET['ks_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( empty( $_GET['kashsl_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return;
 		}
-		$id = absint( $_GET['ks_preview'] ); // phpcs:ignore WordPress.Security.NonceVerification
-		if ( ! current_user_can( ks_capability() ) || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'ks_preview_' . $id ) ) {
+		$id = absint( $_GET['kashsl_preview'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		if ( ! current_user_can( kashsl_capability() ) || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'kashsl_preview_' . $id ) ) {
 			wp_die( esc_html__( 'You are not allowed to preview this slider.', 'kashida-slider' ), '', array( 'response' => 403 ) );
 		}
-		$sl = KS_Storage::get( $id );
+		$sl = KASHSL_Storage::get( $id );
 		if ( ! $sl ) {
 			wp_die( esc_html__( 'Slider not found.', 'kashida-slider' ), '', array( 'response' => 404 ) );
 		}

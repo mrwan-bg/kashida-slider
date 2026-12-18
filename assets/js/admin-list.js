@@ -1,6 +1,6 @@
 (function () {
 	'use strict';
-	var L = window.KS_LIST || {};
+	var L = window.KASHSL_LIST || {};
 	var dlg = null, pendingHref = null, opener = null;
 
 	function toast(msg, bad) {
