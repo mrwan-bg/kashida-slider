@@ -209,7 +209,7 @@
 /* v1.4.1: use the WordPress page scrollbar rather than nested editor scroll areas */
 .ks-app,.ks-editor,.ks-editor-shell,.ks-workspace,.ks-panel,.ks-panel-body{max-height:none!important;overflow:visible!important}
 .ks-panel{height:auto!important;min-height:100%;align-self:stretch}
-.ks-frame{overflow:hidden;scrolling:no}
+.ks-frame{overflow:hidden}
 
 /* v1.4.2: keep the full scaled preview in the page flow; avoid clipping its lower edge. */
 .ks-workspace{align-items:stretch;min-height:0;height:auto}

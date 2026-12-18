@@ -149,8 +149,6 @@ final class KASHSL_Help {
 						self::p( __( 'Arrows, pagination dots, autoplay, swipe and keyboard focus are supported where applicable. The carousel adapts to the available width and keeps each item independently linked.', 'kashida-slider' ) ),
 						self::p( __( 'In Layout, set outer padding to add space inside the carousel container. Enable or disable the outer border independently from card borders, and configure each border color and width. Set card corner radius separately.', 'kashida-slider' ) ),
 						self::p( __( 'Carousel image shape supports Rectangle, Square (1:1) and Circle. Use Image to text spacing to control the gap between each image and its title or text. Set the gap between cards and the number of visible cards independently for desktop, tablet and mobile.', 'kashida-slider' ) ),
-						self::p( __( 'In Layout, set outer padding to add space inside the carousel container. Enable or disable the outer border independently from card borders, and configure each border color and width. Set card corner radius separately.', 'kashida-slider' ) ),
-						self::p( __( 'Carousel image shape supports Rectangle, Square (1:1) and Circle. Use Image to text spacing to control the gap between each image and its title or text. Set the gap between cards and the number of visible cards independently for desktop, tablet and mobile.', 'kashida-slider' ) ),
 					) ),
 				),
 			),
