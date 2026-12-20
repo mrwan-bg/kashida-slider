@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Kashida Slider
- * Description:       Description: Create responsive sliders, image carousels and logo galleries with flexible layouts and smooth transitions.
+ * Description:       Create responsive sliders, image carousels and logo galleries with flexible layouts and smooth transitions.
  * Version: 1.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4

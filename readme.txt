@@ -143,7 +143,7 @@ The shortcode can also be used in page-builder elements that process shortcodes,
 
 == Screenshots ==
 
-1. Slider Library for managing saved sliders.
+1. Slider types: custom, dynamic content, carousel and logo gallery.
 2. Visual editor with live preview and organized settings.
 3. Custom slider content, backgrounds and design controls.
 4. Slide transitions, motion effects and navigation settings.
