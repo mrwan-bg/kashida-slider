@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Kashida Slider
- * Description:       A lightweight visual slider and carousel builder by Kashida Media Services. Create custom slides or responsive carousels from Posts, WooCommerce Products and Portfolio projects, and show client or partner logos.
+ * Description:       Description: Create responsive sliders, image carousels and logo galleries with flexible layouts and smooth transitions.
  * Version: 1.5.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
