@@ -7,13 +7,31 @@
   Kashida Slider
 </h1>
 
-Create responsive sliders, image carousels and logo galleries for WordPress, with flexible layouts and smooth transitions. By [Kashida Media Services](https://kashida.ly/).
+<p align="center">
+  Create responsive sliders, image carousels and logo galleries for WordPress, with flexible layouts and smooth transitions.
+</p>
 
-| Version | WordPress | PHP | License |
-| :-----: | :-------: | :-: | :-----: |
-| 1.5.0 | 6.0 or later | 7.4 or later | GPL-2.0-or-later |
+<p align="center">
+  <a href="https://wordpress.org/plugins/kashida-slider/"><img src="https://img.shields.io/wordpress/plugin/v/kashida-slider?label=plugin&amp;color=4c4c4c" alt="Plugin version"></a>
+  <a href="https://wordpress.org/plugins/kashida-slider/advanced/"><img src="https://img.shields.io/wordpress/plugin/dt/kashida-slider?label=downloads&amp;color=4c1" alt="Downloads"></a>
+  <a href="https://wordpress.org/download/"><img src="https://img.shields.io/badge/WordPress-6.0%2B-21759B?logo=wordpress&amp;logoColor=white" alt="WordPress 6.0 or later"></a>
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&amp;logoColor=white" alt="PHP 7.4 or later"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv2%2B-0073AA" alt="License GPLv2 or later"></a>
+</p>
 
-**[Kashida Slider on WordPress.org](https://wordpress.org/plugins/kashida-slider/)** · [Latest release](../../releases/latest) · [English](#english)
+<p align="center">
+  <a href="https://wordpress.org/plugins/kashida-slider/">WordPress Plugin Directory</a>
+  &nbsp;•&nbsp;
+  <a href="https://wordpress.org/support/plugin/kashida-slider/">WordPress Support</a>
+  &nbsp;•&nbsp;
+  <a href="https://github.com/mrwan-bg/kashida-slider/issues">GitHub Issues</a>
+  &nbsp;•&nbsp;
+  <a href="https://kashida.ly/">Kashida Media Services</a>
+</p>
+
+<p align="center">
+  <a href="#english">English</a> &nbsp;|&nbsp; <a href="#الدليل-بالعربية">العربية</a>
+</p>
 
 <div dir="rtl" align="right">
 
@@ -146,3 +164,86 @@ define( 'KASHSL_REMOVE_DATA', true );
 ### Changelog
 
 See [readme.txt](readme.txt) for the full changelog.
+
+---
+
+<div dir="rtl" align="right">
+
+## الدليل بالعربية
+
+**كشيدة سلايدر** إضافة ووردبريس لإنشاء السلايدرات والكاروسيل ومعارض الشعارات وإدارتها من محرر مرئي واحد. صمّم شرائحك الخاصة، أو اعرض محتوى موقعك تلقائياً، أو استعرض منتجاتك ومشاريعك، أو أنشئ معرضاً لشعارات عملائك وشركائك. لكل عرض رمز قصير خاص به تضعه في أي صفحة أو مقالة.
+
+### أربعة أنواع للعرض
+
+**1. السلايدر المخصص**
+
+- شرائح بصورك ومحتواك: عنوان ووصف وزر رئيسي وزر ثانوي.
+- خلفية لكل شريحة بصورة أو لون ثابت أو تدرج لوني.
+- التحكم في طريقة عرض الصورة وموضع التركيز وطبقة التظليل.
+- صورة خلفية مستقلة للهواتف عند الحاجة.
+
+**2. سلايدر المحتوى الديناميكي**
+
+- جلب المقالات والصفحات المنشورة تلقائياً.
+- عرض منتجات WooCommerce عند تثبيته، وأنواع المحتوى المخصصة مثل مشاريع الأعمال.
+- التصفية حسب التصنيفات، واختيار العناصر يدوياً حيثما يتوفر ذلك.
+- تحديد عدد العناصر وترتيبها حسب التاريخ أو العنوان أو سعر المنتج.
+- اختيار ما يظهر: الصورة والعنوان والوصف والتاريخ والسعر والزر.
+
+**3. الكاروسيل**
+
+- عدة بطاقات في الوقت نفسه، من صور مخصصة أو من محتوى الموقع.
+- ثلاثة أنماط للعرض، وعدد بطاقات مستقل لكل جهاز.
+- التحكم في المسافات وشكل الصور والحدود واستدارة الزوايا.
+- السحب بالماوس واللمس.
+
+**4. معرض الشعارات**
+
+- إضافة عدة شعارات دفعة واحدة، مع رابط اختياري ونص بديل لكل شعار.
+- ثلاثة أنماط: شبكة ثابتة، أو كاروسيل، أو شريط متحرك مستمر.
+- تأثيرات الألوان مثل التدرج الرمادي وتأثير مرور المؤشر.
+- التحكم في سرعة الشريط واتجاهه، وإظهار زر الإيقاف المؤقت أو إخفاؤه.
+
+### المميزات
+
+- محرر مرئي بمعاينة مباشرة للكمبيوتر والتابلت والهاتف.
+- إعدادات مستقلة للأبعاد والخطوط والمحاذاة والمسافات لكل جهاز.
+- ستة انتقالات للشرائح: تلاشٍ، وانزلاق، وتكبير، وتصغير، ودفع، ومسح.
+- تأثيرات دخول للنصوص، وحركة بطيئة للصور، وتشغيل تلقائي وتكرار مستمر، ومؤشر للتقدم.
+- مكتبة سلايدرات مع بحث وتصفية ونسخ وحذف.
+- دعم الكتابة من اليمين إلى اليسار، وترجمة عربية كاملة.
+- التنقل بلوحة المفاتيح ومراعاة إعدادات تقليل الحركة.
+- بدون مكتبات JavaScript خارجية، وبدون أي اتصال بخدمات خارجية.
+- مركز مساعدة مدمج داخل الإضافة.
+
+### التثبيت
+
+1. من لوحة تحكم ووردبريس افتح **الإضافات > أضف إضافة جديدة**، وابحث عن **Kashida Slider**، ثم اضغط **التنصيب الآن** و**تفعيل**.
+   ويمكنك أيضاً تحميل ملف ZIP من [آخر إصدار](../../releases/latest) ورفعه.
+2. افتح **كشيدة > السلايدر** من لوحة التحكم.
+
+لا تحتاج الإضافة إلى أي إضافة أخرى، وWooCommerce مطلوب فقط لعرض المنتجات.
+
+### طريقة الاستخدام
+
+1. افتح **كشيدة > السلايدر** واضغط **إنشاء سلايدر جديد**.
+2. اكتب اسماً واختر نوع العرض، ثم أضف المحتوى.
+3. راجع المعاينة على الكمبيوتر والتابلت والهاتف، ثم احفظ.
+4. انسخ الرمز القصير، مثل `[kashida_slider id="123"]`، والصقه في مكوّن «كود مختصر» في أي صفحة أو مقالة.
+
+يعمل الرمز القصير أيضاً داخل عناصر منشئي الصفحات التي تدعم الرموز القصيرة، مثل Text Block في WPBakery.
+
+### حذف البيانات
+
+تبقى السلايدرات محفوظة في قاعدة البيانات عند حذف الإضافة. لحذفها أيضاً، أضف السطر التالي إلى ملف `wp-config.php` قبل حذف الإضافة:
+
+```php
+define( 'KASHSL_REMOVE_DATA', true );
+```
+
+### الدعم
+
+- للأسئلة والمساعدة: [منتدى الدعم على WordPress.org](https://wordpress.org/support/plugin/kashida-slider/).
+- للإبلاغ عن مشكلة أو اقتراح ميزة: [GitHub Issues](https://github.com/mrwan-bg/kashida-slider/issues).
+
+</div>
